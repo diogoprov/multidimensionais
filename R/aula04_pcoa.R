@@ -20,12 +20,12 @@ fig_pcoa_passos <- function() {
   ne <- cores[["accent_dark"]]
   cx <- tribble(
     ~x,    ~y,  ~w,  ~h,  ~rotulo,                                        ~cor,
-    0,     0,   2.3, 1.3, "X\nobjetos × descritores",                    ne,
-    3.4,   0,   2.3, 1.3, "D\ndistâncias entre\nos objetos",             ne,
-    6.8,   0,   2.3, 1.3, "A = −½ D²",                                   ne,
-    6.8,  -2.1, 2.3, 1.3, "Δ\nA com centralização\ndupla",              ne,
-    3.4,  -2.1, 2.3, 1.3, "Autoanálise de Δ",                            az,
-    0,    -2.1, 2.3, 1.3, "Coordenadas\nprincipais:\nautovetores × √λ",  az
+    0,     0,   2.4, 1.4, "X\nobjetos ×\ndescritores",                    ne,
+    3.4,   0,   2.4, 1.4, "D\ndistâncias entre\nos objetos",             ne,
+    6.8,   0,   2.4, 1.4, "A = −½ D²",                                   ne,
+    6.8,  -2.1, 2.4, 1.4, "Δ\nA centralizada\n(dupla)",              ne,
+    3.4,  -2.1, 2.4, 1.4, "Autoanálise de Δ",                            az,
+    0,    -2.1, 2.4, 1.4, "Coordenadas\nprincipais:\nautovetores × √λ",  az
   )
   setas <- tribble(
     ~x,    ~y,    ~xend, ~yend,
@@ -37,12 +37,12 @@ fig_pcoa_passos <- function() {
   )
   rot <- tribble(
     ~x,   ~y,    ~rotulo,
-    1.7,   .3,   "qualquer\ncoeficiente",
+    1.7,   .3,   "qualquer\ncoef.",
     5.1,   .3,   "eleva ao\nquadrado",
     7.25, -1.0,  "centraliza"
   )
-  diagrama(cx, setas, base = 4.6) +
-    geom_text(data = rot, aes(x, y, label = rotulo), size = 3.8, lineheight = .9,
+  diagrama(cx, setas, base = 5.6) +
+    geom_text(data = rot, aes(x, y, label = rotulo), size = 4.4, lineheight = .9,
               colour = cores[["neutro"]], vjust = 0, hjust = c(.5, .5, 0))
 }
 

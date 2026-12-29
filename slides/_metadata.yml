@@ -1,6 +1,8 @@
 # Vale para todos os decks de slides/. O selo da família de métodos aparece
 # no canto de cada slide, copiado do slide de seção (# Título {.secao}) do
-# bloco em que o slide está.
+# bloco em que o slide está. O _mathjax.html escolhe a fonte das fórmulas.
 format:
   revealjs:
-    include-after-body: _selo-familia.html
+    include-after-body:
+      - _mathjax.html
+      - _selo-familia.html

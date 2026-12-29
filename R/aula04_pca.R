@@ -131,7 +131,7 @@ fig_exemplo_eixos <- function() {
   dc <- as_tibble(p$yc, rownames = "obj")
   f  <- as_tibble(p$f, rownames = "obj")
   u  <- p$u
-  ex <- tibble(eixo = c("PC1", "PC2"), x = u[1, ] * 4.8, y = u[2, ] * 4.8)
+  ex <- tibble(eixo = c("PC1", "PC2"), x = u[1, ] * c(4.8, 4.2), y = u[2, ] * c(4.8, 4.2))
   t  <- tema_aula(base = 15) + theme(panel.grid.major = element_line(colour = "#ebe5d8"))
   pa <- ggplot(dc, aes(y1, y2)) +
     geom_hline(yintercept = 0, colour = cores[["neutro"]]) +
@@ -203,15 +203,15 @@ fig_mqo_eixo_maior <- function() {
                 linewidth = 1) +
     geom_segment(aes(xend = x, yend = yhat), colour = cores[["ocre"]], linetype = "22") +
     base_pts + coord_equal() +
-    labs(title = "Mínimos quadrados (regressão)",
-         subtitle = "minimiza as distâncias verticais") + t
+    labs(title = "Regressão (MQO)",
+         subtitle = "minimiza os desvios verticais") + t
   p2 <- ggplot(de, aes(x, y)) +
     geom_abline(intercept = m[2] - u[2] / u[1] * m[1], slope = u[2] / u[1],
                 colour = cores[["ferrugem"]], linewidth = 1) +
     geom_segment(aes(xend = px, yend = py), colour = cores[["ocre"]], linetype = "22") +
     base_pts + coord_equal() +
     labs(title = "Eixo maior (= PC1)",
-         subtitle = "minimiza as distâncias perpendiculares") + t
+         subtitle = "minimiza os perpendiculares") + t
   p1 + p2
 }
 
@@ -342,7 +342,7 @@ fig_biplot <- function(scaling = 1, camadas = c("locais", "setas"),
       scale_colour_identity()
   }
   if ("locais" %in% camadas) {
-    g <- g + geom_text(data = si, aes(PC1, PC2, label = rotulo), colour = az, size = 3.6)
+    g <- g + geom_text(data = si, aes(PC1, PC2, label = rotulo), colour = az, size = 4.6)
   }
   if ("escore" %in% destaque) {
     s <- ponto(local)
@@ -534,7 +534,8 @@ fig_normal_bivariada <- function() {
 #' padronizados, com os três eixos principais saindo do centroide
 #' (comprimento proporcional à raiz do autovalor), o plano do PC1 e do PC2 e
 #' a projeção de cada local nesse plano
-fig_pca_3d <- function(vars = c("alt", "nit", "oxy"), altura = 520) {
+fig_pca_3d <- function(vars = c("alt", "nit", "oxy"),
+                       largura = 750, altura = 560) {
   env <- dados_doubs()$env
   z <- scale(env[, vars])
   pc <- stats::prcomp(z)
@@ -554,7 +555,9 @@ fig_pca_3d <- function(vars = c("alt", "nit", "oxy"), altura = 520) {
   olho <- 0.75 * u[, 3] - 0.6 * u[, 2] + 0.3 * u[, 1]
   olho <- 2.1 * olho / sqrt(sum(olho^2))
   camera <- list(x = olho[[1]], y = olho[[2]], z = olho[[3]])
-  p <- plotly::plot_ly(height = altura) |>
+  # largura fixa: sem ela, o plotly mede a coluna já ampliada pelo reveal e o
+  # gráfico sai cortado em telas grandes
+  p <- plotly::plot_ly(width = largura, height = altura) |>
     plotly::add_trace(type = "mesh3d", x = cantos[, 1], y = cantos[, 2], z = cantos[, 3],
                       i = c(0, 0), j = c(1, 2), k = c(2, 3), opacity = .18,
                       color = I(cores[["accent"]]), hoverinfo = "skip", name = "plano PC1 × PC2") |>
@@ -572,7 +575,7 @@ fig_pca_3d <- function(vars = c("alt", "nit", "oxy"), altura = 520) {
                            line = list(color = cor_pc[k], width = 7), hoverinfo = "skip",
                            name = paste0("PC", k))
   }
-  plotly::layout(p, showlegend = FALSE, margin = list(l = 0, r = 0, b = 0, t = 0),
+  plotly::layout(p, autosize = FALSE, showlegend = FALSE, margin = list(l = 0, r = 0, b = 0, t = 0),
                  paper_bgcolor = cores[["papel"]],
                  scene = list(xaxis = list(title = rot[[vars[1]]]),
                               yaxis = list(title = rot[[vars[2]]]),

@@ -16,6 +16,7 @@ format:
     fig-align: center
     width: 1250
     height: 750
+    margin: 0.05
 knitr:
   opts_chunk:
     dev.args:
@@ -75,7 +76,7 @@ ld   <- doubs_lda()
 Almeida Júnior, *Caipira picando fumo* (1893), Pinacoteca de São Paulo, domínio público, via Wikimedia Commons.
 :::
 
-## Hoje
+## Hoje {.t39}
 
 Ao final desta aula, você deverá ter compreendido:
 
@@ -95,12 +96,12 @@ de `vegan::mite` ou dados simulados. O código está em
 arquivos `aula05_*.R`.
 :::
 
-## Onde estamos
+## Onde estamos {.t43}
 
 ```{r}
 #| fig-alt: "Mapa dos métodos multidimensionais, com a ordenação restrita, tema da Aula 5, destacada."
 #| fig-height: 5.6
-#| out-height: 590px
+#| out-height: 625px
 mapa_plot("Ordenação restrita")
 ```
 
@@ -108,12 +109,12 @@ mapa_plot("Ordenação restrita")
 
 [Ordenação restrita]{.familia .restrita}
 
-## Análise indireta × direta de gradientes
+## Análise indireta × direta de gradientes {.t36}
 
 ```{r}
 #| fig-alt: "Dois esquemas. Na análise indireta, a matriz Y gera eixos de ordenação, que depois são comparados com a matriz X por correlação ou regressão. Na análise direta, Y e X são comparadas diretamente numa análise canônica."
 #| fig-height: 4.4
-#| out-height: 450px
+#| out-height: 477px
 fig_indireta_direta()
 ```
 
@@ -125,12 +126,12 @@ Inspirado na Fig. 10.4 de [Legendre & Legendre (2012)](`r LL10`). Baseado em
 slides de Michel V. Garey.
 :::
 
-## Quando usar?
+## Quando usar? {.t36}
 
 ```{r}
 #| fig-alt: "Dois esquemas. Nas análises assimétricas, X explica Y: RDA e CCA quando Y contém todas as variáveis, LDA quando Y contém uma classificação dos objetos. Nas simétricas, X e Y têm o mesmo papel e se busca o que há em comum: correlação canônica, co-inércia, Procrustes."
 #| fig-height: 4
-#| out-height: 420px
+#| out-height: 470px
 fig_assim_sim()
 ```
 
@@ -141,7 +142,7 @@ assimétricas, não.
 Baseado em slides de Michel V. Garey.
 :::
 
-## O que as análises assimétricas fazem?
+## O que as análises assimétricas fazem? {.t39}
 
 - Diferentemente da análise indireta de gradiente, usam uma matriz de
   **variáveis preditoras** (os gradientes) para explicar a distribuição dos
@@ -161,7 +162,7 @@ explicativa X, como na regressão.
 *Methods Ecol. Evol.* 2: 269–277.
 :::
 
-## Vantagens e o que é necessário {.medio}
+## Vantagens e o que é necessário
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -189,7 +190,7 @@ Uma relação explicativa não é uma relação causal: a RDA mostra associaçã
 e a causa depende do delineamento.
 :::
 
-## RDA e CCA {.medio}
+## RDA e CCA
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -216,9 +217,9 @@ e a causa depende do delineamento.
 - Bem menos preditoras do que objetos: com $m$ preditoras próximas de
   $n - 1$, o $R^2$ tende a 1 mesmo sem relação real.
 
-## Um exemplo: girinos e poças
+## Um exemplo: girinos e poças {.t36}
 
-![](../assets/terceiros/provete2011-poca.jpg){fig-align="center" height="390px" fig-alt="Ilustração em preto e branco de uma poça cercada de vegetação, com 18 espécies de anuros numeradas, cada uma num micro-hábitat: árvores, arbustos, capim na margem, plantas emergentes, folhas flutuantes e trechos de água aberta."}
+![](../assets/terceiros/provete2011-poca.jpg){fig-align="center" height="406px" fig-alt="Ilustração em preto e branco de uma poça cercada de vegetação, com 18 espécies de anuros numeradas, cada uma num micro-hábitat: árvores, arbustos, capim na margem, plantas emergentes, folhas flutuantes e trechos de água aberta."}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -236,13 +237,13 @@ Ilustração de [Provete et al. (2011)](https://doi.org/10.1590/S1676-0603201100
 *Biota Neotrop.* 11(2): 377–391. Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## Girinos e poças: as duas matrizes
+## Girinos e poças: as duas matrizes {.t43}
 
 ```{r}
 #| fig-alt: "Esquema das duas matrizes do exemplo. Em cima, três variáveis ambientais (tipos de vegetação, densidade da vegetação e porcentagem da superfície da poça exposta), unidas por uma chave, formam a matriz X, com uma linha por poça. Embaixo, silhuetas de três anuros, unidas por outra chave, formam a matriz Y, de presença e ausência das espécies nas mesmas poças."
-#| fig-width: 10
-#| fig-height: 7.4
-#| out-height: 540px
+#| fig-width: 8.6
+#| fig-height: 6.4
+#| out-height: 551px
 fig_girinos_matrizes()
 ```
 
@@ -256,24 +257,24 @@ Dennis C. Murphy e plag665 (CC0 1.0).
 
 [Ordenação restrita]{.familia .restrita}
 
-## Da regressão múltipla à RDA
+## Da regressão múltipla à RDA {.t36}
 
 ```{r}
 #| fig-alt: "Dois esquemas. Na regressão múltipla, um vetor y é modelado por uma matriz X. Na RDA, uma matriz Y inteira é modelada por X."
 #| fig-height: 4
-#| out-height: 440px
+#| out-height: 510px
 fig_regressao_rda()
 ```
 
 Lembre-se de padronizar as variáveis preditoras e de eliminar a
 multicolinearidade.
 
-## A RDA em dois passos
+## A RDA em dois passos {.t43}
 
 ```{r}
 #| fig-alt: "Fluxograma da RDA. Passo 1: cada coluna de Y é regredida em X, gerando os valores ajustados Ŷ e os resíduos. Passo 2: a PCA de Ŷ gera os autovetores U; com eles se calculam os escores dos locais no espaço de Y (F = YU) e os escores ajustados no espaço de X (Z = ŶU). Os resíduos também podem passar por uma PCA."
 #| fig-height: 5
-#| out-height: 540px
+#| out-height: 454px
 fig_rda_passos()
 ```
 
@@ -282,7 +283,7 @@ Inspirado na Fig. 11.2 de [Legendre & Legendre (2012)](`r LL11`). Baseado em
 slides de Thiago Gonçalves-Souza.
 :::
 
-## Passo 1: regressão de cada variável de Y em X {.medio}
+## Passo 1: regressão de cada variável de Y em X {.t43}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -301,7 +302,7 @@ Como X e Y estão centradas, não há intercepto.
 #| fig-alt: "Regressão simulada de Y1 em X1: pontos azuis observados, a reta ajustada em vermelho e, sobre ela, os valores ajustados em vermelho, ligados aos observados por segmentos tracejados."
 #| fig-width: 6.4
 #| fig-height: 4.8
-#| out-height: 480px
+#| out-height: 499px
 fig_ajustados()
 ```
 :::
@@ -311,7 +312,7 @@ fig_ajustados()
 Dados simulados. Baseado em slides de M. Collyer.
 :::
 
-## Passo 2: a PCA dos valores ajustados
+## Passo 2: a PCA dos valores ajustados {.t39}
 
 ```{r}
 #| fig-alt: "Esquema do passo 2. A matriz Ŷ passa por uma PCA, que gera os autovalores (a variação de cada eixo canônico), os autovetores U (os pesos das espécies) e os escores de locais, espécies e preditoras. Uma seta vermelha indica a redução do espaço multidimensional aos poucos eixos que concentram a variação explicada por X."
@@ -328,13 +329,13 @@ A PCA do passo 2 só faz sentido se a relação entre X e Y for significativa
 Redesenhado de slides de Thiago Gonçalves-Souza.
 :::
 
-## Passo 2: dois tipos de escores dos locais
+## Passo 2: dois tipos de escores dos locais {.t43}
 
 ```{r}
 #| fig-alt: "Esquema com duas linhas. Em cima, a matriz Y multiplicada pelos autovetores U dá F = YU, a combinação linear dos dados observados, chamada no vegan de site scores (wa). Embaixo, a matriz Ŷ multiplicada pelos mesmos autovetores dá Z = ŶU, a combinação linear dos valores ajustados, chamada de site constraints (lc); uma chave sob Ŷ e U indica a distribuição das espécies predita pelo ambiente."
 #| fig-width: 10.5
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_rda_escores()
 ```
 
@@ -343,7 +344,7 @@ Redesenhado de slides de Thiago Gonçalves-Souza;
 [Legendre & Legendre (2012), seção 11.1](`r LL11`).
 :::
 
-## Os dois escores nos peixes do Doubs {.medio}
+## Os dois escores nos peixes do Doubs
 
 :::: {.columns}
 ::: {.column width="58%"}
@@ -369,7 +370,7 @@ RDA: combinações lineares entre Y e X. CCA: as mesmas operações, mas
 ponderadas.
 :::
 
-## Diferença entre RDA e CCA {.medio}
+## Diferença entre RDA e CCA {.t30}
 
 - A CCA é a forma **ponderada** da RDA:
   - regressão múltipla ponderada;
@@ -395,7 +396,7 @@ $$\hat{\mathbf{Y}} = \mathbf{D}(p_{i+})^{1/2}\, \mathbf{X}_{st}\, [\mathbf{X}_{s
 
 [Ordenação restrita]{.familia .restrita}
 
-## Quanta variação é explicada? {.medio}
+## Quanta variação é explicada?
 
 A PCA do passo 2 só faz sentido se houver uma relação significativa entre X
 e Y.
@@ -423,7 +424,7 @@ Peixes do Doubs (Hellinger), 10 variáveis ambientais: $R^2 = `r numm(r2$r.squar
 $R^2_a = `r numm(r2$adj.r.squared, 3)`$.
 :::
 
-## Testes de significância {.medio}
+## Testes de significância
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -461,7 +462,7 @@ Três eixos significativos.
 
 [Ordenação restrita]{.familia .restrita}
 
-## Três informações num só gráfico
+## Três informações num só gráfico {.t36}
 
 - **Locais** (pontos), **variáveis preditoras** (setas) e **respostas**, como
   as espécies.
@@ -478,7 +479,7 @@ Três eixos significativos.
 | Ângulos entre as setas | não | refletem correlações |
 :::
 
-## Montando um triplot {.medio}
+## Montando um triplot {.t43}
 
 :::: {.columns}
 ::: {.column width="38%"}
@@ -488,6 +489,7 @@ Três eixos significativos.
 :::
 ::: {.column width="62%"}
 ```{r}
+#| crop: false
 #| fig-alt: "Triplot esquemático de uma RDA, etapa 1 de 6: só os oito locais."
 #| fig-width: 6.4
 #| fig-height: 6.2
@@ -497,7 +499,7 @@ fig_triplot_camadas(1)
 :::
 ::::
 
-## Montando um triplot {.medio}
+## Montando um triplot {.t43}
 
 :::: {.columns}
 ::: {.column width="38%"}
@@ -508,6 +510,7 @@ fig_triplot_camadas(1)
 :::
 ::: {.column width="62%"}
 ```{r}
+#| crop: false
 #| fig-alt: "Triplot esquemático de uma RDA, etapa 2 de 6: os locais e seis espécies."
 #| fig-width: 6.4
 #| fig-height: 6.2
@@ -517,7 +520,7 @@ fig_triplot_camadas(2)
 :::
 ::::
 
-## Montando um triplot {.medio}
+## Montando um triplot {.t43}
 
 :::: {.columns}
 ::: {.column width="38%"}
@@ -529,6 +532,7 @@ fig_triplot_camadas(2)
 :::
 ::: {.column width="62%"}
 ```{r}
+#| crop: false
 #| fig-alt: "Triplot esquemático de uma RDA, etapa 3 de 6: os locais, as espécies e quatro setas de variáveis ambientais (Temp, Umidade, Luminosidade e pH)."
 #| fig-width: 6.4
 #| fig-height: 6.2
@@ -538,7 +542,7 @@ fig_triplot_camadas(3)
 :::
 ::::
 
-## Montando um triplot {.medio}
+## Montando um triplot {.t43}
 
 :::: {.columns}
 ::: {.column width="38%"}
@@ -549,6 +553,7 @@ O **ângulo** entre as setas reflete a **correlação** entre as variáveis: Lum
 :::
 ::: {.column width="62%"}
 ```{r}
+#| crop: false
 #| fig-alt: "Triplot esquemático de uma RDA, etapa 4 de 6: o triplot completo, com um arco verde marcando o ângulo entre as setas de Luminosidade e de pH."
 #| fig-width: 6.4
 #| fig-height: 6.2
@@ -558,7 +563,7 @@ fig_triplot_camadas(4)
 :::
 ::::
 
-## Montando um triplot {.medio}
+## Montando um triplot {.t43}
 
 :::: {.columns}
 ::: {.column width="38%"}
@@ -569,6 +574,7 @@ A **distância** entre os objetos aproxima a sua **distância euclidiana**: loca
 :::
 ::: {.column width="62%"}
 ```{r}
+#| crop: false
 #| fig-alt: "Triplot esquemático de uma RDA, etapa 5 de 6: o triplot completo, com uma seta verde ligando o local 1 ao local 8."
 #| fig-width: 6.4
 #| fig-height: 6.2
@@ -578,7 +584,7 @@ fig_triplot_camadas(5)
 :::
 ::::
 
-## Montando um triplot {.medio}
+## Montando um triplot {.t43}
 
 :::: {.columns}
 ::: {.column width="38%"}
@@ -589,6 +595,7 @@ fig_triplot_camadas(5)
 :::
 ::: {.column width="62%"}
 ```{r}
+#| crop: false
 #| fig-alt: "Triplot esquemático de uma RDA, etapa 6 de 6: o triplot completo, com a projeção perpendicular da espécie sp4 sobre a seta do pH marcada em verde."
 #| fig-width: 6.4
 #| fig-height: 6.2
@@ -602,7 +609,7 @@ fig_triplot_camadas(6)
 Esquema; redesenhado de slides de Thiago Gonçalves-Souza.
 :::
 
-## Triplot da RDA: scaling 2 {.medio}
+## Triplot da RDA: scaling 2 {.t39}
 
 :::: {.columns}
 ::: {.column width="60%"}
@@ -628,7 +635,7 @@ Peixes do Doubs (Hellinger) e variáveis ambientais padronizadas, como em
 Gonçalves-Souza.
 :::
 
-## Triplot da RDA: scaling 1 {.medio}
+## Triplot da RDA: scaling 1 {.t39}
 
 :::: {.columns}
 ::: {.column width="60%"}
@@ -636,7 +643,7 @@ Gonçalves-Souza.
 #| fig-alt: "Triplot da RDA dos peixes do Doubs em scaling 1. Os locais se espalham mais; as setas das variáveis ficam mais curtas."
 #| fig-width: 7
 #| fig-height: 6
-#| out-height: 600px
+#| out-height: 576px
 fig_triplot(rda1, 1)
 ```
 :::
@@ -648,7 +655,7 @@ fig_triplot(rda1, 1)
 :::
 ::::
 
-## Preditoras categóricas no triplot {.medio}
+## Preditoras categóricas no triplot
 
 :::: {.columns}
 ::: {.column width="62%"}
@@ -675,7 +682,7 @@ Dados `dune` e `dune.env` do `vegan`. Inspirado na Fig. 11.3 de
 [Legendre & Legendre (2012)](`r LL11`).
 :::
 
-## Triplot da CCA {.medio}
+## Triplot da CCA {.t43}
 
 :::: {.columns}
 ::: {.column width="60%"}
@@ -683,7 +690,7 @@ Dados `dune` e `dune.env` do `vegan`. Inspirado na Fig. 11.3 de
 #| fig-alt: "Triplot da CCA dos peixes do Doubs em scaling 2. A projeção perpendicular da truta (Satr) sobre a seta do oxigênio está marcada com uma linha tracejada."
 #| fig-width: 7
 #| fig-height: 6
-#| out-height: 560px
+#| out-height: 582px
 fig_triplot(cca1, 2, projecao = "Satr", variavel = "oxy")
 ```
 :::
@@ -700,7 +707,7 @@ Aqui, a truta (Satr) e o oxigênio dissolvido.
 [Legendre & Legendre (2012), seção 11.2](`r LL11`).
 :::
 
-## Abundância de espécies na RDA {.medio}
+## Abundância de espécies na RDA {.t39}
 
 :::: {.columns}
 ::: {.column width="42%"}
@@ -715,7 +722,7 @@ Aqui, a truta (Satr) e o oxigênio dissolvido.
 #| fig-alt: "Duas PCoAs dos três locais do exemplo do duplo zero. Com a distância euclidiana nos dados brutos, x2 e x3, que não têm nenhuma espécie em comum, ficam próximos, e x1 fica longe. Com a Hellinger, x1 e x2, que compartilham todas as espécies, ficam juntos, e x3 fica longe."
 #| fig-width: 7.4
 #| fig-height: 4
-#| out-height: 390px
+#| out-height: 382px
 fig_rda_hellinger()
 ```
 
@@ -744,19 +751,28 @@ Wikimedia Commons.
 
 [Ordenação restrita]{.familia .restrita}
 
-## Quando usar uma CCA ou uma RDA?
+## Quando usar uma CCA ou uma RDA? {.t43}
 
 ```{r}
 #| fig-alt: "Chave de decisão. Se o interesse é só a parte da estrutura da comunidade ligada às variáveis medidas, pergunta-se que relação as espécies têm com as variáveis: unimodal, CCA; linear, RDA. Se não, use uma ordenação irrestrita."
 #| fig-height: 3.4
-#| out-height: 290px
+#| out-height: 400px
+#| fig-width: 9
 fig_escolha_cca()
 ```
 
+::: {.ref}
+Inspirado na Fig. 21.1 de McCune & Grace (2002) e em D. Zelený,
+[*Analysis of community ecology data in R*](https://www.davidzeleny.net/anadat-r/doku.php/en:ordination).
+:::
+
+## Resposta linear ou unimodal? {.t43}
+
 ```{r}
 #| fig-alt: "Dois gráficos da mesma curva de resposta unimodal. Num trecho curto do gradiente, uma reta descreve bem a resposta (RDA). No gradiente longo, a reta fica achatada e não descreve a curva (CCA)."
-#| fig-height: 3.2
-#| out-height: 235px
+#| fig-height: 4.6
+#| out-height: 418px
+#| fig-width: 10
 fig_gradiente()
 ```
 
@@ -765,7 +781,7 @@ Inspirado na Fig. 21.1 de McCune & Grace (2002) e em D. Zelený,
 [*Analysis of community ecology data in R*](https://www.davidzeleny.net/anadat-r/doku.php/en:ordination).
 :::
 
-## Gradiente longo ou curto? {.medio}
+## Gradiente longo ou curto? {.t43}
 
 - Faça uma **DCA** (Aula 4) e veja o comprimento do DCA1, em desvios-padrão (DP).
   - Unimodal (CCA): mais de 4 DP; as espécies se substituem totalmente.
@@ -782,7 +798,7 @@ Inspirado na Fig. 21.1 de McCune & Grace (2002) e em D. Zelený,
 
 [Ordenação restrita]{.familia .restrita}
 
-## Seleção progressiva (forward selection) {.medio}
+## Seleção progressiva (forward selection)
 
 1. Calcule a contribuição de cada uma das $m$ preditoras, uma por vez.
 2. Teste a significância da melhor.
@@ -804,7 +820,7 @@ A seleção progressiva é liberal demais. Por isso:
 89: 2623–2632. Baseado em slides de P. Legendre.
 :::
 
-## Seleção de variáveis no R {.medio}
+## Seleção de variáveis no R
 
 ::: {.tabela-grande}
 | Função | Progressiva | Regressiva | $R^2_a$ | Fatores |
@@ -844,7 +860,7 @@ Baseado em slides de P. Legendre.
 
 [Ordenação restrita]{.familia .restrita}
 
-## RDA baseada em distâncias (db-RDA) {.medio}
+## RDA baseada em distâncias (db-RDA) {.t36}
 
 - Permite usar **qualquer** matriz de distâncias para relacionar a composição
   com variáveis ambientais ou espaciais.
@@ -854,7 +870,7 @@ Baseado em slides de P. Legendre.
 ```{r}
 #| fig-alt: "Três caminhos para a ordenação restrita. Clássico: Y bruto e X numa RDA ou CCA. tb-RDA: Y transformado por Hellinger ou chord e X numa RDA. db-RDA: Y bruto vira uma matriz de distâncias, a PCoA dá as coordenadas principais, que entram numa RDA com X."
 #| fig-height: 4.2
-#| out-height: 390px
+#| out-height: 328px
 fig_tb_db()
 ```
 
@@ -863,7 +879,7 @@ fig_tb_db()
 *Ecol. Monogr.* 69: 1–24. Inspirado na Fig. 11.6 de [Legendre & Legendre (2012)](`r LL11`).
 :::
 
-## tb-RDA ou db-RDA?
+## tb-RDA ou db-RDA? {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -912,9 +928,9 @@ Distâncias que pedem db-RDA:
 ::: {.column width="48%"}
 ```{r}
 #| fig-alt: "Mapa das 70 parcelas de musgo do conjunto mite, com círculos proporcionais à abundância do ácaro LRUG. A espécie é abundante numa parte da área e rara ou ausente em outra: a abundância tem estrutura espacial."
-#| fig-width: 4.4
-#| fig-height: 6
-#| out-height: 560px
+#| fig-width: 3.9
+#| fig-height: 5.6
+#| out-height: 582px
 fig_mite_mapa()
 ```
 :::
@@ -926,7 +942,7 @@ fig_mite_mapa()
 Ácaros de `vegan::mite`.
 :::
 
-## Mapas de autovetores: PCNM = dbMEM {.medio}
+## Mapas de autovetores: PCNM = dbMEM {.t36}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -938,10 +954,10 @@ fig_mite_mapa()
 :::
 ::: {.column width="55%"}
 ```{r}
-#| fig-alt: "Dois mapas das 70 parcelas dos ácaros. Cada parcela é um quadrado preto (valor positivo) ou branco (negativo), com área proporcional ao valor do autovetor. O PCNM 1 separa a metade de cima da de baixo, um padrão amplo; o PCNM 8 alterna manchas menores."
-#| fig-width: 5.6
-#| fig-height: 6.6
-#| out-height: 580px
+#| fig-alt: "Dois mapas das 70 parcelas dos ácaros. Cada parcela é um quadrado preto (valor positivo) ou branco (negativo), com área proporcional ao valor do autovetor. O PCNM 1 é negativo no meio da área e positivo nas pontas, um padrão amplo; o PCNM 8 alterna manchas menores."
+#| fig-width: 7
+#| fig-height: 5.4
+#| out-height: 522px
 fig_pcnm_mite()
 ```
 :::
@@ -953,7 +969,7 @@ fig_pcnm_mite()
 Parcelas de `vegan::mite.xy`.
 :::
 
-## dbMEM passo a passo: as distâncias
+## dbMEM passo a passo: as distâncias {.t39}
 
 ```{r}
 #| fig-alt: "Um transecto de 10 pontos igualmente espaçados e, abaixo, o triângulo inferior da matriz de distâncias euclidianas entre eles, com valores de 1 a 9."
@@ -965,7 +981,7 @@ fig_dbmem_dist()
 
 **1º passo**: calcular a distância entre os pontos.
 
-## dbMEM passo a passo: o truncamento
+## dbMEM passo a passo: o truncamento {.t36}
 
 ```{r}
 #| fig-alt: "Duas matrizes de distância do transecto lado a lado. Na primeira, as distâncias iguais a 1, na diagonal, estão em vermelho (pequenas) e as demais em azul (grandes). Uma seta leva à matriz truncada, em que todas as distâncias grandes viraram 4."
@@ -978,7 +994,7 @@ fig_dbmem_trunca()
 **2º passo**: o limiar (*thresh*), tirado da árvore geradora mínima, separa as
 distâncias em pequenas e grandes.
 
-## dbMEM passo a passo: a PCoA {.medio}
+## dbMEM passo a passo: a PCoA
 
 :::: {.columns}
 ::: {.column width="42%"}
@@ -990,7 +1006,7 @@ distâncias em pequenas e grandes.
 #| fig-alt: "Autovalores da PCoA da matriz truncada do transecto de 10 pontos: seis positivos, em verde, um zero e três negativos, em vermelho."
 #| fig-width: 5.4
 #| fig-height: 4.4
-#| out-height: 380px
+#| out-height: 403px
 fig_dbmem_pcoa()
 ```
 :::
@@ -999,7 +1015,7 @@ fig_dbmem_pcoa()
 #| fig-alt: "Quatro dbMEMs num transecto de 35 pontos. O dbMEM 1 e o dbMEM 2 são ondas longas, de escala ampla; o dbMEM 15 e o dbMEM 16 oscilam rapidamente, em escala fina."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 572px
 fig_pcnm_transecto()
 ```
 :::
@@ -1009,7 +1025,7 @@ fig_pcnm_transecto()
 [Legendre & Legendre (2012), cap. 14](`r LL14`).
 :::
 
-## Generalização: os MEMs {.medio}
+## Generalização: os MEMs {.t27}
 
 - Generalização dos dbMEMs para **qualquer rede de conexões** entre os pontos
   (Griffith & Peres-Neto 2006; Dray et al. 2006, que unificam os filtros
@@ -1019,8 +1035,8 @@ fig_pcnm_transecto()
 
 ```{r}
 #| fig-alt: "Quatro redes de conexão entre as 70 parcelas dos ácaros, da mais conectada à menos: triangulação de Delaunay, grafo de Gabriel, vizinhança relativa e árvore geradora mínima."
-#| fig-width: 12
-#| fig-height: 6
+#| fig-width: 11
+#| fig-height: 5.6
 #| out-height: 400px
 fig_redes_mem()
 ```
@@ -1044,7 +1060,7 @@ Georges de La Tour, *A cartomante* (c. 1630), domínio público, via Wikimedia
 Commons.
 :::
 
-## RDA parcial
+## RDA parcial {.t36}
 
 - Permite **controlar covariáveis** ao analisar o efeito de X em Y: tempo,
   espaço, filogenia.
@@ -1059,23 +1075,27 @@ Exemplo: o efeito do ambiente (X) na composição (Y), controlando o espaço
 (W). Assim se separa o efeito do ambiente do da proximidade entre os locais.
 :::
 
-## RDA parcial, passo a passo
+## RDA parcial, passos 1 e 2: os resíduos {.t43}
 
 ```{r}
 #| fig-alt: "Dois gráficos de dispersão simulados. No primeiro, Y contra a covariável W, com a reta ajustada e os resíduos em vermelho. No segundo, X contra W, também com os resíduos."
-#| fig-height: 3.8
-#| out-height: 340px
+#| fig-height: 4.6
+#| out-height: 551px
+#| fig-width: 10
 fig_parcial_passos()
 ```
 
+## RDA parcial, passo 3: a RDA dos resíduos {.t43}
+
 ```{r}
 #| fig-alt: "Esquema do terceiro passo: RDA dos resíduos de Y em W contra os resíduos de X em W, ou, alternativamente, RDA de Y contra os resíduos de X em W. Os resíduos de X em W são a variação ambiental não explicada pelo espaço."
-#| fig-height: 3
-#| out-height: 240px
+#| fig-height: 3.6
+#| out-height: 427px
+#| fig-width: 9
 fig_parcial_esquema()
 ```
 
-## RDA parcial no R {.medio}
+## RDA parcial no R
 
 ::: {.codigo-compacto}
 ```{r}
@@ -1105,7 +1125,7 @@ knitr::kable(tab_rda_parcial(vp), align = "lrr")
 
 [Ordenação restrita]{.familia .restrita}
 
-## Partição de variância {.medio}
+## Partição de variância {.t39}
 
 :::: {.columns}
 ::: {.column width="48%"}
@@ -1113,7 +1133,7 @@ knitr::kable(tab_rda_parcial(vp), align = "lrr")
 #| fig-alt: "Esquema: a matriz Y recebe setas de duas matrizes explicativas, X, ambiental, e W, espacial."
 #| fig-width: 5.4
 #| fig-height: 4
-#| out-height: 380px
+#| out-height: 312px
 fig_varpart_ideia()
 ```
 :::
@@ -1132,13 +1152,13 @@ $$R^2_{\mathbf{Y}_{res|W}\,|\,\mathbf{X}_{res|W}} = \frac{SS(\hat{\mathbf{Y}})}{
 *Ecology* 87: 2614–2625.
 :::
 
-## Passos 1 a 3: três regressões
+## Passos 1 a 3: três regressões {.t43}
 
 ```{r}
 #| fig-alt: "Três linhas de matrizes. Passo 1: Y regredida em X dá o R² de Y em X, igual às frações a mais b. Passo 2: Y regredida em W dá b mais c. Passo 3: Y regredida em X mais W dá a mais b mais c. Os valores são os R² ajustados dos ácaros."
 #| fig-width: 11
 #| fig-height: 4.4
-#| out-height: 450px
+#| out-height: 396px
 fig_varpart_regressoes(vp)
 ```
 
@@ -1151,7 +1171,7 @@ substrato e conteúdo de água; W = `r length(vp$sel)` PCNMs selecionados.
 #| fig-alt: "As frações individuais por diferença entre as regressões, desenhadas como pequenas matrizes. [a] é o R² de Y em X mais W menos o de Y em W; [b] é o de Y em X mais o de Y em W menos o de Y em X mais W; [c] é o de Y em X mais W menos o de Y em X. Passo 5: [d] é 1 menos a soma das três frações."
 #| fig-width: 10
 #| fig-height: 5
-#| out-height: 470px
+#| out-height: 479px
 fig_varpart_fracoes(vp)
 ```
 
@@ -1160,19 +1180,19 @@ Use os $R^2$ **ajustados**. As frações [a] e [c] podem ser testadas com RDAs
 parciais; a [b] não tem teste.
 :::
 
-## A partição nos ácaros
+## A partição nos ácaros {.t43}
 
 ```{r}
 #| fig-alt: "Barra da partição de variância dos ácaros: [a] só ambiente, 6%; [b] compartilhada, 25%; [c] só espaço, 20%; [d] não explicada, 50%. Uma linha acima marca a fração explicada pelo ambiente, [a] mais [b]; uma linha abaixo, a explicada pelo espaço, [b] mais [c]."
 #| fig-height: 3.2
-#| out-height: 330px
+#| out-height: 389px
 fig_varpart(vp)
 ```
 
 [b] é a **variação ambiental espacialmente estruturada**: o ambiente e o
 espaço explicam a mesma parte da composição.
 
-## Partição de variância no R
+## Partição de variância no R {.t36}
 
 ::: {.codigo-compacto}
 ```{r}
@@ -1199,7 +1219,7 @@ anova(rda(mite.h ~ SubsDens + WatrCont + Condition(as.matrix(mite.pcnm[, sel])),
 
 [Ordenação restrita]{.familia .restrita}
 
-## Quando usar? E os pressupostos
+## Quando usar? E os pressupostos {.t36}
 
 - Testar o pertencimento de objetos a grupos.
 - Encontrar os descritores (por exemplo, variáveis ambientais) que melhor
@@ -1214,7 +1234,7 @@ anova(rda(mite.h ~ SubsDens + WatrCont + Condition(as.matrix(mite.pcnm[, sel])),
 - **Homogeneidade** das matrizes de covariância dentro dos grupos: teste com
   `vegan::betadisper()` (Aula 6).
 
-## Como funciona? {.medio}
+## Como funciona?
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -1229,9 +1249,9 @@ anova(rda(mite.h ~ SubsDens + WatrCont + Condition(as.matrix(mite.pcnm[, sel])),
 ::: {.column width="55%"}
 ```{r}
 #| fig-alt: "Dois grupos simulados, A e B. No plano de x1 por x2, as nuvens se sobrepõem e as densidades em x1 também. No eixo discriminante LD1, as densidades dos dois grupos ficam quase separadas."
-#| fig-width: 6.6
-#| fig-height: 4.8
-#| out-height: 480px
+#| fig-width: 7
+#| fig-height: 6.1
+#| out-height: 580px
 fig_lda_ideia()
 ```
 :::
@@ -1241,7 +1261,7 @@ fig_lda_ideia()
 Dados simulados, inspirados na Fig. 11.11 de [Legendre & Legendre (2012)](`r LL11`), p. 673–90.
 :::
 
-## Distância de Mahalanobis {.medio}
+## Distância de Mahalanobis
 
 :::: {.columns}
 ::: {.column width="48%"}
@@ -1260,7 +1280,7 @@ $D$ = `r num(sqrt(mh$D2), 2)`.
 #| fig-alt: "Os dois grupos simulados, A e B, com os losangos nas médias ligados por uma seta, d12, e elipses da covariância conjunta. As elipses são alongadas na diagonal, e a seta entre as médias é perpendicular a esse alongamento."
 #| fig-width: 6
 #| fig-height: 6
-#| out-height: 560px
+#| out-height: 582px
 fig_mahal_grupos()
 ```
 :::
@@ -1270,7 +1290,7 @@ fig_mahal_grupos()
 [Legendre & Legendre (2012), seção 7.4](`r LL7`); Aula 2.
 :::
 
-## O algoritmo
+## O algoritmo {.t39}
 
 1. Calcula a separação entre os grupos (a variância **entre** grupos, $\mathbf{B}$).
 2. Calcula a variância **dentro** dos grupos ($\mathbf{W}$: a distância de cada
@@ -1285,7 +1305,7 @@ fig_mahal_grupos()
 de 0 (máxima separação) a 1 (nenhuma separação entre os grupos).
 :::
 
-## A LDA nos grupos do Doubs {.medio}
+## A LDA nos grupos do Doubs {.t39}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -1293,7 +1313,7 @@ de 0 (máxima separação) a 1 (nenhuma separação entre os grupos).
 #| fig-alt: "Os 29 locais do Doubs no espaço discriminante LD1 por LD2, coloridos pelos quatro grupos definidos pelos peixes. O grupo 1 fica à esquerda, o grupo 2 perto do centro, o grupo 3 à direita dele e o grupo 4 na extremidade direita."
 #| fig-width: 6.2
 #| fig-height: 5.6
-#| out-height: 560px
+#| out-height: 381px
 fig_lda_doubs()
 ```
 :::
@@ -1313,7 +1333,7 @@ Como em [Borcard et al. (2018), cap. 6](`r BOR6`). LDA calculada com a função
 `lda_manual()` em `R/aula05_lda.R`.
 :::
 
-## Classificar novos objetos
+## Classificar novos objetos {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -1338,7 +1358,7 @@ knitr::kable(data.frame(Grupo = rownames(tb), tb, check.names = FALSE), align = 
 :::
 ::::
 
-## A matriz de confusão {.medio}
+## A matriz de confusão
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -1346,7 +1366,7 @@ knitr::kable(data.frame(Grupo = rownames(tb), tb, check.names = FALSE), align = 
 #| fig-alt: "Matriz de confusão da LDA do Doubs: grupos observados nas linhas e atribuídos nas colunas. As células da diagonal, em verde, são os acertos; as de fora, em vermelho, os erros."
 #| fig-width: 5.6
 #| fig-height: 5.8
-#| out-height: 560px
+#| out-height: 627px
 fig_confusao(ld$fit$tabela)
 ```
 :::
@@ -1366,13 +1386,13 @@ fig_confusao(ld$fit$tabela)
 
 [Ordenação restrita]{.familia .restrita}
 
-## Análises simétricas {.medio}
+## Análises simétricas {.t27}
 
 ```{r}
 #| fig-alt: "Três colunas, cada uma com as matrizes Y e X. Todas maximizam o quadrado da covariância entre as combinações lineares de X e de Y, que é a correlação ao quadrado vezes as duas variâncias. Na correlação canônica, as duas variâncias são fixadas em 1, e só a correlação é maximizada. Na RDA e na CCA, só a variância de X é fixada, e Y aparece maior. Na co-inércia, não há restrição: maximiza-se a covariância."
 #| fig-width: 10
 #| fig-height: 5
-#| out-height: 340px
+#| out-height: 388px
 fig_cancor_rda_coia()
 ```
 
@@ -1395,7 +1415,7 @@ Redesenhado de [Dray, Chessel & Thioulouse (2003a)](https://doi.org/10.1890/03-0
 *Écoscience* 10: 110–119 (co-inércia procrusteana).
 :::
 
-## A família da co-inércia {.medio}
+## A família da co-inércia {.t36}
 
 :::: {.columns}
 ::: {.column width="58%"}
@@ -1403,7 +1423,7 @@ Redesenhado de [Dray, Chessel & Thioulouse (2003a)](https://doi.org/10.1890/03-0
 #| fig-alt: "Esquemas de matrizes das análises derivadas da co-inércia. Co-inércia: Y e X ligadas por uma seta dupla. RLQ: a matriz L, de locais por espécies, ligada a R, de locais por ambiente, e a Q, de atributos das espécies. Co-inércia múltipla: uma pilha de tabelas Yi. Análise de concordância: uma pilha de Yi ligada a X. Within e between class: Y e X divididas em grupos por linhas tracejadas. STATICO: uma pilha de Yi ligada a uma pilha de Xi, no tempo."
 #| fig-width: 8
 #| fig-height: 7
-#| out-height: 565px
+#| out-height: 554px
 fig_coinercia_derivados()
 ```
 :::
@@ -1423,11 +1443,11 @@ Redesenhado de [Dray, Chessel & Thioulouse (2003a)](https://doi.org/10.1890/03-0
 [Blanchet et al. (2014)](https://doi.org/10.1890/13-0648.1) *Ecol. Monogr.* 84: 491–511.
 :::
 
-## RLQ: atributos e ambiente {.medio}
+## RLQ: atributos e ambiente {.t27}
 
 :::: {.columns}
 ::: {.column width="50%"}
-![](../assets/terceiros/franco-belussi2017-rlq.png){fig-alt="Esquema da RLQ em duas partes. A: a matriz L, de locais por espécies, fica entre Q, de atributos por espécies, e R, de locais por variáveis ambientais. Uma PCoA ponderada de Q dá um eixo de atributos; uma PCA ponderada de R, um eixo ambiental; a RLQ cruza os dois, maximizando a covariância entre os escores dos locais e os dos atributos. B: extensão com uma matriz filogenética P, ligada aos atributos T, e uma matriz espacial S, ligada às variáveis ambientais E." height="540px"}
+![](../assets/terceiros/franco-belussi2017-rlq.png){fig-alt="Esquema da RLQ em duas partes. A: a matriz L, de locais por espécies, fica entre Q, de atributos por espécies, e R, de locais por variáveis ambientais. Uma PCoA ponderada de Q dá um eixo de atributos; uma PCA ponderada de R, um eixo ambiental; a RLQ cruza os dois, maximizando a covariância entre os escores dos locais e os dos atributos. B: extensão com uma matriz filogenética P, ligada aos atributos T, e uma matriz espacial S, ligada às variáveis ambientais E." height="551px"}
 :::
 ::: {.column width="50%"}
 - Liga os **atributos** das espécies (Q) às **variáveis ambientais** (R)

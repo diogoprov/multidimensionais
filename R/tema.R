@@ -30,13 +30,39 @@ cores_familia <- c(
   "Modelos"              = "#8c3b5e"
 )
 
+# Aumenta de uma vez os títulos, eixos e legendas de todas as figuras.
+escala_texto <- 1.2
+
+# O fundo do patchwork vem do tema global: sem isto, os painéis ganham uma
+# moldura branca sobre o creme do slide.
+theme_set(theme_grey() + theme(plot.background = element_rect(fill = cores[["papel"]], colour = NA)))
+
+# Apara a margem vazia em volta de cada figura (sobretudo as de coord_equal):
+# a imagem fica só com o desenho e pode ocupar o slide inteiro. Nas sequências
+# construídas aos poucos, use `#| crop: false`, senão a figura muda de tamanho
+# de um slide para o outro.
+if (isTRUE(getOption("knitr.in.progress"))) {
+  knitr::knit_hooks$set(crop = function(before, options, envir) {
+    # o knitr chama o hook também com crop: false
+    if (before || !isTRUE(options$crop)) return()
+    for (f in knitr::fig_chunk(options$label, "png", number = seq_len(options$fig.num %||% 1))) {
+      if (!file.exists(f)) next
+      magick::image_read(f) |>
+        magick::image_trim(fuzz = 1) |>
+        magick::image_border(cores[["papel"]], "12x12") |>
+        magick::image_write(f)
+    }
+  })
+  knitr::opts_chunk$set(crop = TRUE)
+}
+
 #' Tema base dos gráficos das aulas
 #'
-#' @param base tamanho base do texto (pt); 15 fica legível projetado
+#' @param base tamanho base do texto (pt), multiplicado por `escala_texto`
 #' @param conceitual TRUE apaga números dos eixos e desenha setas nas
 #'   pontas, para gráficos que ilustram uma ideia e não um conjunto de dados
 tema_aula <- function(base = 15, conceitual = FALSE) {
-  t <- theme_minimal(base_size = base) +
+  t <- theme_minimal(base_size = base * escala_texto) +
     theme(
       plot.background  = element_rect(fill = cores[["papel"]], colour = NA),
       panel.background = element_rect(fill = cores[["papel"]], colour = NA),

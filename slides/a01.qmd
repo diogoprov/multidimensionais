@@ -16,6 +16,7 @@ format:
     fig-align: center
     width: 1250
     height: 750
+    margin: 0.05
 knitr:
   opts_chunk:
     dev.args:
@@ -55,7 +56,7 @@ Pieter Bruegel, o Velho, *A parábola dos cegos* (1568), domínio público, via
 Wikimedia Commons.
 :::
 
-## Hoje
+## Hoje {.t43}
 
 1. O curso: cronograma, avaliação e bibliografia
 2. Tudo começa com uma boa pergunta
@@ -71,37 +72,37 @@ O código está em
 [`R/aula01.R`](https://github.com/diogoprov/multidimensionais/tree/main/R).
 :::
 
-## O mapa da disciplina
+## O mapa da disciplina {.t43}
 
 ```{r}
 #| fig-alt: "Mapa dos métodos multidimensionais, com todas as famílias destacadas: da matriz de dados saem a associação (Aula 2), que leva à classificação (Aula 3), à ordenação irrestrita (Aula 4), à ordenação restrita (Aula 5) e aos testes (Aula 6), e os métodos baseados em modelos (Aula 7)."
 #| fig-height: 5.6
-#| out-height: 590px
+#| out-height: 625px
 mapa_plot()
 ```
 
 # 1. O curso {.secao}
 
-## Cronograma: segunda-feira
+## Cronograma: segunda-feira {.t43}
 
 ```{r}
 #| fig-alt: "Dois cartões. Segunda de manhã: introdução às análises multidimensionais, correlação e covariância, espaço euclidiano e álgebra de matrizes. Segunda à tarde: coeficientes de distância, transformações e padronização, e prática de introdução ao R e cálculo de matrizes de distância."
 #| fig-width: 11
 #| fig-height: 4.6
-#| out-height: 480px
+#| out-height: 547px
 fig_cartoes(tibble::tribble(~titulo, ~texto, ~cor,
   "Manhã (Aula 1)", "• Introdução às análises\n  multidimensionais: objetivos\n  e principais usos\n• Correlação e covariância\n• Espaço euclidiano\n• Álgebra de matrizes: autovetores,\n  autovalores, autoanálise", "#b5473f",
   "Tarde (Aula 2)", "• Coeficientes de distância\n  métricos, semimétricos e\n  não métricos\n• Transformações e padronização\n• Prática: introdução ao R,\n  importação de dados e\n  matrizes de distância", "#6b8e23"),
   larg = 5.2, alt = 4.6, tam = 7)
 ```
 
-## Cronograma: o resto da semana
+## Cronograma: o resto da semana {.t43}
 
 ```{r}
 #| fig-alt: "Quatro cartões, um por dia. Terça: agrupamento hierárquico e não hierárquico (k-means) e espécies indicadoras. Quarta: ordenações irrestritas, PCA, PCoA, nMDS e CA. Quinta: ordenações restritas, CCA, RDA, RDA parcial, db-RDA e LDA. Sexta: Mantel, Mantel parcial, MRM, Procrustes e PROTEST, PERMANOVA e betadisper. Prática à tarde em todos os dias."
 #| fig-width: 11
 #| fig-height: 5.4
-#| out-height: 540px
+#| out-height: 605px
 fig_cartoes(tibble::tribble(~titulo, ~texto, ~cor,
   "Terça (Aula 3)", "• Agrupamento hierárquico e\n  não hierárquico (k-means)\n• Espécies indicadoras (IndVal)\n• Prática à tarde", "#b5473f",
   "Quarta (Aula 4)", "• Ordenações irrestritas:\n  PCA, PCoA, nMDS, CA\n• Prática à tarde", "#c0843d",
@@ -110,13 +111,13 @@ fig_cartoes(tibble::tribble(~titulo, ~texto, ~cor,
   ncol = 2, larg = 5.4, alt = 2.5, tam = 6.6)
 ```
 
-## Ao final do curso
+## Ao final do curso {.t43}
 
 ```{r}
 #| fig-alt: "Três cartões numerados. 1, avaliação: um trabalho final, um relatório Quarto reproduzível com dados próprios ou de repositório aberto, com análise multivariada e interpretação. 2, resumos e mapas mentais fornecidos ao fim da disciplina no Moodle. 3, feedback sobre a disciplina."
-#| fig-width: 11
+#| fig-width: 10
 #| fig-height: 4.4
-#| out-height: 440px
+#| out-height: 484px
 fig_cartoes(tibble::tribble(~titulo, ~texto, ~cor,
   "1. Trabalho final", "Relatório Quarto\nreproduzível, com\ndados próprios ou de\nrepositório aberto:\nanálise multivariada\ne interpretação", "#b5473f",
   "2. Resumos", "Resumos e mapas\nmentais fornecidos\nao fim da disciplina,\nno Moodle", "#c0843d",
@@ -124,13 +125,13 @@ fig_cartoes(tibble::tribble(~titulo, ~texto, ~cor,
   larg = 3.5, alt = 4.2, tam = 7)
 ```
 
-## Avisos
+## Avisos {.t43}
 
 ```{r}
 #| fig-alt: "Três cartões de aviso. O curso está inteiramente no Moodle. Logo, não precisa copiar o slide: melhor acompanhar a aula e perguntar. Os scripts do R já serão fornecidos, e os alunos devem acompanhar junto."
-#| fig-width: 11
+#| fig-width: 10
 #| fig-height: 4
-#| out-height: 400px
+#| out-height: 416px
 fig_cartoes(tibble::tribble(~titulo, ~texto, ~cor,
   "Moodle", "O curso está\ninteiramente\nno Moodle", "#b5473f",
   "Pergunte!", "Não precisa copiar\no slide: melhor\nacompanhar a aula\ne PERGUNTAR", "#6b8e23",
@@ -178,12 +179,12 @@ público, via Wikimedia Commons.
 
 # 2. Tudo começa com uma boa pergunta {.secao}
 
-## Da pergunta à predição
+## Da pergunta à predição {.t43}
 
 ```{r}
 #| fig-width: 12
 #| fig-height: 3.2
-#| out-height: 320px
+#| out-height: 256px
 #| fig-alt: "Fluxograma da esquerda para a direita: pergunta clara, hipóteses, predições, as predições seguem da hipótese?, são testáveis?, planejar a coleta. Se as predições não seguem da hipótese, volta-se às hipóteses; se não são testáveis, volta-se às predições."
 fig_fluxo_pergunta()
 ```
@@ -197,7 +198,7 @@ Life Sciences*, 4ª ed. Oxford University Press. Mesmo esquema da Aula 2 de
 Bioestatística.
 :::
 
-## Dicas para fazer uma boa pergunta
+## Dicas para fazer uma boa pergunta {.t36}
 
 - Uma pergunta científica tem de ser **testável** por meio de observações,
   de experimentos ou dos dois.
@@ -213,7 +214,7 @@ sempre tem resposta "sim, alguma", e isso não ensina nada. Pergunte
 **quanto**, **em que direção** e **de que forma**.
 :::
 
-## O verbo guia a análise
+## O verbo guia a análise {.t36}
 
 ::: {.tabela-grande}
 | A pergunta | O que ela pede |
@@ -228,7 +229,7 @@ Com várias respostas (Y é uma matriz de espécies), o verbo continua guiando a
 escolha: relação → ordenação restrita (Aula 5); efeito de um fator →
 PERMANOVA (Aula 6).
 
-## Como melhorar uma pergunta
+## Como melhorar uma pergunta {.t39}
 
 1. *Existe diferença entre as áreas?* Diferença em quê? Entre quais áreas?
 
@@ -249,12 +250,12 @@ PERMANOVA (Aula 6).
    predição.
 :::
 
-## Hipótese e predição
+## Hipótese e predição {.t43}
 
 ```{r}
 #| fig-width: 8
 #| fig-height: 2.4
-#| out-height: 220px
+#| out-height: 202px
 #| fig-alt: "Diagrama com duas caixas: Nitrogênio no solo aponta para Taxa de crescimento per capita, com um sinal positivo na seta."
 fig_hipotese_n()
 ```
@@ -269,16 +270,16 @@ de uma população de *Pinus*.
 A hipótese é a explicação biológica (o **porquê**). A predição é o que essa
 explicação implica sobre os dados (o **que** devemos ver).
 
-## Fluxograma com perguntas e predições
+## Fluxograma com perguntas e predições {.t39}
 
-![](../assets/terceiros/analises-ecologicas-cap2-fluxograma.png){fig-alt="Fluxograma de pesquisa do capítulo 2 de Análises Ecológicas no R: a pergunta sobre o impacto da invasão de Prosopis juliflora na comunidade nativa e nas propriedades do ecossistema gera predições; as variáveis preditoras, respostas e covariáveis aparecem como caixas de formatos diferentes, ligadas por setas com o sinal esperado de cada efeito." fig-align="center" height="520px"}
+![](../assets/terceiros/analises-ecologicas-cap2-fluxograma.png){fig-alt="Fluxograma de pesquisa do capítulo 2 de Análises Ecológicas no R: a pergunta sobre o impacto da invasão de Prosopis juliflora na comunidade nativa e nas propriedades do ecossistema gera predições; as variáveis preditoras, respostas e covariáveis aparecem como caixas de formatos diferentes, ligadas por setas com o sinal esperado de cada efeito." fig-align="center" height="551px"}
 
 ::: {.ref}
 Figura 2.3 de [Gonçalves-Souza, Provete et al., cap. 2 de *Análises ecológicas no R*](https://analises-ecologicas.com/cap2#fluxograma-conectando-variáveis-para-melhorar-o-desenho-experimental-e-as-análises-estatísticas)
 (da Silva et al. 2022, Nupeea/Canal 6; versão online CC BY-NC 4.0).
 :::
 
-## Hipótese científica e hipótese estatística {.medio}
+## Hipótese científica e hipótese estatística {.t43}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -293,19 +294,19 @@ Figura 2.3 de [Gonçalves-Souza, Provete et al., cap. 2 de *Análises ecológica
 ```{r}
 #| fig-width: 6
 #| fig-height: 4.4
-#| out-height: 430px
+#| out-height: 447px
 #| fig-alt: "Gráfico conceitual com nitrogênio no eixo x e crescimento no eixo y. Os pontos se espalham em torno de uma linha horizontal: o crescimento não muda com o nitrogênio."
 fig_hipotese("nula", "H0: nenhuma relação")
 ```
 :::
 ::::
 
-## Três hipóteses alternativas
+## Três hipóteses alternativas {.t39}
 
 ```{r}
 #| fig-width: 12
 #| fig-height: 3.5
-#| out-height: 340px
+#| out-height: 333px
 #| fig-alt: "Três gráficos conceituais. H1: o crescimento aumenta em linha reta com o nitrogênio. H2: o crescimento aumenta e depois se estabiliza. H3: o crescimento aumenta até um máximo e depois diminui."
 fig_hipoteses_alternativas()
 ```
@@ -315,7 +316,7 @@ fig_hipoteses_alternativas()
 - **H3, unimodal:** N em excesso passa a ser prejudicial (como as respostas
   unimodais das espécies a gradientes, que voltam nas Aulas 4 e 5).
 
-## Conceitos importantes
+## Conceitos importantes {.t36}
 
 - **Unidade amostral**: um *plot* de floresta (uma população de árvores).
 - **Réplica**: vários *plots* distribuídos na floresta.
@@ -330,7 +331,7 @@ fig_hipoteses_alternativas()
 
 # 3. Estudos observacionais e experimentais {.secao}
 
-## Da observação ao modelo causal
+## Da observação ao modelo causal {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -338,7 +339,7 @@ fig_hipoteses_alternativas()
 #| fig-alt: "Fluxograma: das observações saem a análise exploratória de dados, que leva a um modelo descritivo, e a informação sobre causas; os dois levam a um modelo causal, que pode ser testado por um estudo observacional (quase experimental) ou por um experimento controlado de laboratório ou campo. A análise exploratória está destacada."
 #| fig-width: 6.6
 #| fig-height: 5.4
-#| out-height: 560px
+#| out-height: 504px
 fig_observacao_experimento()
 ```
 :::
@@ -359,12 +360,12 @@ Inspirado em [James & McCulloch (1990)](https://doi.org/10.1146/annurev.es.21.11
 *Annu. Rev. Ecol. Syst.* 21: 129–166.
 :::
 
-## Efeito de confundimento
+## Efeito de confundimento {.t36}
 
 ```{r}
 #| fig-width: 8
 #| fig-height: 3.6
-#| out-height: 340px
+#| out-height: 415px
 #| fig-alt: "Diagrama causal com três caixas. A água no solo aponta, com sinal positivo, para o nitrogênio no solo e para a taxa de crescimento. Do nitrogênio para a taxa de crescimento há uma seta com ponto de interrogação."
 fig_confundimento_dag()
 ```
@@ -375,12 +376,12 @@ preditora e a resposta. Aqui, solos mais úmidos retêm mais nitrogênio
 **e** fazem as árvores crescerem mais.
 :::
 
-## Um estudo observacional, com dados simulados
+## Um estudo observacional, com dados simulados {.t43}
 
 ```{r}
 #| fig-width: 12
 #| fig-height: 4.4
-#| out-height: 420px
+#| out-height: 428px
 #| fig-alt: "À esquerda, 60 parcelas mostram o crescimento aumentando com o nitrogênio. À direita, as mesmas parcelas coloridas por classe de umidade: dentro de cada classe a relação com o nitrogênio é bem mais fraca, e as parcelas úmidas estão todas no alto."
 fig_confundimento_dados()
 ```
@@ -388,7 +389,7 @@ fig_confundimento_dados()
 Nesta simulação o nitrogênio **não tem efeito nenhum**: só a água afeta o
 crescimento. Separando por umidade, a relação com o nitrogênio quase some.
 
-## Observacional ou experimental? {.medio}
+## Observacional ou experimental? {.t39}
 
 - **Estudos observacionais** medem as variáveis como elas estão na
   natureza. Não permitem inferir causalidade com segurança: não isolam as
@@ -404,12 +405,12 @@ Shipley (2016) *Cause and Correlation in Biology*, 2ª ed. Cambridge University
 Press; Pearl (2009) *Causality*, 2ª ed. Cambridge University Press.
 :::
 
-## O sorteio distribui a confundidora
+## O sorteio distribui a confundidora {.t36}
 
 ```{r}
 #| fig-width: 12
 #| fig-height: 4.2
-#| out-height: 400px
+#| out-height: 488px
 #| fig-alt: "À esquerda, 30 parcelas sobre um gradiente de umidade, cada uma marcada com C, P ou M conforme o tratamento sorteado; os três tratamentos aparecem misturados ao longo de todo o gradiente. À direita, a água no solo de cada tratamento, com distribuições que se sobrepõem bastante."
 fig_experimento_mapa()
 ```
@@ -417,14 +418,14 @@ fig_experimento_mapa()
 A mesma pergunta como experimento: doses de nitrogênio **sorteadas** entre
 as parcelas. Os três tratamentos aparecem em todo o gradiente de umidade.
 
-## O resultado do experimento
+## O resultado do experimento {.t39}
 
 :::: {.columns}
 ::: {.column width="58%"}
 ```{r}
 #| fig-width: 7
 #| fig-height: 4.6
-#| out-height: 470px
+#| out-height: 461px
 #| fig-alt: "Crescimento per capita das 30 parcelas, separado em controle, pouco nitrogênio e muito nitrogênio. Cada grupo tem dez pontos e, ao lado, a média com intervalo de confiança de 95%. As médias aumentam do controle para muito nitrogênio."
 fig_experimento_resultado()
 ```
@@ -444,7 +445,7 @@ Bioestatística.
 
 # 4. Dois exemplos de estudos observacionais {.secao}
 
-## Resposta de comunidades biológicas {.medio}
+## Resposta de comunidades biológicas {.t43}
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -456,7 +457,7 @@ espécies?
 **Unidade amostral**: poças.
 :::
 ::: {.column width="60%"}
-![](../assets/terceiros/provete2011-poca.jpg){fig-align="center" height="500px" fig-alt="Ilustração de uma poça com 18 espécies de anuros numeradas, cada uma num micro-hábitat: árvores, arbustos, capim na margem, plantas emergentes, folhas flutuantes e água aberta."}
+![](../assets/terceiros/provete2011-poca.jpg){fig-align="center" height="520px" fig-alt="Ilustração de uma poça com 18 espécies de anuros numeradas, cada uma num micro-hábitat: árvores, arbustos, capim na margem, plantas emergentes, folhas flutuantes e água aberta."}
 :::
 ::::
 
@@ -465,53 +466,57 @@ Ilustração de [Provete et al. (2011)](https://doi.org/10.1590/S1676-0603201100
 *Biota Neotrop.* 11(2): 377–391.
 :::
 
-## O que medir em cada poça
+## O que medir em cada poça {.t43}
 
 ```{r}
+#| crop: false
 #| fig-alt: "A ilustração da poça com o rótulo densidade de vegetação, com uma seta para o taboal."
 #| fig-width: 10
 #| fig-height: 7.6
-#| out-height: 590px
+#| out-height: 625px
 fig_poca_camadas(1)
 ```
 
-## O que medir em cada poça
+## O que medir em cada poça {.t43}
 
 ```{r}
+#| crop: false
 #| fig-alt: "A ilustração da poça com os rótulos densidade e tipos de vegetação, com setas para o taboal, os arbustos e as folhas flutuantes."
 #| fig-width: 10
 #| fig-height: 7.6
-#| out-height: 590px
+#| out-height: 625px
 fig_poca_camadas(2)
 ```
 
-## O que medir em cada poça
+## O que medir em cada poça {.t43}
 
 ```{r}
+#| crop: false
 #| fig-alt: "A ilustração da poça com os rótulos de vegetação e uma linha laranja sobre a água: porcentagem da superfície da poça exposta."
 #| fig-width: 10
 #| fig-height: 7.6
-#| out-height: 590px
+#| out-height: 625px
 fig_poca_camadas(3)
 ```
 
-## O que medir em cada poça
+## O que medir em cada poça {.t43}
 
 ```{r}
+#| crop: false
 #| fig-alt: "A ilustração da poça com as três variáveis ambientais e círculos vermelhos em quatro espécies de anuros: as espécies que ocorrem na poça."
 #| fig-width: 10
 #| fig-height: 7.6
-#| out-height: 590px
+#| out-height: 625px
 fig_poca_camadas(4)
 ```
 
-## Das poças às duas matrizes
+## Das poças às duas matrizes {.t43}
 
 ```{r}
 #| fig-alt: "Esquema das duas matrizes do exemplo. Em cima, três variáveis ambientais (tipos de vegetação, densidade da vegetação e porcentagem da superfície da poça exposta), unidas por uma chave, formam a matriz X, com uma linha por poça. Embaixo, silhuetas de três anuros, unidas por outra chave, formam a matriz Y, de presença e ausência das espécies nas mesmas poças."
-#| fig-width: 10
-#| fig-height: 7.4
-#| out-height: 520px
+#| fig-width: 8.6
+#| fig-height: 6.4
+#| out-height: 582px
 fig_girinos_matrizes()
 ```
 
@@ -520,7 +525,7 @@ Valores ilustrativos. Silhuetas do [PhyloPic](https://www.phylopic.org): Luca Le
 Dennis C. Murphy e plag665 (CC0 1.0). Mesmo esquema da Aula 5.
 :::
 
-## Morfologia: cladogênese e forma {.medio}
+## Morfologia: cladogênese e forma
 
 :::: {.columns}
 ::: {.column width="48%"}
@@ -533,7 +538,7 @@ Dennis C. Murphy e plag665 (CC0 1.0). Mesmo esquema da Aula 5.
   como o comprimento do corpo (L.), do fêmur (F.) e da tíbia (T.).
 :::
 ::: {.column width="52%"}
-![](../assets/terceiros/pysanets-medidas-anuro.png){fig-align="center" height="540px" fig-alt="Desenho em traço de uma rã em vista dorsal com as medidas lineares indicadas por setas e abreviaturas: comprimento do corpo (L.), do fêmur (F.), da tíbia (T.), do pé e de partes das mãos e dos dedos."}
+![](../assets/terceiros/pysanets-medidas-anuro.png){fig-align="center" height="562px" fig-alt="Desenho em traço de uma rã em vista dorsal com as medidas lineares indicadas por setas e abreviaturas: comprimento do corpo (L.), do fêmur (F.), da tíbia (T.), do pé e de partes das mãos e dos dedos."}
 :::
 ::::
 
@@ -543,7 +548,7 @@ Ucrânia), via [Wikipédia em ucraniano](https://uk.wikipedia.org/wiki/Файл:
 (CC BY 3.0), recortado.
 :::
 
-## Morfometria geométrica {.medio}
+## Morfometria geométrica {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -551,7 +556,7 @@ Ucrânia), via [Wikipédia em ucraniano](https://uk.wikipedia.org/wiki/Файл:
 #| fig-alt: "A mesma silhueta dorsal de perereca com dez marcos anatômicos numerados em vermelho, do focinho à cloaca, dos dois lados do corpo."
 #| fig-width: 6.6
 #| fig-height: 5.4
-#| out-height: 520px
+#| out-height: 364px
 fig_morfometria("geometrica")
 ```
 :::
@@ -568,7 +573,7 @@ Baseado em slide de Marcos Severgnini. Silhueta de Carlo De Rito,
 [PhyloPic](https://www.phylopic.org) (CC0 1.0).
 :::
 
-## Um conjunto de dados multivariado {.medio}
+## Um conjunto de dados multivariado
 
 :::: {.columns}
 ::: {.column width="60%"}
@@ -597,7 +602,7 @@ Dados simulados.
 
 # 5. Por que métodos multidimensionais? {.secao}
 
-## Objetivos principais
+## Objetivos principais {.t36}
 
 :::: {.columns}
 ::: {.column width="42%"}
@@ -611,15 +616,15 @@ Dados simulados.
 ::: {.column width="58%"}
 ```{r}
 #| fig-alt: "Mapa dos métodos multidimensionais, com cada objetivo associado a uma família de métodos e a uma aula."
-#| fig-width: 7
-#| fig-height: 4.6
-#| out-height: 470px
+#| fig-width: 9
+#| fig-height: 5.8
+#| out-height: 442px
 mapa_plot(perguntas = FALSE)
 ```
 :::
 ::::
 
-## Objetos e atributos em ecologia {.medio}
+## Objetos e atributos em ecologia
 
 ::: {.tabela-grande}
 | Estudo | Objetos | Atributos |
@@ -635,7 +640,7 @@ mapa_plot(perguntas = FALSE)
 Adaptado de McCune & Grace (2002), Tabela 2.1.
 :::
 
-## Problemas e soluções multivariadas {.medio}
+## Problemas e soluções multivariadas {.t27}
 
 ::: {.tabela-grande style="font-size: 0.8em"}
 | Problema | Adequada a dados de comunidades | Modelo linear (em geral inadequada) |
@@ -655,12 +660,12 @@ Adaptado da Tabela 5.1 de McCune & Grace (2002) *Analysis of Ecological
 Communities*, MjM Software Design.
 :::
 
-## Que análise para cada estrutura de dados?
+## Que análise para cada estrutura de dados? {.t43}
 
 ```{r}
 #| fig-alt: "Cinco tipos de análise com esquemas das matrizes. Univariadas: um vetor y em função de um vetor x (regressão, ANOVA). Multivariadas exploratórias: uma matriz Y (ordenação e classificação). Testes multivariados com matrizes de distâncias: DY em função de DX (teste de Mantel). Testes multivariados com uma preditora: Y em função de x (MANOVA, PERMANOVA). Ordenações restritas: Y em função de uma matriz X (RDA, CCA, db-RDA)."
 #| fig-height: 5.4
-#| out-height: 540px
+#| out-height: 583px
 fig_tipos_analise()
 ```
 
@@ -682,7 +687,7 @@ Inspirado num slide de Adriano S. Melo.
 John Everett Millais, *A infância de Raleigh* (1870), Tate, domínio público, via Wikimedia Commons.
 :::
 
-## Introdução
+## Introdução {.t43}
 
 - As análises multivariadas foram concebidas para análises **psicométricas e
   sociológicas**, na virada do século XIX para o XX.
@@ -694,7 +699,7 @@ Conhecer essa história é parte da formação: parte dos métodos que usamos fo
 criada num contexto que hoje reconhecemos como racista.
 :::
 
-## Um passado incômodo: a eugenia {.medio}
+## Um passado incômodo: a eugenia {.t36}
 
 - Na partilha da África e da Ásia pelas potências europeias, o **movimento
   eugenista** ofereceu uma "justificativa científica" para a dominação: medir
@@ -715,7 +720,7 @@ criada num contexto que hoje reconhecemos como racista.
 mother's laugh*; D. Salsburg, *Uma senhora toma chá*.
 :::
 
-## Medir o crânio: frenologia e craniometria {.medio}
+## Medir o crânio: frenologia e craniometria {.t27}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -730,9 +735,9 @@ mother's laugh*; D. Salsburg, *Uma senhora toma chá*.
   não encontrara essa diferença.
 :::
 ::: {.column width="50%"}
-![](../assets/historia/angulo-facial-sec19.png){fig-align="center" height="215px" fig-alt="Gravura do século XIX com dois perfis humanos e as linhas usadas para medir o ângulo facial: uma linha horizontal da orelha à base do nariz e outra da testa aos lábios."}
+![](../assets/historia/angulo-facial-sec19.png){fig-align="center" height="249px" fig-alt="Gravura do século XIX com dois perfis humanos e as linhas usadas para medir o ângulo facial: uma linha horizontal da orelha à base do nariz e outra da testa aos lábios."}
 
-![](../assets/historia/eb1911-cranios-indice.jpg){fig-align="center" height="200px" fig-alt="Três crânios vistos de cima, A, B e C, com linhas pontilhadas do comprimento máximo, marcado como 100, e da largura máxima, marcada como 70, 80 e 85: três valores do índice cefálico."}
+![](../assets/historia/eb1911-cranios-indice.jpg){fig-align="center" height="232px" fig-alt="Três crânios vistos de cima, A, B e C, com linhas pontilhadas do comprimento máximo, marcado como 100, e da largura máxima, marcada como 70, 80 e 85: três valores do índice cefálico."}
 :::
 ::::
 
@@ -745,16 +750,16 @@ Prejudice*](https://scalar.usc.edu/works/measuring-prejudice/media/profile-of-af
 sobre Morton, Gould (*A falsa medida do homem*) e [Lewis et al. (2011)](https://doi.org/10.1371/journal.pbio.1001071) *PLoS Biol.* 9: e1001071.
 :::
 
-## Francis Galton e a "regressão" {.medio}
+## Francis Galton e a "regressão" {.t30}
 
 :::: {.columns}
-::: {.column width="25%"}
-![](../assets/historia/galton.jpg){height="330px" fig-alt="Retrato de Francis Galton, idoso, de barba e bigode brancos."}
+::: {.column width="19%"}
+![](../assets/historia/galton.jpg){height="251px" fig-alt="Retrato de Francis Galton, idoso, de barba e bigode brancos."}
 :::
-::: {.column width="35%"}
-![](../assets/historia/galton-1886-prancha.png){height="360px" fig-alt="Prancha de Galton de 1886 sobre a taxa de regressão na estatura hereditária, com as estaturas dos filhos e dos pais."}
+::: {.column width="36%"}
+![](../assets/historia/galton-1886-prancha.png){height="258px" fig-alt="Prancha de Galton de 1886 sobre a taxa de regressão na estatura hereditária, com as estaturas dos filhos e dos pais."}
 :::
-::: {.column width="40%"}
+::: {.column width="44%"}
 - Francis Galton (1822–1911), antropólogo inglês, primo de Charles Darwin,
   defensor da **eugenia**.
 - Cunhou o termo "regressão" (1886), medindo a altura de filhos e pais para
@@ -770,11 +775,11 @@ sobre Morton, Gould (*A falsa medida do homem*) e [Lewis et al. (2011)](https://
 domínio público.
 :::
 
-## Karl Pearson e o coeficiente de regressão
+## Karl Pearson e o coeficiente de regressão {.t43}
 
 :::: {.columns}
 ::: {.column width="30%"}
-![](../assets/historia/karl-pearson.jpg){height="400px" fig-alt="Retrato de Karl Pearson."}
+![](../assets/historia/karl-pearson.jpg){height="464px" fig-alt="Retrato de Karl Pearson."}
 :::
 ::: {.column width="70%"}
 - Karl Pearson (1857–1936), discípulo de Galton e também eugenista, definiu o
@@ -789,17 +794,17 @@ domínio público.
 [Pearson (1896)](https://doi.org/10.1098/rspl.1895.0058) *Proc. R. Soc. Lond.* 59: 69–71. Imagem em domínio público.
 :::
 
-## Pearson (1901): retas e planos de melhor ajuste
+## Pearson (1901): retas e planos de melhor ajuste {.t43}
 
 :::: {.columns}
 ::: {.column width="55%"}
-![](../assets/historia/pearson-1901-titulo.png){height="260px" fig-alt="Primeira página do artigo de Pearson de 1901, On lines and planes of closest fit to systems of points in space, que fala em representar um sistema de pontos em espaço de duas, três ou mais dimensões pela reta ou plano de melhor ajuste."}
+![](../assets/historia/pearson-1901-titulo.png){height="244px" fig-alt="Primeira página do artigo de Pearson de 1901, On lines and planes of closest fit to systems of points in space, que fala em representar um sistema de pontos em espaço de duas, três ou mais dimensões pela reta ou plano de melhor ajuste."}
 
 A reta de **melhor ajuste** a uma nuvem de pontos é o eixo maior da elipse: a
 origem da **PCA** (Aula 4).
 :::
 ::: {.column width="45%"}
-![](../assets/historia/pearson-1901-figura.png){height="470px" fig-alt="Figura do artigo de Pearson de 1901: uma nuvem de pontos com uma elipse, as duas retas de regressão (y em x e x em y) e a reta de melhor ajuste, que passa pelo eixo maior da elipse, além da reta de pior ajuste, perpendicular a ela."}
+![](../assets/historia/pearson-1901-figura.png){height="442px" fig-alt="Figura do artigo de Pearson de 1901: uma nuvem de pontos com uma elipse, as duas retas de regressão (y em x e x em y) e a reta de melhor ajuste, que passa pelo eixo maior da elipse, além da reta de pior ajuste, perpendicular a ela."}
 :::
 ::::
 
@@ -807,7 +812,7 @@ origem da **PCA** (Aula 4).
 [Pearson (1901)](https://doi.org/10.1080/14786440109462720) *Phil. Mag.* 2: 559–572. Domínio público.
 :::
 
-## Na ecologia: classificação da vegetação
+## Na ecologia: classificação da vegetação {.t43}
 
 - Os métodos chegaram à ecologia pela **classificação de comunidades vegetais**.
 - David Goodall (1914–2018), pioneiro da ecologia quantitativa: métodos
@@ -819,13 +824,13 @@ origem da **PCA** (Aula 4).
 [Williams & Lambert (1959)](https://doi.org/10.2307/2257249) *J. Ecol.* 47: 83–101.
 :::
 
-## Bray & Curtis (1957): a ordenação polar {.medio}
+## Bray & Curtis (1957): a ordenação polar
 
 ```{r}
 #| fig-alt: "Ordenação polar dos 20 locais dos prados de dunas. Os dois locais mais diferentes pela distância de Bray-Curtis, em vermelho, são os extremos de um eixo; os outros 18 locais ficam ao longo dele, conforme as suas distâncias até cada extremo."
-#| fig-width: 11
+#| fig-width: 13.4
 #| fig-height: 3.6
-#| out-height: 330px
+#| out-height: 323px
 fig_ordenacao_polar()
 ```
 
@@ -840,7 +845,7 @@ Aqui, com os prados de dunas de `vegan::dune`. Para brincar: [roteiro de ordena�
 EcoVirtual](http://ecovirtual.ib.usp.br/doku.php?id=ecovirt:roteiro:comuni:comuni_order).
 :::
 
-## Whittaker: a análise de gradientes {.medio}
+## Whittaker: a análise de gradientes {.t39}
 
 :::: {.columns}
 ::: {.column width="58%"}
@@ -848,7 +853,7 @@ EcoVirtual](http://ecovirtual.ib.usp.br/doku.php?id=ecovirt:roteiro:comuni:comun
 #| fig-alt: "Curvas de resposta unimodais de sete espécies ao longo de um gradiente de altitude, de 500 a 2000 metros, cada uma com um ótimo e uma amplitude diferentes."
 #| fig-width: 7
 #| fig-height: 4.6
-#| out-height: 470px
+#| out-height: 461px
 fig_gradiente_whittaker()
 ```
 :::
@@ -866,13 +871,13 @@ fig_gradiente_whittaker()
 Dados simulados.
 :::
 
-## Uma linha do tempo
+## Uma linha do tempo {.t43}
 
 ```{r}
 #| fig-alt: "Linha do tempo de 1901 a 2001 com a publicação dos métodos: PCA (Pearson 1901, Hotelling 1933), CA (Hirschfeld 1935), ordenação polar (Bray e Curtis 1957), análise de associação (Williams e Lambert 1959), nMDS (Kruskal 1964), PCoA (Gower 1966), DCA (Hill 1979), CCA (ter Braak 1986) e PERMANOVA (Anderson 2001)."
 #| fig-width: 11
 #| fig-height: 4.8
-#| out-height: 500px
+#| out-height: 460px
 fig_linha_tempo()
 ```
 
@@ -894,7 +899,7 @@ Almeida Júnior, *Leitura* (1892), Pinacoteca de São Paulo, domínio público, 
 
 # 7. Como os métodos funcionam {.secao}
 
-## Modos R e Q
+## Modos R e Q {.t43}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -902,7 +907,7 @@ Almeida Júnior, *Leitura* (1892), Pinacoteca de São Paulo, domínio público, 
 #| fig-alt: "Diagrama de matrizes. A matriz de dados, de objetos por descritores, dá origem a duas matrizes quadradas: Q, de objetos por objetos, e R, de descritores por descritores."
 #| fig-width: 6
 #| fig-height: 5.4
-#| out-height: 540px
+#| out-height: 626px
 fig_modos_rq()
 ```
 :::
@@ -915,7 +920,7 @@ Na Aula 2 veremos os coeficientes para cada modo.
 :::
 ::::
 
-## As duas matrizes típicas {.medio}
+## As duas matrizes típicas {.t30}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -942,14 +947,14 @@ knitr::kable(mx$amb, align = "r", col.names = c("Temp", "pH", "O₂", "CO₂"))
 Dados ilustrativos do slide original.
 :::
 
-## Representação no espaço euclidiano {.medio}
+## Representação no espaço euclidiano
 
 :::: {.columns}
 ::: {.column width="45%"}
 ```{r}
 #| fig-alt: "As oito áreas como pontos num plano cujos eixos são as abundâncias das espécies 1 e 2. A distância euclidiana entre as áreas 1 e 2, igual a 14,42, é a hipotenusa de um triângulo retângulo desenhado com linhas tracejadas."
-#| fig-width: 6
-#| fig-height: 5.6
+#| fig-width: 5
+#| fig-height: 4.8
 #| out-height: 440px
 fig_espaco()
 ```
@@ -957,8 +962,8 @@ fig_espaco()
 ::: {.column width="55%"}
 ```{r}
 #| fig-alt: "As oito áreas como pontos num espaço tridimensional, desenhado em perspectiva, cujos eixos são as abundâncias das espécies 1, 2 e 3; linhas tracejadas descem de cada ponto até o plano das espécies 1 e 3."
-#| fig-width: 7
-#| fig-height: 5.6
+#| fig-width: 5.8
+#| fig-height: 4.8
 #| out-height: 440px
 fig_espaco_3d()
 ```
@@ -973,19 +978,19 @@ espécies, $p$ dimensões, que não conseguimos desenhar.
 [Legendre & Legendre (2012), cap. 2](`r LL2`). Dados da matriz de espécies do slide anterior.
 :::
 
-## Medidas de distância no espaço euclidiano
+## Medidas de distância no espaço euclidiano {.t36}
 
 ```{r}
 #| fig-alt: "Dois painéis. À esquerda, dois pontos A e B num plano de duas espécies, ligados por um segmento vermelho D, com os catetos tracejados. À direita, os mesmos A e B num espaço de três espécies, desenhado em perspectiva, com o segmento D e os catetos tracejados."
 #| fig-width: 11
 #| fig-height: 4.6
-#| out-height: 440px
+#| out-height: 528px
 fig_distancia_2d3d()
 ```
 
 Com $p$ espécies, a mesma conta: $D(x_1, x_2) = \sqrt{\textstyle\sum_{j=1}^{p}(y_{1j} - y_{2j})^2}$.
 
-## Um pequeno parêntese: o espaço pode ser curvo {.medio}
+## Um pequeno parêntese: o espaço pode ser curvo {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -993,7 +998,7 @@ Com $p$ espécies, a mesma conta: $D(x_1, x_2) = \sqrt{\textstyle\sum_{j=1}^{p}(
 #| fig-alt: "Esquema: um semicírculo representa o espaço de formas, curvo; uma reta horizontal tangente no topo, na forma média, representa o espaço tangente, plano. Linhas tracejadas a partir do centro projetam cinco pontos do semicírculo na reta."
 #| fig-width: 7
 #| fig-height: 3.8
-#| out-height: 380px
+#| out-height: 304px
 fig_espaco_tangente()
 ```
 :::
@@ -1038,7 +1043,7 @@ $$a\,x + b\,y + c\,z$$
 [Legendre & Legendre (2012), cap. 2](`r LL2`).
 :::
 
-## Correlação de Pearson
+## Correlação de Pearson {.t36}
 
 Relação **linear** entre duas variáveis, sem supor dependência funcional entre
 elas; $-1 \leq r \leq 1$.
@@ -1052,7 +1057,7 @@ $$r_{y_1y_2} = \frac{\overbrace{\color{#1c6e8c}{\textstyle\sum_{i=1}^{n} (y_{i1}
   variáveis, porque a soma dos produtos cruzados depende da escala.
 :::
 
-## Teste de hipótese do r de Pearson {.medio}
+## Teste de hipótese do r de Pearson {.t36}
 
 Um teste *t* para a hipótese nula $\rho = 0$:
 $\;t = r / s_r$, com $s_r = \sqrt{(1 - r^2)/(n - 2)}$.
@@ -1076,12 +1081,12 @@ Dados simulados, inspirados na Fig. 5.2 de Quinn & Keough (2002). Tirinha:
 ## Matrizes de correlação e de covariância
 
 :::: {.columns}
-::: {.column width="50%"}
+::: {.column width="42%"}
 **Correlação**
 
 $$\mathbf{P} = \begin{bmatrix} 1 & \rho_{12} & \cdots & \rho_{1p}\\ \rho_{21} & 1 & \cdots & \rho_{2p}\\ \vdots & & \ddots & \vdots\\ \rho_{p1} & \rho_{p2} & \cdots & 1 \end{bmatrix}$$
 :::
-::: {.column width="50%"}
+::: {.column width="58%"}
 **Covariância**
 
 $$\boldsymbol\Sigma = \begin{bmatrix} \text{Var}(X) & \text{Cov}(X,Y) & \text{Cov}(X,Z)\\ \text{Cov}(X,Y) & \text{Var}(Y) & \text{Cov}(Y,Z)\\ \text{Cov}(X,Z) & \text{Cov}(Y,Z) & \text{Var}(Z) \end{bmatrix}$$
@@ -1091,8 +1096,10 @@ $$\boldsymbol\Sigma = \begin{bmatrix} \text{Var}(X) & \text{Cov}(X,Y) & \text{Co
 Ambas são **simétricas**, com as variâncias (ou 1) na diagonal. A matriz de
 correlação é a de covariância das variáveis padronizadas.
 
-## Mais alguns conceitos {.medio}
+## Mais alguns conceitos
 
+:::: {.columns}
+::: {.column width="62%"}
 - **Escalar**: um número (real) usado nas operações com matrizes, como a
   multiplicação. Multiplicar um vetor por um escalar aumenta ou diminui o seu
   tamanho.
@@ -1101,35 +1108,38 @@ correlação é a de covariância das variáveis padronizadas.
   quando ele é multiplicado por **A**; só o seu tamanho muda.
 - **Autovalor**: o escalar $\lambda$ que dá esse fator de mudança de tamanho.
 
+Para ver autovetores e autovalores em ação: [visualização interativa do Setosa](https://setosa.io/ev/eigenvectors-and-eigenvalues/).
+:::
+::: {.column width="38%"}
 ```{r}
-#| fig-alt: "Dois gráficos de vetores. À esquerda, um vetor v e o vetor 2v, na mesma direção e com o dobro do tamanho. À direita, a soma de dois vetores, u e v, pela regra do paralelogramo."
-#| fig-width: 9
-#| fig-height: 3.6
-#| out-height: 250px
+#| fig-alt: "Dois gráficos de vetores. Em cima, um vetor v e o vetor 2v, na mesma direção e com o dobro do tamanho. Embaixo, a soma de dois vetores, u e v, pela regra do paralelogramo."
+#| fig-width: 4.4
+#| fig-height: 7.6
+#| out-height: 578px
 fig_vetores()
 ```
-
-Para ver autovetores e autovalores em ação: [visualização interativa do Setosa](https://setosa.io/ev/eigenvectors-and-eigenvalues/).
+:::
+::::
 
 ::: {.ref}
 [Legendre & Legendre (2012), cap. 2](`r LL2`).
 :::
 
-## O comprimento de um vetor {.medio}
+## O comprimento de um vetor {.t30}
 
 :::: {.columns}
-::: {.column width="45%"}
-$$\mathbf{b} = \begin{pmatrix} b_1\\ b_2\\ \vdots\\ b_n \end{pmatrix} \qquad \lVert \mathbf{b} \rVert = \sqrt{b_1^2 + b_2^2 + \cdots + b_n^2}$$
+::: {.column width="48%"}
+$$\mathbf{b} = \begin{pmatrix} b_1\\ b_2\\ \vdots\\ b_n \end{pmatrix} \quad \lVert \mathbf{b} \rVert = \sqrt{b_1^2 + b_2^2 + \cdots + b_n^2}$$
 
 Pelo teorema de Pitágoras: o vetor (4; 3) é a hipotenusa de um triângulo
 retângulo de catetos 4 e 3.
 :::
-::: {.column width="55%"}
+::: {.column width="52%"}
 ```{r}
 #| fig-alt: "Um vetor da origem até o ponto (4; 3), como hipotenusa de um triângulo retângulo de catetos 4 e 3; o comprimento do vetor é a raiz de 4 ao quadrado mais 3 ao quadrado, igual a 5."
 #| fig-width: 6.4
 #| fig-height: 4.2
-#| out-height: 400px
+#| out-height: 496px
 fig_comprimento_vetor()
 ```
 :::
@@ -1139,7 +1149,7 @@ fig_comprimento_vetor()
 [Legendre & Legendre (2012), cap. 2](`r LL2`).
 :::
 
-## Autovetores e autovalores
+## Autovetores e autovalores {.t43}
 
 O autovetor de uma matriz é o vetor que, multiplicado pela matriz, dá ele
 mesmo multiplicado por um escalar $\lambda$: esse escalar é o seu autovalor.
@@ -1162,7 +1172,7 @@ $$\Large \mathbf{A}\,\mathbf{u}_i = \lambda_i\,\mathbf{u}_i$$
 Belmiro de Almeida, *Arrufos* (1887), Museu Nacional de Belas Artes, domínio público, via Wikimedia Commons.
 :::
 
-## Autovetores ortogonais
+## Autovetores ortogonais {.t43}
 
 - A derivação de $\mathbf{A}\mathbf{u} = \lambda\mathbf{u}$ para uma matriz **simétrica**
   (como as de correlação ou covariância) garante que os autovetores são
@@ -1184,7 +1194,7 @@ Belmiro de Almeida, *Arrufos* (1887), Museu Nacional de Belas Artes, domínio p�
 Almeida Júnior, *Amolação interrompida* (1894), Pinacoteca de São Paulo, domínio público, via Wikimedia Commons.
 :::
 
-## Multiplicação de matrizes {.medio}
+## Multiplicação de matrizes {.t36}
 
 Cada elemento do produto é a soma dos produtos de uma **linha** da primeira
 matriz por uma **coluna** da segunda (o número de colunas de **A** tem de ser
@@ -1200,7 +1210,7 @@ $$\mathbf{A}\mathbf{b} = \begin{bmatrix} \color{#1c6e8c}{1 \times 7 + 2 \times 8
 $$= \begin{bmatrix} 7 + 16 + 27\\ 28 + 40 + 54 \end{bmatrix} = \begin{pmatrix} 50\\ 122 \end{pmatrix}$$
 :::
 
-## Um exemplo ajuda? {.medio}
+## Um exemplo ajuda?
 
 $$\Large \mathbf{A} = \begin{bmatrix} 1 & 4\\ 2 & 3 \end{bmatrix} \qquad \mathbf{v} = \begin{pmatrix} 2\\ 2 \end{pmatrix}$$
 
@@ -1215,19 +1225,19 @@ O vetor final é o inicial multiplicado por um escalar: 5 é um **autovalor**, e
 (2; 2), um **autovetor** de **A**.
 :::
 
-## O autovetor no plano
+## O autovetor no plano {.t36}
 
 ```{r}
 #| fig-alt: "Dois gráficos. À esquerda, o vetor v = (2; 2) e A·v = (10; 10), na mesma direção, cinco vezes maior: v é um autovetor, com autovalor 5. À direita, o vetor (2; −1) e A·v = (−2; 1), que aponta em outra direção: não é autovetor."
 #| fig-width: 10
 #| fig-height: 4.4
-#| out-height: 470px
+#| out-height: 517px
 fig_autovetor()
 ```
 
 O vetor (2; −1) não é autovetor de **A**: depois da multiplicação, aponta em outra direção.
 
-## Autoanálise
+## Autoanálise {.t43}
 
 - Calcular os autovetores e autovalores de uma matriz é fazer a sua
   **autoanálise** (*eigen-decomposition*).
@@ -1237,26 +1247,26 @@ O vetor (2; −1) não é autovetor de **A**: depois da multiplicação, aponta 
 [Legendre & Legendre (2012), seção 2.9](`r LL2`).
 :::
 
-## Outra forma de decompor uma matriz: a SVD
+## Outra forma de decompor uma matriz: a SVD {.t36}
 
 ```{r}
 #| fig-alt: "Esquema da decomposição em valores singulares: a matriz Y, de n linhas por p colunas, é igual ao produto de V, de n por k, de W, uma matriz diagonal de k por k com os valores singulares w1 a w4 na diagonal e zeros fora dela, e de U transposta, de k por p."
 #| fig-width: 11
 #| fig-height: 4.6
-#| out-height: 430px
+#| out-height: 516px
 fig_svd()
 ```
 
 A **decomposição em valores singulares** (*singular value decomposition*, SVD)
 vale para qualquer matriz retangular.
 
-## Valores singulares e o posto da matriz
+## Valores singulares e o posto da matriz {.t36}
 
 ```{r}
 #| fig-alt: "O mesmo esquema da SVD, com a diagonal de W destacada: os quatro valores singulares maiores que zero. O posto da matriz é o número de valores singulares maiores que zero, aqui 4."
 #| fig-width: 11
 #| fig-height: 4.6
-#| out-height: 430px
+#| out-height: 525px
 fig_svd(destaca_posto = TRUE)
 ```
 
@@ -1278,7 +1288,7 @@ O **posto** (*rank*) de **Y** é o número de valores singulares maiores que zer
 Jan Steen, *A escola da aldeia* (c. 1665), National Gallery of Ireland, domínio público, via Wikimedia Commons.
 :::
 
-## Por que isso é importante?
+## Por que isso é importante? {.t43}
 
 - Vários métodos de ordenação usam a SVD: a análise de correspondência (Aula 4)
   e as análises canônicas (Aula 5).

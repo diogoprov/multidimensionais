@@ -27,6 +27,8 @@ $code-block-font-size: 0.70em;
 .reveal h1, .reveal h2 { letter-spacing: -.3px; }
 
 .reveal h2 {
+  // em px: o título não encolhe nem cresce com o tamanho do texto do slide
+  font-size: 47px;
   border-bottom: 2px solid rgba(28, 110, 140, .25);
   padding-bottom: .18em;
   margin-bottom: .5em;
@@ -40,6 +42,19 @@ $code-block-font-size: 0.70em;
 }
 
 .reveal .slide-number { background-color: transparent; color: #6b7580; }
+
+// O knitr grava a largura original da figura (width="960") e o out-height muda
+// só a altura: sem isto a imagem sai achatada ou esticada. A altura manda, a
+// largura acompanha, e a figura larga demais encolhe sem deformar.
+.reveal .slides section img {
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+// Figura de largura inteira no centro; nas colunas, idem
+.reveal .slides section .cell-output-display img,
+.reveal .slides section p > img:only-child { display: block; margin-left: auto; margin-right: auto; }
 
 // Slide de seção
 .reveal section.secao h2 {
@@ -62,11 +77,19 @@ $code-block-font-size: 0.70em;
 
 // Referencia no rodape do slide. Era .55em (ilegivel projetado) em #6c757d
 // (4,38:1); passa a .68em em #4a5568, que da 7,03:1.
-.reveal .ref { font-size: .68em; color: #4a5568; font-style: italic; }
+.reveal .ref { font-size: 21px; color: #4a5568; font-style: italic; }
 
-// Slide denso, mas sem cair para o .smaller do reveal (.7em, ~22px):
-// .85em dá ~27px projetado. Use {.medio} no título do slide.
-.reveal .slides section.medio { font-size: .85em; }
+// Tamanho do texto de cada slide, em px, no título: `## Título {.t36}`.
+// O corpo padrão é 32px. Escolha o maior tamanho que caiba no slide; os
+// menores (.t27 e .t30) são só para slide denso. O título e a .ref não mudam.
+.reveal .slides section.t27 { font-size: 27px; }
+.reveal .slides section.t30 { font-size: 30px; }
+.reveal .slides section.t36 { font-size: 36px; }
+.reveal .slides section.t39 { font-size: 39px; }
+.reveal .slides section.t43 { font-size: 43px; }
+
+// Nos textos grandes, mais ar entre os itens.
+.reveal .slides section:is(.t36, .t39, .t43) li { margin-bottom: .35em; }
 
 // Tabelas: .72em ficava pequeno demais projetado.
 .reveal table { font-size: .80em; }
@@ -88,6 +111,8 @@ $code-block-font-size: 0.70em;
 // visual das caixas .definicao.
 .reveal blockquote,
 .reveal section blockquote {
+  width: auto;
+  box-sizing: border-box;
   background-color: #f3eee3;
   border-left: 4px solid $accent;
   color: $body-color;

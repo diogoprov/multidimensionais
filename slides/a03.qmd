@@ -16,6 +16,7 @@ format:
     fig-align: center
     width: 1250
     height: 750
+    margin: 0.05
 knitr:
   opts_chunk:
     dev.args:
@@ -54,7 +55,7 @@ Diego Velázquez, *Retrato de Inocêncio X* (1649–1650), domínio público, vi
 Wikimedia Commons.
 :::
 
-## Hoje
+## Hoje {.t36}
 
 Ao final da aula, você deverá ter compreendido:
 
@@ -74,12 +75,12 @@ simulados. O código está em
 arquivos `aula03_*.R` e `dendro.R`.
 :::
 
-## Onde estamos
+## Onde estamos {.t43}
 
 ```{r}
 #| fig-alt: "Mapa dos métodos multidimensionais. Da matriz de dados saem a associação, que leva à classificação, à ordenação irrestrita, à ordenação restrita e aos testes, e os métodos baseados em modelos. A classificação, tema da Aula 3, está destacada."
 #| fig-height: 5.6
-#| out-height: 590px
+#| out-height: 625px
 mapa_plot("Classificação")
 ```
 
@@ -87,31 +88,31 @@ mapa_plot("Classificação")
 
 [Classificação]{.familia .classificacao}
 
-## Análise de agrupamento
+## Análise de agrupamento {.t27}
+
+```{r}
+#| fig-alt: "Diagrama dos tipos de análise de agrupamento. A análise de agrupamento pode ser particional (não hierárquica), como o k-means, ou hierárquica aglomerativa, como single linkage, complete linkage, UPGMA e Ward."
+#| fig-width: 10
+#| fig-height: 3.6
+#| out-height: 414px
+fig_tipos_agrupamento()
+```
 
 :::: {.columns}
-::: {.column width="45%"}
+::: {.column width="50%"}
 - Resume um grande volume de informação.
 - Agrupa objetos pelo grau de similaridade.
 - **Busca descontinuidades no conjunto de dados para formar grupos.**
-
+:::
+::: {.column width="50%"}
 ::: {.definicao}
 Descontinuidade × gradiente: o agrupamento procura grupos; a ordenação
 (Aula 4), gradientes contínuos. Os dados nem sempre têm grupos.
 :::
 :::
-::: {.column width="55%"}
-```{r}
-#| fig-alt: "Diagrama dos tipos de análise de agrupamento. A análise de agrupamento pode ser particional (não hierárquica), como o k-means, ou hierárquica aglomerativa, como single linkage, complete linkage, UPGMA e Ward."
-#| fig-width: 6.6
-#| fig-height: 4.4
-#| out-height: 460px
-fig_tipos_agrupamento()
-```
-:::
 ::::
 
-## Como os métodos funcionam? {.medio}
+## Como os métodos funcionam?
 
 :::: {.columns}
 ::: {.column width="64%"}
@@ -119,7 +120,7 @@ fig_tipos_agrupamento()
 #| fig-alt: "Esquema: a matriz de espécies por locais vira, com um coeficiente de dissimilaridade, uma matriz triangular de distâncias entre os locais; um algoritmo de agrupamento transforma essa matriz num dendrograma. Alternativamente, o k-means parte direto da matriz de dados e forma grupos de pontos ao redor de centroides, num gráfico de dois descritores."
 #| fig-width: 7.2
 #| fig-height: 6
-#| out-height: 590px
+#| out-height: 625px
 fig_fluxo()
 ```
 :::
@@ -159,7 +160,7 @@ Chodorowski), já convertida em distância: $D = 1 - S_{20}$.
 Exemplo de [Legendre & Legendre (2012), seção 8.2](`r LL8`).
 :::
 
-## A matriz de distâncias {.medio}
+## A matriz de distâncias {.t27}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -184,7 +185,7 @@ knitr::kable(data.frame(`D = 1 − S20` = tp$D[1:5], Par = tp$par[1:5],
 :::
 ::::
 
-## Passo 1: o par mais próximo {.medio}
+## Passo 1: o par mais próximo {.t30}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -199,7 +200,7 @@ knitr::kable(tab_lagoas(1), align = "c")
 #| fig-alt: "Dendrograma parcial das lagoas: só 212 e 214 estão unidas, na distância 0,4. As demais fusões aparecem em cinza claro."
 #| fig-width: 6.6
 #| fig-height: 4.4
-#| out-height: 450px
+#| out-height: 459px
 fig_single_passo(.4)
 ```
 :::
@@ -207,7 +208,7 @@ fig_single_passo(.4)
 
 As lagoas 212 e 214 se unem em $D = 0{,}4$.
 
-## Passo 2 {.medio}
+## Passo 2 {.t30}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -222,7 +223,7 @@ knitr::kable(tab_lagoas(2), align = "c")
 #| fig-alt: "Dendrograma parcial: 212 e 214 unidas em 0,4 e 431 e 432 unidas em 0,5."
 #| fig-width: 6.6
 #| fig-height: 4.4
-#| out-height: 450px
+#| out-height: 459px
 fig_single_passo(.5)
 ```
 :::
@@ -230,7 +231,7 @@ fig_single_passo(.5)
 
 431 e 432 se unem em $D = 0{,}5$.
 
-## Passo 3 {.medio}
+## Passo 3 {.t30}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -245,7 +246,7 @@ knitr::kable(tab_lagoas(3), align = "c")
 #| fig-alt: "Dendrograma parcial: a lagoa 233 se une ao grupo 431–432 em 0,7."
 #| fig-width: 6.6
 #| fig-height: 4.4
-#| out-height: 450px
+#| out-height: 459px
 fig_single_passo(.7)
 ```
 :::
@@ -254,7 +255,7 @@ fig_single_passo(.7)
 233 se une ao grupo (431, 432) em $D = 0{,}7$: basta **um** elo, o par
 233–431.
 
-## Passo 4: tudo conectado {.medio}
+## Passo 4: tudo conectado {.t30}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -269,7 +270,7 @@ knitr::kable(tab_lagoas(4), align = "c")
 #| fig-alt: "Dendrograma completo do single linkage: os dois grupos se unem em 0,786, pelo elo entre 214 e 432."
 #| fig-width: 6.6
 #| fig-height: 4.4
-#| out-height: 450px
+#| out-height: 459px
 fig_single_passo(.786)
 ```
 :::
@@ -286,7 +287,7 @@ O elo 214–432 ($D = 0{,}786$) une os dois grupos. Os pares restantes (0,800,
 
 [Classificação]{.familia .classificacao}
 
-## UPGMA: a média das distâncias {.medio}
+## UPGMA: a média das distâncias {.t30}
 
 *Unweighted Pair-Group Method using Arithmetic averages*: a distância entre
 dois grupos é a **média** das distâncias entre os seus objetos.
@@ -319,19 +320,19 @@ com $0{,}93075 = (0{,}9685 + 0{,}893)/2$, a distância entre (212, 214) e
 Recalcula a Tabela 8.3 de [Legendre & Legendre (2012)](`r LL8`).
 :::
 
-## Single linkage × UPGMA
+## Single linkage × UPGMA {.t36}
 
 ```{r}
 #| fig-alt: "Dois dendrogramas das cinco lagoas. No single linkage, a última fusão acontece em 0,786; no UPGMA, em 0,942. A topologia é a mesma, mas o UPGMA separa mais os dois grupos."
 #| fig-height: 4.6
-#| out-height: 500px
+#| out-height: 510px
 fig_single_upgma()
 ```
 
 O ponto de parada (a distância que liga todos os objetos) muda: o single
 linkage **contrai** o espaço; o UPGMA **conserva** as distâncias médias.
 
-## Variações da UPGMA {.medio}
+## Variações da UPGMA {.t30}
 
 ::: {.tabela-grande}
 | | Média aritmética | Centroide |
@@ -347,7 +348,7 @@ linkage **contrai** o espaço; o UPGMA **conserva** as distâncias médias.
 ```{r}
 #| fig-alt: "Quatro dendrogramas dos peixes do Doubs: UPGMA, WPGMA, UPGMC e WPGMC. Nos dois métodos de centroide há reversões, fusões que acontecem abaixo da fusão anterior."
 #| fig-height: 2.6
-#| out-height: 240px
+#| out-height: 250px
 fig_variacoes_upgma()
 ```
 
@@ -374,7 +375,7 @@ knitr::kable(tab_ward(), align = "c")
 #| fig-alt: "Dendrograma de Ward das cinco lagoas, com o eixo em distância ao quadrado. As fusões ocorrem em 0,16, 0,25, 0,67 e 1,68."
 #| fig-width: 6.2
 #| fig-height: 4.6
-#| out-height: 480px
+#| out-height: 566px
 fig_ward_lagoas()
 ```
 :::
@@ -384,7 +385,7 @@ fig_ward_lagoas()
 Recalcula a Tabela 8.8 de [Legendre & Legendre (2012)](`r LL8`).
 :::
 
-## Existe uma maneira de combinar vários algoritmos? {.medio}
+## Existe uma maneira de combinar vários algoritmos? {.t30}
 
 :::: {.columns}
 ::: {.column width="38%"}
@@ -403,7 +404,7 @@ do Doubs (distância de chord).
 #| fig-alt: "Seis dendrogramas dos peixes do Doubs com agrupamento flexível. Com beta igual a 0,98, os locais entram um a um, em escada; à medida que beta diminui até −1, os grupos ficam mais compactos e mais separados."
 #| fig-width: 7
 #| fig-height: 5
-#| out-height: 430px
+#| out-height: 568px
 fig_flexivel()
 ```
 :::
@@ -413,7 +414,7 @@ fig_flexivel()
 [Lance & Williams (1967)](https://doi.org/10.1093/comjnl/9.4.373) *Comput. J.* 9: 373–380.
 :::
 
-## Um modelo geral para os algoritmos {.medio}
+## Um modelo geral para os algoritmos {.t27}
 
 $$D_{hi,g} = \alpha_h D_{hg} + \alpha_i D_{ig} + \beta D_{hi} + \gamma\,|D_{hg} - D_{ig}|$$
 
@@ -436,7 +437,7 @@ Adaptado de [Legendre & Legendre (2012), Tabela 8.9](`r LL8`).
 
 [Classificação]{.familia .classificacao}
 
-## Como determinar os grupos?
+## Como determinar os grupos? {.t39}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -452,7 +453,7 @@ Adaptado de [Legendre & Legendre (2012), Tabela 8.9](`r LL8`).
 #| fig-alt: "Dendrograma de Ward dos 29 locais do Doubs, com distância de chord. Uma linha vertical vermelha corta o dendrograma em quatro grupos, e os números dos locais estão coloridos pelo grupo."
 #| fig-width: 6.2
 #| fig-height: 5.8
-#| out-height: 580px
+#| out-height: 626px
 fig_corte_doubs()
 ```
 :::
@@ -500,7 +501,7 @@ Desvantagem: só aceita algumas distâncias. Alternativa: transformar os dados
 *Bioinformatics* 22: 1540–1542.
 :::
 
-## pvclust nos peixes do Doubs
+## pvclust nos peixes do Doubs {.t36}
 
 :::: {.columns}
 ::: {.column width="62%"}
@@ -508,7 +509,7 @@ Desvantagem: só aceita algumas distâncias. Alternativa: transformar os dados
 #| fig-alt: "Dendrograma de Ward dos 29 locais do Doubs com distância de chord, com os valores AU em vermelho e BP em verde em cada nó. Caixas tracejadas marcam os cinco grupos com AU acima de 95%: os locais 21 e 22; 23, 24 e 25; 17 e 18; 2, 3 e 7; e 4, 6 e 10."
 #| fig-width: 7
 #| fig-height: 6.2
-#| out-height: 560px
+#| out-height: 582px
 pv <- doubs_pvclust()
 fig_pvclust(pv)
 ```
@@ -526,7 +527,7 @@ fig_pvclust(pv)
 Peixes do Doubs, Ward com distância de chord, `pvclust` (Suzuki & Shimodaira 2006).
 :::
 
-## Níveis de fusão
+## Níveis de fusão {.t43}
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -541,7 +542,7 @@ distintos: um bom lugar para cortar.
 #| fig-alt: "Níveis de fusão do agrupamento de Ward dos peixes do Doubs. O número de grupos cai de 15 a 1 à medida que a distância de fusão aumenta; os saltos maiores acontecem nas últimas fusões, de 4 para 3, de 3 para 2 e de 2 para 1 grupo."
 #| fig-width: 6.8
 #| fig-height: 5
-#| out-height: 520px
+#| out-height: 541px
 fig_fusao()
 ```
 :::
@@ -555,25 +556,26 @@ fig_fusao()
 
 [Classificação]{.familia .classificacao}
 
-## Correlação cofenética
+## Correlação cofenética {.t36}
 
 ```{r}
 #| fig-alt: "Esquema com o exemplo das lagoas. A matriz de distâncias originais passa pelo algoritmo de agrupamento (UPGMA) e vira um dendrograma; a distância em que cada par se une no dendrograma forma a matriz de distâncias cofenéticas. Um gráfico de dispersão compara as distâncias originais e as cofenéticas: a correlação de Pearson é 0,951."
 #| fig-width: 11
 #| fig-height: 5.6
-#| out-height: 500px
+#| out-height: 510px
 fig_cofenetica_esquema()
 ```
 
 Escolha os métodos com a maior correlação: mostra que o dendrograma não
 distorceu muito as distâncias originais (regra prática: acima de 0,8).
 
-## Correlação cofenética: quatro métodos
+## Correlação cofenética: quatro métodos {.t43}
 
 ```{r}
 #| fig-alt: "Quatro diagramas de Shepard dos peixes do Doubs, um por método: distância de chord original no eixo x e distância cofenética no eixo y. As correlações são 0,599 no single linkage, 0,766 no complete linkage, 0,861 no UPGMA e 0,8 no Ward."
 #| fig-height: 4.4
-#| out-height: 470px
+#| out-height: 451px
+#| fig-width: 11.6
 fig_cofenetica()
 ```
 
@@ -602,7 +604,7 @@ Wikimedia Commons.
 
 [Classificação]{.familia .classificacao}
 
-## K-means
+## K-means {.t36}
 
 - Técnica de agrupamento **não hierárquica**.
 - Útil para encontrar grupos que não são subgrupos de outros.
@@ -616,24 +618,24 @@ $$J = \sum_{j=1}^{k} \sum_{i=1}^{n} \left\| x_i^{(j)} - c_j \right\|^2$$
 
 a distância de cada objeto $x_i$ ao centroide $c_j$ do seu grupo.
 
-## Como funciona o algoritmo?
+## Como funciona o algoritmo? {.t43}
 
 ```{r}
 #| fig-alt: "Quatro quadros com três nuvens de pontos simuladas. No primeiro, três centroides iniciais mal posicionados. No segundo, cada ponto recebe a cor do centroide mais próximo. No terceiro, setas mostram os centroides indo para a média dos seus grupos. No quarto, depois de repetir, cada centroide está no centro de uma nuvem."
 #| fig-width: 11
 #| fig-height: 3.8
-#| out-height: 330px
+#| out-height: 356px
 fig_kmeans_passos()
 ```
 
 ```{r}
 #| fig-alt: "Fluxograma do k-means: dados e número de grupos k, centroides iniciais, atribuição de cada objeto ao centroide mais próximo, recálculo dos centroides e a pergunta se os centroides mudaram; se sim, volta à atribuição; se não, os grupos são finais."
 #| fig-height: 2.6
-#| out-height: 230px
+#| out-height: 248px
 fig_kmeans_fluxo()
 ```
 
-## Detalhes do algoritmo
+## Detalhes do algoritmo {.t43}
 
 - Os grupos podem ser calculados a partir da matriz bruta ou da matriz de
   distâncias.
@@ -645,7 +647,7 @@ fig_kmeans_fluxo()
 - O resultado depende dos centroides iniciais: rode com vários pontos de
   partida (`kmeans(..., nstart = 100)`).
 
-## Quantos grupos? Scree plot
+## Quantos grupos? Scree plot {.t36}
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -661,7 +663,7 @@ Calinski-Harabasz.
 #| fig-alt: "Soma de quadrados dentro dos grupos do k-means contra o número de grupos, de 1 a 10, para os peixes do Doubs com transformação de chord. A curva cai rápido até 2 a 4 grupos e depois se achata."
 #| fig-width: 6.8
 #| fig-height: 4.8
-#| out-height: 500px
+#| out-height: 520px
 fig_kmeans_scree()
 ```
 :::
@@ -675,7 +677,7 @@ Peixes do Doubs, transformação de chord.
 
 [Classificação]{.familia .classificacao}
 
-## IndVal {.medio}
+## IndVal {.t30}
 
 - Técnica que permite encontrar **espécies indicadoras** de hábitats (ou de
   grupos de locais).
@@ -689,7 +691,7 @@ Peixes do Doubs, transformação de chord.
 ```{r}
 #| fig-alt: "Mapa de calor da abundância de espécies indicadoras nos 29 locais do Doubs, com os locais separados pelos quatro grupos do Ward. Cada espécie indicadora é abundante nos locais do seu grupo e rara ou ausente nos demais."
 #| fig-height: 2.6
-#| out-height: 230px
+#| out-height: 239px
 fig_indicadoras()
 ```
 
@@ -700,7 +702,7 @@ fig_indicadoras()
 [De Cáceres et al. (2012)](https://doi.org/10.1111/j.2041-210X.2012.00246.x).
 :::
 
-## Especificidade e fidelidade
+## Especificidade e fidelidade {.t36}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -726,12 +728,12 @@ $$\text{IndVal}_{kj} = A_{kj} \times B_{kj} \qquad \text{IndVal}_j = \max_k\,[\t
 A significância vem de um teste de permutação dos locais entre os grupos.
 :::
 
-## Especificidade: quatro casos
+## Especificidade: quatro casos {.t36}
 
 ```{r}
 #| fig-alt: "Quatro gráficos de barras da abundância de uma espécie em cinco grupos de locais, com o grupo j em destaque, por último. (a) 4 em todos os grupos: A = 0,2. (b) 20 só no grupo j: A = 1. (c) 20 só no primeiro grupo e 0 no grupo j: A = 0. (d) 5 nos quatro primeiros grupos e 0 no grupo j: A = 0."
 #| fig-height: 4.2
-#| out-height: 450px
+#| out-height: 477px
 fig_especificidade()
 ```
 
@@ -743,7 +745,7 @@ Inspirado em [Podani & Csányi (2010)](https://doi.org/10.1016/j.ecolind.2010.03
 *Ecol. Indic.* 10: 1119–1124.
 :::
 
-## Um exemplo numérico {.medio}
+## Um exemplo numérico {.t27}
 
 Três espécies em 25 locais, divididos em 5 grupos de 5 locais.
 
@@ -803,7 +805,7 @@ Almeida Júnior, *Saudade* (1899), Pinacoteca de São Paulo, domínio público, 
 
 # Para saber mais {.secao}
 
-## Prós, contras e usos dos métodos de agrupamento (1/2) {.medio}
+## Prós, contras e usos dos métodos de agrupamento (1/2)
 
 ::: {.tabela-grande}
 | Método | Prós e contras | Uso em ecologia |
@@ -818,7 +820,7 @@ Almeida Júnior, *Saudade* (1899), Pinacoteca de São Paulo, domínio público, 
 Resumido de [Legendre & Legendre (2012), cap. 8](`r LL8`).
 :::
 
-## Prós, contras e usos dos métodos de agrupamento (2/2) {.medio}
+## Prós, contras e usos dos métodos de agrupamento (2/2) {.t30}
 
 ::: {.tabela-grande}
 | Método | Prós e contras | Uso em ecologia |

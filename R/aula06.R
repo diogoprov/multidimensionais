@@ -37,17 +37,18 @@ fig_mantel_esquema <- function() {
   ne <- cores[["accent_dark"]]
   cx <- tribble(
     ~x,   ~y,    ~w,  ~h,  ~rotulo,                                  ~cor,  ~face, ~tam,
-    0,    1.6,   1.4, 1.1, "Y\ncomposição",                         ne,    "bold", 1.1,
-    4,    1.6,   1.4, 1.1, "X\nambiente",                           ne,    "bold", 1.1,
-    0,    -.3,   1.4, 1.1, "DY",                                    oc,    "bold", 1.4,
-    4,    -.3,   1.4, 1.1, "DX",                                    oc,    "bold", 1.4,
+    0,    1.6,   1.8, 1.1, "Y\ncomposição",                         ne,    "bold", 1.1,
+    4,    1.6,   1.8, 1.1, "X\nambiente",                           ne,    "bold", 1.1,
+    0,    -.3,   1.8, 1.1, "DY",                                    oc,    "bold", 1.4,
+    4,    -.3,   1.8, 1.1, "DX",                                    oc,    "bold", 1.4,
     2,    -2,    3.4, .9,  "correlação de Pearson entre os\nvetores das duas matrizes: rM", oc, "plain", 1
   )
   setas <- tribble(~x, ~y, ~xend, ~yend, 0, 1.05, 0, .3, 4, 1.05, 4, .3, 0, -.85, 1.2, -1.5,
                    4, -.85, 2.8, -1.5)
   diagrama(cx, setas, base = 4.6) +
-    annotate("text", x = c(.15, 4.15), y = .67, hjust = 0, size = 3.8, colour = ne,
+    annotate("text", x = c(.15, 4.15), y = .67, hjust = 0, size = 4.2, colour = ne,
              label = c('vegdist(Y, "bray")', 'dist(scale(X))'), family = "mono") +
+    geom_blank(data = tibble(x = 6.6, y = 0), aes(x, y)) +
     annotate("text", x = 2, y = 1.6, label = "~", size = 14, colour = "#c0392b", fontface = "bold")
 }
 
@@ -74,7 +75,7 @@ fig_mantel_nula <- function(m) {
              fontface = "bold", size = 4.6,
              label = paste0("observado: ", format(round(m$statistic, 3), decimal.mark = ","))) +
     labs(x = "rM com Y permutada", y = "Frequência",
-         subtitle = paste(length(m$perm), "permutações das linhas e colunas de DY")) +
+         subtitle = paste(length(m$perm), "permutações de DY")) +
     tema_aula(base = 14)
 }
 
@@ -258,40 +259,40 @@ fig_procrustes_fluxo <- function() {
   ne <- cores[["accent_dark"]]
   cx <- tribble(
     ~x,    ~y,   ~w,   ~h,   ~rotulo,                                        ~cor,
-    0,     1.9,  2.5,  1,    "Dados brutos\n(X e Y, separados)",             ne,
-    4.6,   1.9,  2.5,  1,    "Matriz de\ndistâncias",                        ne,
-    2.3,   -.4,  2.9,  1,    "Coordenadas\nde X e de Y",                     ne,
-    6.4,   -.4,  2.5,  1,    "Superposição\nde Procrustes",                  oc,
-    10.1,  -.4,  2.6,  1,    "Resíduos\n(objetos × dimensões)",              oc,
-    14.2,  1.2,  2.7,  .8,   "Agrupamento",                                  ne,
-    14.2,  -.4,  2.7,  .8,   "Ordenação",                                    ne,
-    14.2,  -2,   2.7,  1,    "PROTEST, ANOVA,\nMANOVA, regressão",           ne
+    0,     3.2,  2.9,  1.7,  "Dados brutos\n(X e Y,\nseparados)",            ne,
+    5.4,   3.2,  2.9,  1.7,  "Matriz de\ndistâncias",                        ne,
+    2.7,   -.6,  2.9,  1.7,  "Coordenadas\nde X e de Y",                     ne,
+    6.7,   -.6,  2.9,  1.7,  "Superposição\nde Procrustes",                  oc,
+    10.7,  -.6,  2.9,  1.7,  "Resíduos\n(objetos ×\ndimensões)",             oc,
+    14.8,  2,    3,    1.2,  "Agrupamento",                                  ne,
+    14.8,  -.2,  3,    1.2,  "Ordenação",                                    ne,
+    14.8,  -2.7, 3,    1.9,  "PROTEST,\nANOVA, MANOVA,\nregressão",          ne
   )
   setas <- tribble(
     ~x,    ~y,    ~xend, ~yend, ~tipo,
-    1.25,  1.9,   3.35,  1.9,   "solid",
-    .4,    1.4,   1.6,   .1,    "solid",
-    4.2,   1.4,   3.0,   .1,    "solid",
-    -1.25, 1.6,   .85,   -.4,   "22",
-    3.75,  -.4,   5.15,  -.4,   "solid",
-    7.65,  -.4,   8.8,   -.4,   "solid",
-    11.4,  -.2,   12.85, 1.2,   "solid",
-    11.4,  -.4,   12.85, -.4,   "solid",
-    11.4,  -.6,   12.85, -2,    "solid"
+    1.45,  3.2,   3.9,   3.2,   "solid",
+    .5,    2.35,  2,     .3,    "solid",
+    4.9,   2.35,  3.4,   .3,    "solid",
+    -1,    2.35,  1.2,   -.6,   "22",
+    4.15,  -.6,   5.2,   -.6,   "solid",
+    8.15,  -.6,   9.2,   -.6,   "solid",
+    12.15, -.4,   13.25, 2,     "solid",
+    12.15, -.6,   13.25, -.2,   "solid",
+    12.15, -.8,   13.25, -2.7,  "solid"
   )
-  setas$curv <- c(0, 0, 0, .35, 0, 0, 0, 0, 0)
-  diagrama(cx, setas, base = 4.8) +
-    annotate("text", x = 2.3, y = 2.25, size = 4.3, colour = ne, label = "distância\n(euclidiana, Jaccard...)",
+  setas$curv <- c(0, 0, 0, .3, 0, 0, 0, 0, 0)
+  diagrama(cx, setas, base = 5.2) +
+    annotate("text", x = 2.7, y = 3.4, size = 4.6, colour = ne, label = "distância\n(euclidiana,\nJaccard...)",
              lineheight = .85, vjust = 0) +
-    annotate("text", x = -.05, y = .75, size = 4.3, colour = ne, label = "ordenação\n(PCA, CA)",
-             lineheight = .85, hjust = 1) +
-    annotate("text", x = 4.75, y = .75, size = 4.3, colour = ne, label = "ordenação\n(PCoA, nMDS)",
+    annotate("text", x = 1.55, y = 1.6, size = 4.6, colour = ne, label = "ordenação\n(PCA, CA)",
              lineheight = .85, hjust = 0) +
-    annotate("text", x = -1.5, y = -.6, size = 4.1, colour = cores[["neutro"]],
+    annotate("text", x = 4.55, y = 1.1, size = 4.6, colour = ne, label = "ordenação\n(PCoA, nMDS)",
+             lineheight = .85, hjust = 0) +
+    annotate("text", x = -1.2, y = -.9, size = 4.6, colour = cores[["neutro"]],
              label = "ou os próprios\ndados", lineheight = .85, fontface = "italic") +
-    annotate("text", x = 12.1, y = -2.6, size = 4.1, colour = cores[["neutro"]],
-             label = "testes de hipótese", fontface = "italic") +
-    geom_blank(data = tibble(x = c(-2.6, 15.6), y = c(-2.8, 2.9)), aes(x, y))
+    annotate("text", x = 12.2, y = -3.2, size = 4.6, colour = cores[["neutro"]],
+             label = "testes de\nhipótese", fontface = "italic", lineheight = .85) +
+    geom_blank(data = tibble(x = c(-2.6, 16.4), y = c(-3.8, 5)), aes(x, y))
 }
 
 #' PROTEST: distribuição dos m² das permutações e o m² observado
@@ -379,7 +380,7 @@ fig_posicao_dispersao <- function() {
     "Mesma posição,\nmesma dispersão" = bind_rows(ger(0, 1, "A"), ger(0, 1, "B")),
     "Posição\ndiferente" = bind_rows(ger(-2.5, 1, "A"), ger(2.5, 1, "B")),
     "Dispersão\ndiferente" = bind_rows(ger(0, .5, "A"), ger(0, 2, "B")),
-    "Posição e dispersão\ndiferentes" = bind_rows(ger(-2.5, .5, "A"), ger(2.5, 2, "B")))
+    "Posição e\ndispersão" = bind_rows(ger(-2.5, .5, "A"), ger(2.5, 2, "B")))
   d <- bind_rows(lapply(names(casos), \(n) mutate(casos[[n]], caso = n))) |>
     mutate(caso = factor(caso, names(casos)))
   cen <- d |> group_by(caso, g) |> summarise(x = mean(x), y = mean(y), .groups = "drop")
@@ -391,7 +392,7 @@ fig_posicao_dispersao <- function() {
     facet_wrap(~caso, nrow = 1) +
     scale_colour_manual(values = c(A = cores[["accent"]], B = cores[["ferrugem"]]), name = NULL) +
     coord_equal() + labs(x = NULL, y = NULL) +
-    tema_aula(base = 12) + theme(axis.text = element_blank())
+    tema_aula(base = 13) + theme(axis.text = element_blank(), panel.spacing.x = unit(1.4, "lines"))
 }
 
 #' Distâncias dos locais ao centroide do seu grupo (betadisper), anuros

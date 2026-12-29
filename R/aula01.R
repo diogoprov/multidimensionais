@@ -112,9 +112,9 @@ fig_tipos_analise <- function() {
     mat(6.6, .9, 6, cor = vd), mat(8.2, .9, 3, cor = az))
   ggplot() +
     geom_tile(data = cel, aes(x, y), width = .2, height = .14, fill = cel$cor, alpha = .75) +
-    geom_text(data = linhas, aes(0, y, label = titulo), hjust = 0, size = 5.2, fontface = "bold",
+    geom_text(data = linhas, aes(0, y, label = titulo), hjust = 0, size = 6.2, fontface = "bold",
               colour = ne) +
-    geom_text(data = linhas, aes(0, y - .35, label = exemplo), hjust = 0, size = 4.4,
+    geom_text(data = linhas, aes(0, y - .4, label = exemplo), hjust = 0, size = 5.6,
               colour = cores[["texto"]], fontface = "italic") +
     coord_cartesian(xlim = c(0, 9.2), ylim = c(-.1, 5.6)) +
     theme_void() + theme(plot.background = element_rect(fill = cores[["papel"]], colour = NA))
@@ -216,7 +216,7 @@ fig_vetores <- function() {
     annotate("text", x = c(v[1], 2 * v[1]) + .35, y = c(v[2], 2 * v[2]), label = c("v", "2v"),
              size = 6, fontface = "bold.italic", colour = c(cores[["accent"]], cores[["ferrugem"]])) +
     coord_equal(xlim = c(0, 5), ylim = c(0, 5)) +
-    labs(title = "Multiplicação por um escalar", x = NULL, y = NULL) + t
+    labs(title = "Escalar × vetor", x = NULL, y = NULL) + t
   p2 <- ggplot() +
     annotate("segment", x = 0, y = 0, xend = u[1], yend = u[2], colour = cores[["accent"]],
              linewidth = 1.3, arrow = seta) +
@@ -230,7 +230,7 @@ fig_vetores <- function() {
              colour = c(cores[["accent"]], cores[["accent"]], cores[["verde"]])) +
     coord_equal(xlim = c(0, 5), ylim = c(0, 5)) +
     labs(title = "Soma de vetores", x = NULL, y = NULL) + t
-  p1 + p2
+  p1 / p2
 }
 
 #' O que é um autovetor: multiplicada pela matriz A, a maioria dos vetores
@@ -340,7 +340,7 @@ fig_gradiente_whittaker <- function() {
     geom_line(linewidth = 1.2) +
     scale_colour_manual(values = grDevices::hcl.colors(7, "Dark 3"), guide = "none") +
     labs(x = "Altitude (m)", y = "Abundância",
-         subtitle = "Cada espécie tem um ótimo e uma amplitude ao longo do gradiente") +
+         subtitle = "Cada espécie tem seu ótimo e sua amplitude") +
     tema_aula(base = 15)
 }
 
@@ -356,8 +356,8 @@ fig_distancia_2d3d <- function() {
     annotate("point", x = c(1, 4), y = c(1, 3.5), size = 4, colour = ne) +
     annotate("text", x = c(1, 4), y = c(1, 3.5), label = c("A", "B"), vjust = -1, size = 5.5,
              fontface = "bold") +
-    annotate("text", x = 2.5, y = .7, label = "Δy₁", size = 5, colour = cores[["neutro"]]) +
-    annotate("text", x = 4.3, y = 2.25, label = "Δy₂", size = 5, colour = cores[["neutro"]]) +
+    annotate("text", x = 2.5, y = .7, label = "Delta*y[1]", parse = TRUE, size = 5.5, colour = cores[["neutro"]]) +
+    annotate("text", x = 4.45, y = 2.25, label = "Delta*y[2]", parse = TRUE, size = 5.5, colour = cores[["neutro"]]) +
     annotate("text", x = 2.2, y = 2.6, label = "D", size = 6, colour = vm, fontface = "bold") +
     coord_equal(xlim = c(0, 5), ylim = c(0, 4.2)) +
     labs(x = "Espécie 1", y = "Espécie 2", title = "2D: Pitágoras") + tema_aula(base = 15)
@@ -459,7 +459,7 @@ fig_espaco_3d <- function() {
     annotate("segment", x = ex[, 1], y = ex[, 2], xend = ex[, 3], yend = ex[, 4], colour = ne,
              linewidth = .8, arrow = arrow(length = unit(.18, "cm"), type = "closed")) +
     annotate("text", x = ex[, 3], y = ex[, 4], label = c("Espécie 1", "Espécie 2", "Espécie 3"),
-             hjust = c(0, .5, 0), vjust = c(1.6, -.8, -.5), size = 4.6, colour = ne) +
+             hjust = c(0, .2, 0), vjust = c(1.6, -.8, -.5), size = 4.6, colour = ne) +
     geom_segment(data = d, aes(px, py, xend = bx, yend = by), colour = cores[["neutro"]],
                  linetype = "22") +
     geom_point(data = d, aes(bx, by), colour = cores[["neutro"]], size = 1.2) +

@@ -92,15 +92,16 @@ fig_pcnm_mite <- function(quais = c(1, 8)) {
   d <- lapply(quais, \(k) tibble(x = e$mite.xy$x, y = e$mite.xy$y, valor = v[, k],
                                  k = paste0("PCNM ", k))) |>
     bind_rows() |> mutate(k = factor(k, paste0("PCNM ", quais)), sinal = valor > 0)
-  ggplot(d, aes(x, y)) +
+  # deitado: a área tem 2,5 × 10 m, e em pé os mapas ficariam estreitos
+  ggplot(d, aes(y, x)) +
     geom_point(aes(size = abs(valor), fill = sinal), shape = 22, colour = cores[["accent_dark"]]) +
     scale_fill_manual(values = c(`TRUE` = cores[["accent_dark"]], `FALSE` = "white"),
                       labels = c(`TRUE` = "positivo", `FALSE` = "negativo"), name = NULL) +
     scale_size_area(max_size = 6, guide = "none") +
-    facet_wrap(~k, nrow = 1) +
-    scale_x_continuous(breaks = c(0, 1, 2)) +
+    facet_wrap(~k, ncol = 1) +
+    scale_y_continuous(breaks = c(0, 1, 2)) +
     coord_equal() +
-    labs(x = "x (m)", y = "y (m)") +
+    labs(x = "y (m)", y = "x (m)") +
     tema_aula(base = 15) + theme(legend.position = "bottom")
 }
 
@@ -190,7 +191,7 @@ fig_dbmem_pcoa <- function(ex = dbmem_ex()) {
     scale_fill_manual(values = c("positivo: dbMEM" = vd, negativo = "#c0392b",
                                  zero = cores[["neutro"]]), name = NULL) +
     labs(x = "Autovetor da PCoA", y = "Autovalor",
-         subtitle = sprintf("PCoA da matriz truncada (%d pontos): %d autovalores positivos",
+         subtitle = sprintf("PCoA da matriz truncada (%d pontos):\n%d autovalores positivos",
                             ex$n, sum(d$eig > 1e-8))) +
     tema_aula(base = 16) + theme(legend.position = "top")
 }
@@ -211,18 +212,18 @@ fig_redes_mem <- function() {
   arv <- vegan::spantree(stats::dist(xy))
   mst <- tibble(x = xy[-1, 1], y = xy[-1, 2], xend = xy[arv$kid, 1], yend = xy[arv$kid, 2])
   d <- bind_rows(
-    mutate(arestas(nb_del), rede = "Triangulação\nde Delaunay"),
-    mutate(arestas(nb_gab), rede = "Grafo de\nGabriel"),
-    mutate(arestas(nb_rel), rede = "Vizinhança\nrelativa"),
-    mutate(mst, rede = "Árvore geradora\nmínima")) |>
+    mutate(arestas(nb_del), rede = "Triangulação de Delaunay"),
+    mutate(arestas(nb_gab), rede = "Grafo de Gabriel"),
+    mutate(arestas(nb_rel), rede = "Vizinhança relativa"),
+    mutate(mst, rede = "Árvore geradora mínima")) |>
     mutate(rede = factor(rede, unique(rede)))
   pts <- tibble(x = xy[, 1], y = xy[, 2])
   ggplot(d) +
-    geom_segment(aes(x, y, xend = xend, yend = yend), colour = vd, linewidth = .4) +
-    geom_point(data = pts, aes(x, y), size = 1.1, colour = cores[["accent_dark"]]) +
-    facet_wrap(~rede, nrow = 1) +
+    geom_segment(aes(y, x, xend = yend, yend = xend), colour = vd, linewidth = .5) +
+    geom_point(data = pts, aes(y, x), size = 1.5, colour = cores[["accent_dark"]]) +
+    facet_wrap(~rede, nrow = 2) +
     coord_equal() +
-    labs(x = NULL, y = NULL, subtitle = "Do mais conectado ao menos conectado") +
+    labs(x = NULL, y = NULL) +
     tema_aula(base = 15) + theme(axis.text = element_blank())
 }
 
@@ -346,9 +347,9 @@ fig_varpart_fracoes <- function(v = mite_varpart()) {
   f <- function(z) sub(".", ",", sprintf("%.3f", z), fixed = TRUE)
   mini <- function(x0, y, termos) {
     cor_t <- c(X = cor_x(), W = cor_w())
-    bind_rows(mat(x0, y, "Y", w = .5, h = .5, tam = .75),
+    bind_rows(mat(x0, y, "Y", w = .5, h = .5, tam = 1),
               lapply(seq_along(termos), \(i) mat(x0 + .8 * i, y, termos[i], w = .5, h = .5,
-                                                 cor = cor_t[[termos[i]]], tam = .75)))
+                                                 cor = cor_t[[termos[i]]], tam = 1)))
   }
   cx <- bind_rows(mini(1, 2.4, c("X", "W")), mini(3.6, 2.4, "W"),
                   mini(1, 1.2, "X"), mini(2.8, 1.2, "W"), mini(4.6, 1.2, c("X", "W")),
@@ -405,6 +406,7 @@ fig_mite_mapa <- function(sp = "LRUG") {
   ggplot(d, aes(x, y)) +
     geom_point(aes(size = ab), shape = 21, fill = vd, colour = "white", alpha = .85) +
     scale_size_area(max_size = 9, name = "Abundância") +
+    scale_x_continuous(breaks = c(0, 1, 2)) +
     coord_equal() +
     labs(x = "x (m)", y = "y (m)", subtitle = paste("Ácaro", sp)) +
     tema_aula(base = 13) + theme(legend.position = "right")

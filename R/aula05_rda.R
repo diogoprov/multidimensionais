@@ -73,9 +73,9 @@ fig_rda_passos <- function() {
   ne <- cores[["accent_dark"]]
   cx <- tribble(
     ~x,   ~y,    ~w,  ~h,  ~rotulo,                                              ~cor, ~face,
-    0,    1.6,   2.2, 1,   "Y\n(variáveis centradas)",                          ne,   "bold",
-    2.6,  1.6,   2.2, 1,   "X\n(variáveis centradas)",                          ne,   "bold",
-    1.3,  0,     2.6, 1,   "Valores ajustados\nŶ = X[X'X]⁻¹X'Y",                vd,   "plain",
+    0,    1.6,   2.2, 1,   "Y\n(centrada)",                          ne,   "bold",
+    2.6,  1.6,   2.2, 1,   "X\n(centrada)",                          ne,   "bold",
+    1.3,  0,     2.6, 1,   "Valores ajustados\n ",                vd,   "plain",
     5,    0,     2.2, 1,   "PCA de Ŷ:\nautovetores U",                          vd,   "plain",
     8.4,  1.6,   2.6, 1,   "F = YU\nescores dos locais\n(espaço de Y)",          vd,   "plain",
     8.4,  0,     2.6, 1,   "Z = ŶU\nescores ajustados\n(espaço de X)",           vd,   "plain",
@@ -92,7 +92,10 @@ fig_rda_passos <- function() {
     1.3,   -.5,   1.3,   -1.05,
     2.6,   -1.6,  3.85,  -1.6
   )
-  diagrama(cx, setas, base = 4.2) +
+  diagrama(cx, setas, base = 4.8) +
+    annotate("text", x = 1.3, y = -.2, parse = TRUE, size = 5, colour = vd,
+             label = "hat(Y) == X*'['*X*minute*X*']'^-1*X*minute*Y") +
+    geom_blank(data = tibble(x = -2.6, y = 0), aes(x, y)) +
     annotate("text", x = -.3, y = .75, label = "Passo 1:\nregressão de cada\ncoluna de Y em X",
              size = 3.8, hjust = 1, colour = ne, lineheight = .9) +
     annotate("text", x = 5, y = .75, label = "Passo 2", size = 4.2, colour = vd, fontface = "bold")
@@ -115,7 +118,7 @@ fig_ajustados <- function() {
     annotate("text", x = 9.6, y = 2.2, hjust = 1, size = 4.6, colour = "#c0392b",
              label = "valores ajustados Ŷ (sobre a reta)") +
     labs(x = expression(X[1]), y = expression(Y[1]),
-         subtitle = "Com muitas preditoras, a reta vira um hiperplano") +
+         subtitle = "Com muitas preditoras: um hiperplano") +
     tema_aula(base = 15)
 }
 
@@ -191,7 +194,7 @@ fig_girinos_matrizes <- function() {
     annotation_raster(sil("hylidae.png"), .2, 1.0, 1.0, 1.75) +
     annotation_raster(sil("bufonidae.png"), 1.2, 2.0, .15, .95) +
     annotation_raster(sil("leptodactylidae.png"), .2, 1.0, -.35, .35) +
-    annotate("text", x = c(1.05, 2.05, 1.05), y = c(1.65, .9, .3), label = c("sp1", "sp2", "sp3"),
+    annotate("text", x = c(1.05, 2.05, 1.05), y = c(1.65, .9, .5), label = c("sp1", "sp2", "sp3"),
              size = 4.4, fontface = "italic", colour = ne) +
     chave_v(2.35, -.4, 1.8) +
     annotate("segment", x = 2.6, xend = 3.15, y = .7, yend = .7, colour = vd,
@@ -433,7 +436,7 @@ fig_triplot_categorica <- function(ord, scaling = 1) {
     scale_fill_manual(values = pal, guide = "none") +
     coord_equal(clip = "off") +
     labs(x = sprintf("RDA1 (%s)", pct(eig[1])), y = sprintf("RDA2 (%s)", pct(eig[2])),
-         subtitle = paste0("Prados de dunas (vegan::dune), Hellinger, scaling ", scaling)) +
+         subtitle = paste0("vegan::dune, Hellinger, scaling ", scaling)) +
     tema_aula(base = 15)
 }
 
@@ -501,6 +504,6 @@ fig_escolha_cca <- function() {
   diagrama(cx, setas, base = 4.2) +
     annotate("text", x = 2.1, y = 1.2, label = "sim", size = 4.2, colour = ne) +
     annotate("text", x = .25, y = 0, label = "não", size = 4.2, colour = ne, hjust = 0) +
-    annotate("text", x = 6.2, y = c(1.62, .32), label = c("unimodal", "linear"), size = 4,
+    annotate("text", x = 6.1, y = c(1.78, .22), label = c("unimodal", "linear"), size = 4,
              colour = ne)
 }

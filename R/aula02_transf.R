@@ -42,7 +42,7 @@ fig_dominancia <- function() {
     geom_point(colour = cores[["ferrugem"]], size = 1.2) +
     scale_y_log10(labels = function(x) format(x, decimal.mark = ",", scientific = FALSE,
                                               drop0trailing = TRUE)) +
-    labs(x = "Posto de abundância (da mais à menos abundante)",
+    labs(x = "Posto de abundância",
          y = "Abundância relativa (log)") +
     tema_aula(base = 15)
 }

@@ -16,6 +16,7 @@ format:
     fig-align: center
     width: 1250
     height: 750
+    margin: 0.05
 knitr:
   opts_chunk:
     dev.args:
@@ -64,7 +65,7 @@ set.seed(1); bdt <- vegan::permutest(bd, permutations = 999)
 Rodolfo Amoedo, *O último tamoio* (1883), Museu Nacional de Belas Artes, domínio público, via Wikimedia Commons.
 :::
 
-## Hoje
+## Hoje {.t43}
 
 1. Teste de Mantel e Mantel parcial
 2. Regressão múltipla de matrizes de distância (MRM) e GDM
@@ -81,12 +82,12 @@ dados simulados. O código está em
 [`R/aula06.R`](https://github.com/diogoprov/multidimensionais/tree/main/R).
 :::
 
-## Onde estamos
+## Onde estamos {.t43}
 
 ```{r}
 #| fig-alt: "Mapa dos métodos multidimensionais, com os testes entre matrizes e entre grupos, tema da Aula 6, destacados."
 #| fig-height: 5.6
-#| out-height: 590px
+#| out-height: 625px
 mapa_plot("Testes")
 ```
 
@@ -94,7 +95,7 @@ mapa_plot("Testes")
 
 [Testes]{.familia .testes}
 
-## Teste de Mantel
+## Teste de Mantel {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -102,7 +103,7 @@ mapa_plot("Testes")
 #| fig-alt: "Esquema do teste de Mantel: a matriz de composição Y vira a matriz de distâncias DY (Bray-Curtis), a matriz ambiental X vira DX (distância euclidiana das variáveis padronizadas), e a estatística rM é a correlação de Pearson entre os vetores das duas matrizes."
 #| fig-width: 6.6
 #| fig-height: 5
-#| out-height: 520px
+#| out-height: 468px
 fig_mantel_esquema()
 ```
 :::
@@ -119,12 +120,12 @@ fig_mantel_esquema()
 [Legendre & Legendre (2012), seção 10.5](`r LL10`).
 :::
 
-## Um exemplo: ácaros e ambiente
+## Um exemplo: ácaros e ambiente {.t36}
 
 ```{r}
 #| fig-alt: "Dois gráficos. À esquerda, as distâncias de composição dos ácaros contra as distâncias ambientais, para todos os pares de parcelas, com uma reta de tendência positiva e rM igual a 0,433. À direita, o histograma dos rM de 999 permutações, centrado em zero, com o valor observado, 0,433, muito à direita da distribuição."
 #| fig-height: 4.6
-#| out-height: 445px
+#| out-height: 472px
 fig_mantel_dispersao(md, man$statistic) + fig_mantel_nula(man)
 ```
 
@@ -136,7 +137,7 @@ ambiente parecido têm composição parecida.
 água (padronizados).
 :::
 
-## Mantel parcial
+## Mantel parcial {.t39}
 
 - Relaciona duas matrizes de distâncias **controlando uma terceira**.
 - Mesma lógica da RDA parcial (Aula 5), mas com matrizes de distâncias.
@@ -155,7 +156,7 @@ $`r numm(man$statistic, 3)`$).
 67: 37–73.
 :::
 
-## Vantagens e desvantagens
+## Vantagens e desvantagens {.t39}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -177,7 +178,7 @@ $`r numm(man$statistic, 3)`$).
 :::
 ::::
 
-## R² do Mantel não é o R² da RDA {.medio}
+## R² do Mantel não é o R² da RDA
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -208,7 +209,7 @@ distâncias iguais, e $SS(\mathbf{D}) = 0$.
 Baseado em slides de P. Legendre.
 :::
 
-## O Mantel serve para análises espaciais? {.medio}
+## O Mantel serve para análises espaciais?
 
 - O Mantel supõe que a relação entre as distâncias é **linear e
   homocedástica** no gráfico D–D, o que raramente vale para dados espaciais
@@ -231,13 +232,13 @@ respondidas com os dados brutos.
 [Legendre, Borcard & Peres-Neto (2005)](https://doi.org/10.1890/05-0549). Baseado em slides de P. Legendre.
 :::
 
-## Reabilitando o Mantel: a diferença simples {.medio}
+## Reabilitando o Mantel: a diferença simples {.t27}
 
 ```{r}
 #| fig-alt: "Três gráficos com as mesmas duas variáveis simuladas. À esquerda, y contra x, com correlação de Pearson moderada. No centro, as distâncias euclidianas entre os pares, |yi − yj| contra |xi − xj|: a correlação de Mantel é bem menor que a de Pearson. À direita, as diferenças simples com sinal, yi − yj contra xi − xj, em todos os pares ordenados: a correlação de Mantel é igual à de Pearson."
 #| fig-width: 12
 #| fig-height: 4.2
-#| out-height: 380px
+#| out-height: 395px
 fig_mantel_diff()
 ```
 
@@ -272,7 +273,7 @@ a autocorrelação na permutação; assim se estima e se corrige o viés do $r_M
 #| fig-alt: "Distância de composição dos ácaros contra a distância geográfica entre as parcelas, com uma reta de tendência positiva."
 #| fig-width: 5.8
 #| fig-height: 4.8
-#| out-height: 480px
+#| out-height: 499px
 fig_mantel_dispersao(md, mang$statistic, x = "Dg", xlab = "Distância geográfica (m)")
 ```
 :::
@@ -286,7 +287,7 @@ fig_mantel_dispersao(md, mang$statistic, x = "Dg", xlab = "Distância geográfic
 
 [Testes]{.familia .testes}
 
-## Regressão múltipla de matrizes de distâncias (MRM)
+## Regressão múltipla de matrizes de distâncias (MRM) {.t39}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -315,7 +316,7 @@ fig_mantel_dispersao(md, mang$statistic, x = "Dg", xlab = "Distância geográfic
 `mrm()` em `R/aula06.R`.
 :::
 
-## Por que as dissimilaridades saturam? {.medio}
+## Por que as dissimilaridades saturam? {.t27}
 
 ```{r}
 #| fig-alt: "Três painéis. À esquerda, a amplitude de 12 espécies ao longo de um gradiente, como barras horizontais, com seis locais, de A a F, marcados por linhas verticais. No centro, a matriz de presença e ausência dos seis locais, lida das barras: cada local tem as espécies cujas barras cruzam a sua linha. À direita, a dissimilaridade de Jaccard entre A e os outros locais contra a distância ambiental: sobe de B para C e chega a 1 em D; E e F, mais distantes, também ficam em 1."
@@ -335,7 +336,7 @@ Comunidade simulada. [Ferrier et al. (2007)](https://doi.org/10.1111/j.1472-4642
 *Divers. Distrib.* 13: 252–264.
 :::
 
-## Generalized Dissimilarity Modelling (GDM)
+## Generalized Dissimilarity Modelling (GDM) {.t30}
 
 :::: {.columns}
 ::: {.column width="42%"}
@@ -352,7 +353,7 @@ Comunidade simulada. [Ferrier et al. (2007)](https://doi.org/10.1111/j.1472-4642
 #| fig-alt: "Dissimilaridade de Bray-Curtis contra a distância ambiental entre locais de uma coenoclina simulada. Os pontos sobem e saturam em 1. A reta da regressão linear (MRM), tracejada, não acompanha a saturação; uma curva que satura, como a do GDM, descreve bem os pontos."
 #| fig-width: 6.6
 #| fig-height: 5
-#| out-height: 470px
+#| out-height: 536px
 fig_gdm()
 ```
 :::
@@ -368,7 +369,7 @@ fig_gdm()
 
 [Testes]{.familia .testes}
 
-## Por que "Procrustes"? {.medio}
+## Por que "Procrustes"?
 
 :::: {.columns}
 ::: {.column width="58%"}
@@ -384,7 +385,7 @@ até ela se ajustar o máximo possível a outra.
 :::
 :::
 ::: {.column width="42%"}
-![](../assets/historia/teseu-procrustes.jpg){fig-alt="Ânfora ática de figuras vermelhas: Teseu, à esquerda, de túnica e com um machado erguido, segura pelo ombro Procrustes, um homem barbado e nu que tropeça sobre a cama." height="520px"}
+![](../assets/historia/teseu-procrustes.jpg){fig-alt="Ânfora ática de figuras vermelhas: Teseu, à esquerda, de túnica e com um machado erguido, segura pelo ombro Procrustes, um homem barbado e nu que tropeça sobre a cama." height="551px"}
 :::
 ::::
 
@@ -394,13 +395,13 @@ vermelhas (470–460 a.C.), Staatliche Antikensammlungen, Munique. Foto de
 Bibi Saint-Pol, domínio público, via Wikimedia Commons.
 :::
 
-## Os dados originais
+## Os dados originais {.t43}
 
 ```{r}
 #| fig-alt: "Dois triângulos, ABC (linha cheia) e abc (tracejado), com posição, tamanho e orientação diferentes; linhas pontilhadas ligam os vértices correspondentes."
 #| fig-width: 12
 #| fig-height: 3.6
-#| out-height: 330px
+#| out-height: 323px
 fig_procrustes_passos()
 ```
 
@@ -427,9 +428,10 @@ $$\large \overbrace{\mathbf{Z}}^{\color{#8a5a2b}{\text{resíduos}}} =
 Baseado em slides de M. Collyer.
 :::
 
-## 1. Translação
+## 1. Translação {.t36}
 
 ```{r}
+#| crop: false
 #| fig-alt: "Antes e depois da translação: os dois triângulos, em posições diferentes, passam a ter o centroide na origem."
 #| fig-width: 11
 #| fig-height: 4
@@ -439,9 +441,10 @@ fig_procrustes_passos(1)
 
 $$\Large \mathbf{Z} = \frac{1}{CS}\,\boxed{\color{#1c6e8c}{(\mathbf{Y}-\bar{\mathbf{Y}})}}\,\mathbf{H}$$
 
-## 2. Escalonamento
+## 2. Escalonamento {.t36}
 
 ```{r}
+#| crop: false
 #| fig-alt: "Antes e depois do escalonamento: os dois triângulos centrados passam a ter o mesmo tamanho do centroide."
 #| fig-width: 11
 #| fig-height: 4
@@ -451,9 +454,10 @@ fig_procrustes_passos(2)
 
 $$\Large \mathbf{Z} = \boxed{\color{#2e6b4f}{\frac{1}{CS}}}\,(\mathbf{Y}-\bar{\mathbf{Y}})\,\mathbf{H}$$
 
-## 3. Rotação
+## 3. Rotação {.t36}
 
 ```{r}
+#| crop: false
 #| fig-alt: "Antes e depois da rotação: o triângulo abc gira até quase coincidir com ABC."
 #| fig-width: 11
 #| fig-height: 4
@@ -463,7 +467,7 @@ fig_procrustes_passos(3)
 
 $$\Large \mathbf{Z} = \frac{1}{CS}\,(\mathbf{Y}-\bar{\mathbf{Y}})\,\boxed{\color{#c0392b}{\mathbf{H}}}$$
 
-## Concordância entre duas matrizes
+## Concordância entre duas matrizes {.t36}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -480,7 +484,7 @@ correlação de Procrustes é $r = \sqrt{1 - m^2}$.
 #| fig-alt: "Superposição de Procrustes dos 29 locais do Doubs: pontos na PCA ambiental e setas até a posição de cada local na PCA dos peixes, rotacionada. A maioria das setas é curta: as duas ordenações concordam."
 #| fig-width: 6.4
 #| fig-height: 5.2
-#| out-height: 520px
+#| out-height: 572px
 fig_protest(prot)
 ```
 :::
@@ -492,7 +496,7 @@ Doubs: PCA ambiental × PCA dos peixes (Hellinger): $r$ = `r num(prot$t0, 3)`,
 $m^2$ = `r num(prot$ss, 3)`, $p$ = `r pv(prot$signif)`.
 :::
 
-## PROTEST: o teste por permutação {.medio}
+## PROTEST: o teste por permutação {.t39}
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -507,7 +511,7 @@ $m^2$ = `r num(prot$ss, 3)`, $p$ = `r pv(prot$signif)`.
 #| fig-alt: "Histograma dos valores de m² obtidos em 999 permutações, concentrados perto de 1. Uma seta vermelha aponta o m² observado, bem à esquerda de toda a distribuição."
 #| fig-width: 7
 #| fig-height: 5
-#| out-height: 500px
+#| out-height: 520px
 fig_protest_perm(prot)
 ```
 :::
@@ -540,13 +544,13 @@ fig_protest_perm(prot)
 [Peres-Neto & Jackson (2001)](https://doi.org/10.1007/s004420100720) *Oecologia* 129: 169–178.
 :::
 
-## Procrustes como ferramenta geral
+## Procrustes como ferramenta geral {.t43}
 
 ```{r}
 #| fig-alt: "Fluxograma. Os dados brutos de X e de Y, separados, viram coordenadas por ordenação direta (PCA, CA), por uma matriz de distâncias seguida de PCoA ou nMDS, ou são usados como estão. As coordenadas de X e de Y passam pela superposição de Procrustes, que gera os resíduos, uma tabela de objetos por dimensões. Os resíduos podem ir para agrupamento, ordenação ou testes de hipótese (PROTEST, ANOVA, MANOVA, regressão)."
 #| fig-width: 12.5
-#| fig-height: 4.6
-#| out-height: 480px
+#| fig-height: 6
+#| out-height: 538px
 fig_procrustes_fluxo()
 ```
 
@@ -559,7 +563,7 @@ Adaptado de um esquema de [Peres-Neto & Jackson (2001)](https://doi.org/10.1007/
 
 [Testes]{.familia .testes}
 
-## PERMANOVA
+## PERMANOVA {.t39}
 
 > "A test of the general multivariate hypothesis of differences in the
 > composition and/or relative abundances of organisms of different species
@@ -575,26 +579,26 @@ Adaptado de um esquema de [Peres-Neto & Jackson (2001)](https://doi.org/10.1007/
 26: 32–46.
 :::
 
-## Como funciona {.medio}
+## Como funciona {.t30}
 
 :::: {.columns}
-::: {.column width="45%"}
+::: {.column width="48%"}
 1. Transforme os dados, se apropriado (por exemplo, Hellinger).
 2. Calcule a matriz de distâncias.
 3. Particione a soma de quadrados:
 
-$$SS_T = \frac{1}{N}\sum_{i<j} d_{ij}^2 \qquad SS_W = \frac{1}{n}\sum_{i<j} d_{ij}^2\,\varepsilon_{ij}$$
+$$SS_T = \frac{1}{N}\sum_{i<j} d_{ij}^2 \quad SS_W = \frac{1}{n}\sum_{i<j} d_{ij}^2\,\varepsilon_{ij}$$
 
 ($\varepsilon_{ij} = 1$ se $i$ e $j$ estão no mesmo grupo; 0, caso contrário)
 
-$$SS_A = SS_T - SS_W \qquad F = \frac{SS_A / (a - 1)}{SS_W / (N - a)}$$
+$$SS_A = SS_T - SS_W \quad F = \frac{SS_A / (a - 1)}{SS_W / (N - a)}$$
 :::
-::: {.column width="55%"}
+::: {.column width="52%"}
 ```{r}
 #| fig-alt: "Matriz de distâncias entre nove localidades de anuros, ordenada pelos grupos. As células dentro do grupo Campo estão em verde, dentro do grupo Coleção em azul, e as distâncias entre grupos em cinza; a intensidade indica o tamanho da distância."
 #| fig-width: 6.4
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 454px
 fig_permanova_matriz(an)
 ```
 :::
@@ -607,13 +611,13 @@ Anuros de campo e de coleções ([da Silva et al. 2017](https://doi.org/10.2994/
 :::
 
 
-## Dentro e entre os grupos
+## Dentro e entre os grupos {.t43}
 
 ```{r}
 #| fig-alt: "Dois painéis com os mesmos objetos de dois grupos, círculos azuis e triângulos verdes. À esquerda, cada objeto ligado ao centroide do seu grupo, marcado com um x: a soma de quadrados dentro dos grupos. À direita, os dois centroides ligados ao centroide geral, uma estrela vermelha: a soma de quadrados entre os grupos."
 #| fig-width: 11
 #| fig-height: 4.4
-#| out-height: 430px
+#| out-height: 378px
 fig_permanova_centroides()
 ```
 
@@ -649,8 +653,10 @@ knitr::kable(data.frame(Fonte = c("Grupo", "Resíduo", "Total"), gl = pt$Df,
 ```{r}
 #| echo: true
 #| eval: false
-anuros.h <- decostand(anuros[, -28], "hellinger")
-adonis2(anuros.h ~ grupo, method = "euclidean",
+anuros.h <- decostand(anuros[, -28],
+                      "hellinger")
+adonis2(anuros.h ~ grupo,
+        method = "euclidean",
         permutations = 999)
 ```
 :::
@@ -662,13 +668,13 @@ $p$ = `r pv(perma[["Pr(>F)"]][1])`: os grupos diferem. Mas diferem na
 :::
 ::::
 
-## Posição × dispersão
+## Posição × dispersão {.t36}
 
 ```{r}
 #| fig-alt: "Quatro painéis com dois grupos simulados de pontos e seus centroides. No primeiro, mesma posição e mesma dispersão. No segundo, centroides afastados. No terceiro, mesmo centroide, mas um grupo muito mais espalhado. No quarto, centroides e dispersões diferentes."
-#| fig-width: 12
-#| fig-height: 3.6
-#| out-height: 380px
+#| fig-width: 13
+#| fig-height: 3.9
+#| out-height: 403px
 fig_posicao_dispersao()
 ```
 
@@ -677,7 +683,7 @@ fig_posicao_dispersao()
 - Mudança na **dispersão**: "a estrutura da comunidade ficou mais ou menos
   variável?"
 
-## Cuidado com a heterogeneidade das dispersões
+## Cuidado com a heterogeneidade das dispersões {.t39}
 
 - A PERMANOVA testa diferenças entre os **centroides**, mas é sensível a
   diferenças de dispersão, sobretudo em desenhos desbalanceados.
@@ -699,7 +705,7 @@ PERMDISP) junto com a PERMANOVA.
 
 [Testes]{.familia .testes}
 
-## betadisper (PERMDISP) {.medio}
+## betadisper (PERMDISP) {.t30}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -720,7 +726,7 @@ pode ser de dispersão, e não de posição.
 #| fig-alt: "Distâncias de cada localidade ao centroide do seu grupo. As localidades de campo ficam todas perto do centroide, por volta de 0,55; as coleções ficam mais longe, entre 0,68 e 0,94."
 #| fig-width: 5.6
 #| fig-height: 5
-#| out-height: 455px
+#| out-height: 546px
 fig_betadisper(bd)
 ```
 :::
@@ -730,7 +736,7 @@ fig_betadisper(bd)
 [Anderson (2006)](https://doi.org/10.1111/j.1541-0420.2005.00440.x) *Biometrics* 62: 245–253.
 :::
 
-## Para continuar estudando
+## Para continuar estudando {.t43}
 
 > — Diogo, preciso confessar: não gostei nada da disciplina, você é um
 > péssimo professor.

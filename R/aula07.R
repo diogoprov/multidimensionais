@@ -58,19 +58,19 @@ modelos_aula7 <- function() {
 fig_mapa_modelos <- function() {
   cx <- tribble(
     ~x,   ~y,   ~w,   ~h,  ~rotulo,                                            ~fill, ~txt,    ~face,
-    0,    2.4,  4.6,  .9,  "Métodos baseados em modelos",                     mo,    "white", "bold",
-    -5.4, .6,   2.6,  .9,  "Agrupamento",                                     cores[["papel"]], mo, "bold",
-    -1.8, .6,   2.6,  .9,  "Ordenação",                                       cores[["papel"]], mo, "bold",
-    1.8,  .6,   2.6,  .9,  "Inferência",                                      cores[["papel"]], mo, "bold",
-    5.4,  .6,   2.6,  .9,  "Modelos conjuntos\n(JSDM)",                       cores[["papel"]], mo, "bold",
-    -5.4, -1.1, 2.6,  1.6, "Arquétipos de\nespécies (SAMs)\necomix",          cores[["papel"]], ne, "plain",
-    -1.8, -1.1, 2.6,  1.6, "CQO, GLLVM\ngllvm, boral\ncópulas: ecoCopula",    cores[["papel"]], ne, "plain",
-    1.8,  -1.1, 2.6,  1.6, "GLMs multivariados\nmvabund\n(manyglm, anova)",   cores[["papel"]], ne, "plain",
-    5.4,  -1.1, 2.6,  1.6, "Hmsc\nsjSDM",                                     cores[["papel"]], ne, "plain"
+    0,    2.4,  6.4,  .9,  "Métodos baseados em modelos",                     mo,    "white", "bold",
+    -5.7, .6,   3.4,  .9,  "Agrupamento",                                     cores[["papel"]], mo, "bold",
+    -1.9, .6,   3.4,  .9,  "Ordenação",                                       cores[["papel"]], mo, "bold",
+    1.9,  .6,   3.4,  .9,  "Inferência",                                      cores[["papel"]], mo, "bold",
+    5.7,  .6,   3.4,  .9,  "Modelos conjuntos\n(JSDM)",                       cores[["papel"]], mo, "bold",
+    -5.7, -1.1, 3.4,  1.6, "Arquétipos de\nespécies (SAMs)\necomix",          cores[["papel"]], ne, "plain",
+    -1.9, -1.1, 3.4,  1.6, "CQO, GLLVM\ngllvm, boral\ncópulas: ecoCopula",    cores[["papel"]], ne, "plain",
+    1.9,  -1.1, 3.4,  1.6, "GLMs multivariados\nmvabund\n(manyglm, anova)",   cores[["papel"]], ne, "plain",
+    5.7,  -1.1, 3.4,  1.6, "Hmsc\nsjSDM",                                     cores[["papel"]], ne, "plain"
   ) |> mutate(cor = mo)
-  setas <- tibble(x = 0, y = 1.95, xend = c(-5.4, -1.8, 1.8, 5.4), yend = 1.1) |>
-    bind_rows(tibble(x = c(-5.4, -1.8, 1.8, 5.4), y = .15, xend = c(-5.4, -1.8, 1.8, 5.4), yend = -.25))
-  diagrama(cx, setas, base = 6)
+  setas <- tibble(x = 0, y = 1.95, xend = c(-5.7, -1.9, 1.9, 5.7), yend = 1.1) |>
+    bind_rows(tibble(x = c(-5.7, -1.9, 1.9, 5.7), y = .15, xend = c(-5.7, -1.9, 1.9, 5.7), yend = -.25))
+  diagrama(cx, setas, base = 6.8)
 }
 
 # ---- motivação ---------------------------------------------------------------
@@ -87,7 +87,7 @@ fig_media_variancia <- function() {
     geom_line(data = tibble(media = x, var = x), colour = cores[["neutro"]], linetype = "22",
               linewidth = 1) +
     geom_point(shape = 21, fill = mo, colour = "white", size = 3.6) +
-    annotate("text", x = max(x) * .7, y = max(x) * .35, label = "Poisson:\nvariância = média",
+    annotate("text", x = max(x), y = max(x) * .12, label = "Poisson:\nvariância = média",
              colour = cores[["neutro"]], size = 4.8, hjust = 1, lineheight = .9) +
     annotate("text", x = min(d$media) * 1.5, y = max(d$var) * .6, hjust = 0, size = 4.8, colour = mo,
              label = sprintf("inclinação = %s", format(round(coef(fit)[2], 2), decimal.mark = ","))) +
@@ -101,9 +101,11 @@ fig_media_variancia <- function() {
 #' algumas espécies; na PCA dos dados brutos (distância euclidiana), o grupo
 #' com médias maiores parece mais disperso, porque a variância cresce com a média
 sim_posicao <- function() {
-  set.seed(4)
+  set.seed(2)
   n <- 20; p <- 12
-  mu <- exp(seq(log(1), log(40), length.out = p))
+  # médias parecidas: com uma espécie dominante, o PC1 fica com quase toda a
+  # variação e o diagrama vira uma faixa achatada
+  mu <- exp(seq(log(10), log(15), length.out = p))
   muB <- mu; muB[c(3, 6, 9, 12)] <- mu[c(3, 6, 9, 12)] * 2.5
   gera <- function(m) sapply(m, \(k) stats::rnbinom(n, mu = k, size = 1.5))
   Y <- rbind(gera(mu), gera(muB))
@@ -126,8 +128,8 @@ fig_posicao_dispersao_mv <- function(s = sim_posicao()) {
                         labels = sprintf("%s: dispersão média = %s", names(disp),
                                          format(round(disp, 1), decimal.mark = ","))) +
     coord_equal() +
-    labs(x = "PC1", y = "PC2",
-         subtitle = "Os grupos diferem só na média de 4 espécies (dados simulados)") +
+    guides(colour = guide_legend(ncol = 1)) +
+    labs(x = "PC1", y = "PC2") +
     tema_aula(base = 15) + theme(legend.position = "top")
 }
 
@@ -169,7 +171,7 @@ fig_arquetipos <- function() {
     geom_line(data = d_arq, aes(x, y, colour = arq), linewidth = 2) +
     scale_colour_manual(values = pal, name = NULL) +
     labs(x = "Gradiente ambiental", y = "Abundância esperada",
-         subtitle = "15 espécies, 3 respostas: linhas grossas, os arquétipos; finas, as espécies") +
+         subtitle = "15 espécies (finas), 3 arquétipos (grossas)") +
     tema_aula(base = 15) + theme(legend.position = "top")
 }
 
@@ -186,8 +188,8 @@ fig_estrategias_regionalizacao <- function() {
     8.4,  .5,    3.4, 1.4, "agrupa as espécies (SAMs)\nou os locais (RCPs) pela\nresposta ao ambiente"
   ) |> mutate(cor = c(ne, ne, mo, ne, ne, mo), face = c("bold", "bold", "bold", "plain", "plain", "plain"))
   setas <- tibble(x = c(0, 4.2, 8.4), y = 1.5, xend = c(0, 4.2, 8.4), yend = 1.2)
-  diagrama(cx, setas, base = 4.8) +
-    annotate("text", x = 8.4, y = -.6, label = "melhor desempenho em Hill et al. (2020)", size = 4.4,
+  diagrama(cx, setas, base = 5.6) +
+    annotate("text", x = 8.4, y = -.6, label = "melhor desempenho em Hill et al. (2020)", size = 5,
              colour = mo, fontface = "italic")
 }
 
@@ -222,16 +224,19 @@ gllvm_escores <- function(g, ref = "Pardlugu") {
 
 #' Ordenação baseada em modelos das aranhas (GLLVM binomial negativo com duas
 #' variáveis latentes)
-fig_gllvm_ordenacao <- function(g, titulo = "GLLVM irrestrito") {
+fig_gllvm_ordenacao <- function(g, titulo = "GLLVM irrestrito", setas = NULL) {
   e <- gllvm_escores(g)
   lv <- tibble(x = e$lv[, 1], y = e$lv[, 2], r = seq_len(nrow(e$lv)))
   k <- .8 * max(abs(e$lv)) / max(abs(e$th))
-  th <- tibble(x = e$th[, 1] * k, y = e$th[, 2] * k, sp = rownames(e$th))
+  th <- tibble(x = e$th[, 1] * k, y = e$th[, 2] * k, sp = rownames(e$th), cor = mo, face = "italic")
+  # os nomes das setas entram na mesma camada, para não cobrir as espécies
+  if (!is.null(setas)) th <- bind_rows(th, setas)
   ggplot() +
     geom_hline(yintercept = 0, colour = cores[["neutro"]], linewidth = .3) +
     geom_vline(xintercept = 0, colour = cores[["neutro"]], linewidth = .3) +
     geom_text(data = lv, aes(x, y, label = r), colour = cores[["neutro"]], size = 4) +
-    geom_text(data = th, aes(x, y, label = sp), colour = mo, fontface = "italic", size = 4.4) +
+    ggrepel::geom_text_repel(data = th, aes(x, y, label = sp), colour = th$cor, fontface = th$face,
+                             size = 5, seed = 1, box.padding = .15, min.segment.length = .6) +
     coord_equal() + labs(x = "Variável latente 1", y = "Variável latente 2", subtitle = titulo) +
     tema_aula(base = 15)
 }
@@ -245,11 +250,11 @@ fig_gllvm_concorrente <- function(g) {
   b <- sweep(b, 2, s, `*`)
   k <- .8 * max(abs(e$lv)) / max(abs(b))
   bp <- tibble(x = b[, 1] * k, y = b[, 2] * k, v = nomes_amb[rownames(b)])
-  fig_gllvm_ordenacao(g, "Ordenação concorrente (num.lv.c = 2)") +
+  rot <- transmute(bp, x, y, sp = v, cor = cores[["verde"]], face = "bold")
+  fig_gllvm_ordenacao(g, "Ordenação concorrente (num.lv.c = 2)", rot) +
     geom_segment(data = bp, aes(0, 0, xend = x, yend = y), colour = cores[["verde"]], linewidth = 1,
                  arrow = arrow(length = unit(.18, "cm"), type = "closed")) +
-    geom_label(data = bp, aes(x * 1.12, y * 1.12, label = v), colour = cores[["verde"]], size = 4.2,
-               fontface = "bold", fill = alpha(cores[["papel"]], .85), linewidth = 0)
+    scale_x_continuous(expand = expansion(mult = .14))
 }
 
 # matriz de correlação em mapa de calor (triângulo inferior)
@@ -274,7 +279,8 @@ mapa_cor <- function(R, titulo) {
 fig_cor_total_residual <- function(md) {
   mapa_cor(gllvm::getResidualCor(md$g0), "Sem preditoras") +
     mapa_cor(gllvm::getResidualCor(md$g1), "Residual, com as 6 preditoras") +
-    plot_layout(guides = "collect")
+    plot_layout(guides = "collect") &
+    theme(legend.position = "right", legend.direction = "vertical")
 }
 
 #' Partição de variância de um GLLVM por espécie: cada preditora e as
@@ -330,8 +336,9 @@ fig_cord <- function(md) {
     geom_vline(xintercept = 0, colour = cores[["neutro"]], linewidth = .3) +
     geom_text(data = tibble(x = sc[, 1], y = sc[, 2], r = seq_len(nrow(sc))), aes(x, y, label = r),
               colour = cores[["neutro"]], size = 4) +
-    geom_text(data = tibble(x = ld[, 1] * k, y = ld[, 2] * k, sp = rownames(ld)), aes(x, y, label = sp),
-              colour = mo, fontface = "italic", size = 4.4) +
+    ggrepel::geom_text_repel(data = tibble(x = ld[, 1] * k, y = ld[, 2] * k, sp = rownames(ld)),
+                             aes(x, y, label = sp), colour = mo, fontface = "italic", size = 5,
+                             seed = 1, box.padding = .15, min.segment.length = .6) +
     coord_equal() + labs(x = "Fator 1", y = "Fator 2", subtitle = "ecoCopula::cord(), aranhas") +
     tema_aula(base = 15)
 }

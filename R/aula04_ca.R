@@ -179,6 +179,7 @@ fig_raras_inercia <- function(kmax = 10) {
     scale_x_continuous(breaks = 0:kmax) +
     scale_colour_manual(values = unname(c(az, cores[["ferrugem"]], cores[["ocre"]],
                                           cores[["verde"]])), name = NULL) +
+    guides(colour = guide_legend(nrow = 2)) +
     labs(title = "Quatro primeiros autovalores",
          x = "Espécies removidas: ocorrências ≤ k", y = "Autovalor") + t
   p1 + p2

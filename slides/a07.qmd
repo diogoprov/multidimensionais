@@ -16,6 +16,7 @@ format:
     fig-align: center
     width: 1250
     height: 750
+    margin: 0.05
 knitr:
   opts_chunk:
     dev.args:
@@ -40,7 +41,7 @@ pv  <- function(p) format(p, decimal.mark = ",")
 md <- suppressWarnings(modelos_aula7())
 ```
 
-## Hoje
+## Hoje {.t39}
 
 1. Por que métodos baseados em modelos?
 2. Agrupamento: arquétipos de espécies
@@ -58,22 +59,22 @@ e `ecoCopula`. O código está em
 [`R/aula07.R`](https://github.com/diogoprov/multidimensionais/tree/main/R).
 :::
 
-## Onde estamos
+## Onde estamos {.t43}
 
 ```{r}
 #| fig-alt: "Mapa dos métodos multidimensionais, com os métodos baseados em modelos, tema da Aula 7, destacados: eles partem da matriz de dados sem passar por uma medida de distância."
 #| fig-height: 5.6
-#| out-height: 590px
+#| out-height: 625px
 mapa_plot("Modelos")
 ```
 
-## Tipos de métodos baseados em modelos
+## Tipos de métodos baseados em modelos {.t43}
 
 ```{r}
 #| fig-alt: "Diagrama: os métodos baseados em modelos se dividem em quatro famílias. Agrupamento: arquétipos de espécies (SAMs), pacote ecomix. Ordenação: CQO e GLLVM, pacotes gllvm e boral, e cópulas, pacote ecoCopula. Inferência: GLMs multivariados, pacote mvabund. Modelos conjuntos de distribuição de espécies: Hmsc e sjSDM."
-#| fig-width: 12
+#| fig-width: 13
 #| fig-height: 5
-#| out-height: 500px
+#| out-height: 410px
 fig_mapa_modelos()
 ```
 
@@ -81,7 +82,7 @@ fig_mapa_modelos()
 
 [Modelos]{.familia .modelos}
 
-## Motivação {.medio}
+## Motivação
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -108,7 +109,7 @@ fig_mapa_modelos()
 [Hartig et al. (2024)](https://doi.org/10.1016/j.tree.2023.09.017) *Trends Ecol. Evol.* 39: 280–293.
 :::
 
-## A relação média-variância {.medio}
+## A relação média-variância
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -116,7 +117,7 @@ fig_mapa_modelos()
 #| fig-alt: "Variância contra média da abundância das espécies de ácaros, em escala logarítmica. Os pontos sobem numa reta bem mais inclinada que a linha tracejada da Poisson, em que a variância é igual à média."
 #| fig-width: 7
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 529px
 fig_media_variancia()
 ```
 :::
@@ -133,15 +134,15 @@ fig_media_variancia()
 Ácaros de `vegan::mite`. [Warton, Wright & Wang (2012)](https://doi.org/10.1111/j.2041-210X.2011.00127.x).
 :::
 
-## Posição ou dispersão? {.medio}
+## Posição ou dispersão? {.t39}
 
 :::: {.columns}
 ::: {.column width="55%"}
 ```{r}
-#| fig-alt: "PCA de dois grupos simulados, A e B, que diferem só na média de quatro espécies. Os pontos de B se espalham muito mais que os de A ao longo do primeiro eixo; a dispersão média de B é o dobro da de A."
+#| fig-alt: "PCA de dois grupos simulados, A e B, que diferem só na média de quatro espécies. Os pontos de B se espalham muito mais que os de A nos dois eixos; a dispersão média de B é 1,8 vez a de A."
 #| fig-width: 7
 #| fig-height: 6
-#| out-height: 540px
+#| out-height: 529px
 fig_posicao_dispersao_mv()
 ```
 :::
@@ -160,7 +161,7 @@ Dados simulados (binomial negativa). Inspirado em
 [Paliy & Shankar (2016)](https://doi.org/10.1111/mec.13536) *Mol. Ecol.* 25: 1032–1057.
 :::
 
-## O debate {.medio}
+## O debate {.t43}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -184,7 +185,7 @@ Dados simulados (binomial negativa). Inspirado em
 [Warton & Hui (2017)](https://doi.org/10.1111/2041-210X.12843) *Methods Ecol. Evol.* 8: 1408–1414.
 :::
 
-## O que são métodos baseados em modelos?
+## O que são métodos baseados em modelos? {.t43}
 
 **Métodos estatísticos paramétricos** que capturam as propriedades-chave dos
 dados multivariados:
@@ -198,7 +199,7 @@ dados multivariados:
 [Warton et al. (2015) *Plant Ecol.*](https://doi.org/10.1007/s11258-014-0366-3) 216: 669–682.
 :::
 
-## Vantagens {.medio}
+## Vantagens {.t39}
 
 - Controlam propriedades espúrias dos dados (a relação média-variância).
 - **Diagnóstico** do modelo: resíduos.
@@ -214,13 +215,13 @@ dados multivariados:
 [Hui et al. (2015)](https://doi.org/10.1111/2041-210X.12236) *Methods Ecol. Evol.* 6: 399–411.
 :::
 
-## Diagnóstico: os resíduos
+## Diagnóstico: os resíduos {.t36}
 
 ```{r}
 #| fig-alt: "Dois gráficos de resíduos de Dunn-Smyth contra o preditor linear, para as 12 espécies de aranhas. No modelo de Poisson, os resíduos se abrem em leque e chegam a mais de 4. No binomial negativo, ficam em torno de zero, sem padrão."
 #| fig-width: 12
 #| fig-height: 4.6
-#| out-height: 430px
+#| out-height: 447px
 fig_residuos_po_nb(md)
 ```
 
@@ -232,7 +233,7 @@ Aranhas caçadoras de `mvabund::spider`, `manyglm()` com as 6 variáveis
 ambientais. Resíduos de Dunn-Smyth, como em [Wang et al. (2012)](https://doi.org/10.1111/j.2041-210X.2012.00190.x).
 :::
 
-## Problemas dos métodos baseados em distância
+## Problemas dos métodos baseados em distância {.t43}
 
 - Não fazem **previsões**, porque não são modelos estatísticos formais.
 - As transformações (como a de Hellinger) não dão conta de distribuições muito
@@ -249,7 +250,7 @@ ambientais. Resíduos de Dunn-Smyth, como em [Wang et al. (2012)](https://doi.or
 
 [Modelos]{.familia .modelos}
 
-## Arquétipos de espécies (SAMs) {.medio}
+## Arquétipos de espécies (SAMs) {.t39}
 
 :::: {.columns}
 ::: {.column width="58%"}
@@ -257,7 +258,7 @@ ambientais. Resíduos de Dunn-Smyth, como em [Wang et al. (2012)](https://doi.or
 #| fig-alt: "Curvas de resposta de 15 espécies simuladas ao longo de um gradiente, em três cores: cada grupo de cinco espécies segue uma de três curvas grossas, os arquétipos. O arquétipo 1 diminui, o 2 tem um pico no meio e o 3 aumenta ao longo do gradiente."
 #| fig-width: 7.4
 #| fig-height: 5.4
-#| out-height: 530px
+#| out-height: 509px
 fig_arquetipos()
 ```
 :::
@@ -275,14 +276,14 @@ fig_arquetipos()
 [Hui et al. (2013)](https://doi.org/10.1890/12-1322.1) *Ecology* 94: 1913–1919. Dados simulados.
 :::
 
-## Biorregiões de anuros {.medio}
+## Biorregiões de anuros {.t27}
 
 :::: {.columns}
 ::: {.column width="40%"}
-![](../assets/terceiros/vasconcelos2014-biorregioes.jpg){height="520px" fig-alt="Dois mapas da Mata Atlântica divididos em biorregiões de anuros, com siglas para cada região, ao longo da costa do Brasil."}
+![](../assets/terceiros/vasconcelos2014-biorregioes.jpg){height="582px" fig-alt="Dois mapas da Mata Atlântica divididos em biorregiões de anuros, com siglas para cada região, ao longo da costa do Brasil."}
 :::
 ::: {.column width="60%"}
-![](../assets/terceiros/godinho2018-biorregioes.png){height="300px" fig-alt="Mapa do Brasil dividido em regiões biogeográficas de anuros, cada uma de uma cor, ao lado do dendrograma de agrupamento que as define."}
+![](../assets/terceiros/godinho2018-biorregioes.png){height="336px" fig-alt="Mapa do Brasil dividido em regiões biogeográficas de anuros, cada uma de uma cor, ao lado do dendrograma de agrupamento que as define."}
 
 - Mata Atlântica: biorregiões ligadas ao clima e à topografia (à esquerda).
 - Brasil: rios, clima e topografia delimitam as regiões (acima).
@@ -296,13 +297,13 @@ Figuras de [Vasconcelos et al. (2014)](https://doi.org/10.1371/journal.pone.0104
 e de [Godinho & da Silva (2018)](https://doi.org/10.1038/s41598-018-21879-9) *Sci. Rep.* 8: 3427, ambas CC BY 4.0.
 :::
 
-## Três estratégias para regionalizar
+## Três estratégias para regionalizar {.t43}
 
 ```{r}
 #| fig-alt: "Três colunas. Agrupar, depois prever: agrupamento dos locais e depois um modelo dos grupos em função do ambiente. Prever, depois agrupar: um modelo de distribuição por espécie e depois o agrupamento das previsões. Um passo só: agrupar as espécies (SAMs) ou os locais (RCPs) pela resposta ao ambiente, com o melhor desempenho."
 #| fig-width: 12
 #| fig-height: 4
-#| out-height: 380px
+#| out-height: 319px
 fig_estrategias_regionalizacao()
 ```
 
@@ -320,7 +321,7 @@ Adaptado de [Hill et al. (2020)](https://doi.org/10.1111/2041-210X.13447) *Metho
 
 [Modelos]{.familia .modelos}
 
-## CQO e REO {.medio}
+## CQO e REO {.t36}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -345,7 +346,7 @@ Adaptado de [Hill et al. (2020)](https://doi.org/10.1111/2041-210X.13447) *Metho
 [Walker & Jackson (2011)](https://doi.org/10.1890/11-0886.1) *Ecol. Monogr.* 81: 635–663.
 :::
 
-## GLLVM: o modelo
+## GLLVM: o modelo {.t39}
 
 $$\large g(\mu_{ij}) = \underbrace{\beta_{0j}}_{\text{intercepto da espécie}} + \underbrace{\color{#527238}{\mathbf{x}_i'\boldsymbol\beta_j}}_{\text{resposta ao ambiente}} + \underbrace{\color{#8c3b5e}{\mathbf{u}_i'\boldsymbol\lambda_j}}_{\text{variáveis latentes}}$$
 
@@ -362,7 +363,7 @@ $$\large g(\mu_{ij}) = \underbrace{\beta_{0j}}_{\text{intercepto da espécie}} +
 [Niku et al. (2019)](https://doi.org/10.1111/2041-210X.13303) *Methods Ecol. Evol.* 10: 2173–2182.
 :::
 
-## Ordenação baseada em modelos {.medio}
+## Ordenação baseada em modelos
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -370,7 +371,7 @@ $$\large g(\mu_{ij}) = \underbrace{\beta_{0j}}_{\text{intercepto da espécie}} +
 #| fig-alt: "Ordenação das aranhas nas duas variáveis latentes de um GLLVM binomial negativo: os 28 locais em cinza, numerados, e as 12 espécies em vinho, em itálico. Os locais se separam em grupos ao longo dos dois eixos."
 #| fig-width: 6.6
 #| fig-height: 6
-#| out-height: 560px
+#| out-height: 582px
 fig_gllvm_ordenacao(md$g0)
 ```
 :::
@@ -380,7 +381,8 @@ fig_gllvm_ordenacao(md$g0)
 - `gllvm` (verossimilhança, rápido) ou `boral` (bayesiano, via JAGS).
 
 ```r
-gllvm(Y, family = "negative.binomial",
+gllvm(Y,
+      family = "negative.binomial",
       num.lv = 2)
 ```
 :::
@@ -391,12 +393,12 @@ Aranhas de `mvabund::spider`. [Niku et al. (2019)](https://doi.org/10.1111/2041-
 [Hui (2016)](https://doi.org/10.1111/2041-210X.12514) *Methods Ecol. Evol.* 7: 744–750.
 :::
 
-## Correlação entre espécies
+## Correlação entre espécies {.t36}
 
 ```{r}
 #| fig-alt: "Duas matrizes de correlação entre as 12 espécies de aranhas. Sem preditoras, há blocos de correlações positivas e negativas fortes. Com as seis preditoras ambientais, as correlações negativas somem e resta uma correlação positiva parecida entre quase todos os pares."
-#| fig-width: 12
-#| fig-height: 5.6
+#| fig-width: 11.6
+#| fig-height: 5
 #| out-height: 470px
 fig_cor_total_residual(md)
 ```
@@ -405,26 +407,26 @@ O ambiente explica os blocos de correlações positivas e negativas. Resta uma
 correlação positiva comum: um efeito de local (abundância total), que some com
 um efeito aleatório de local. Correlação residual **não** é prova de interação.
 
-## Partição de variância
+## Partição de variância {.t36}
 
 ```{r}
 #| fig-alt: "Barras horizontais, uma por espécie de aranha, com a proporção da variância explicada por cada variável ambiental e pela variável latente. A resposta muda entre espécies: em algumas domina o solo seco, em outras as herbáceas, o folhiço ou a reflexão."
-#| fig-width: 10.5
-#| fig-height: 5.4
-#| out-height: 500px
+#| fig-width: 11.4
+#| fig-height: 5
+#| out-height: 510px
 fig_particao_gllvm(md)
 ```
 
 Quanto da variação de cada espécie vem de cada preditora e das variáveis
 latentes (`gllvm::VP()`), como na partição do HMSC.
 
-## Larguras de nicho diferentes {.medio}
+## Larguras de nicho diferentes
 
 ```{r}
 #| fig-alt: "Dois painéis com curvas de resposta unimodais de quatro espécies ao longo de uma variável latente. À esquerda, todas têm a mesma largura. À direita, as larguras são diferentes: uma espécie tem nicho estreito, outra largo."
 #| fig-width: 12
 #| fig-height: 4.4
-#| out-height: 400px
+#| out-height: 408px
 fig_larguras_nicho()
 ```
 
@@ -436,11 +438,11 @@ fig_larguras_nicho()
 [van der Veen et al. (2021)](https://doi.org/10.1111/2041-210X.13595) *Methods Ecol. Evol.* 12: 1288–1300.
 :::
 
-## Ordenação com larguras de nicho {.medio}
+## Ordenação com larguras de nicho {.t43}
 
 :::: {.columns}
 ::: {.column width="60%"}
-![](../assets/terceiros/vanderveen2021-ordenacao.jpg){height="540px" fig-alt="Ordenação de um GLLVM quadrático das aranhas nas duas primeiras variáveis latentes: os ótimos das espécies como letras, cada um com uma elipse de largura do nicho, e as curvas de resposta quadráticas com bandas de confiança nas margens."}
+![](../assets/terceiros/vanderveen2021-ordenacao.jpg){height="583px" fig-alt="Ordenação de um GLLVM quadrático das aranhas nas duas primeiras variáveis latentes: os ótimos das espécies como letras, cada um com uma elipse de largura do nicho, e as curvas de resposta quadráticas com bandas de confiança nas margens."}
 :::
 ::: {.column width="40%"}
 - Cada letra é o **ótimo** de uma espécie; a elipse, a **precisão** do nicho.
@@ -455,7 +457,7 @@ Figura de [van der Veen et al. (2021)](https://doi.org/10.1111/2041-210X.13595) 
 Aranhas caçadoras.
 :::
 
-## Ordenação concorrente {.medio}
+## Ordenação concorrente {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -463,7 +465,7 @@ Aranhas caçadoras.
 #| fig-alt: "Ordenação concorrente das aranhas: locais e espécies nas duas variáveis latentes, com setas verdes das seis variáveis ambientais. O solo seco e as herbáceas apontam para cima, o folhiço para a direita e a reflexão para baixo à esquerda."
 #| fig-width: 6.6
 #| fig-height: 6
-#| out-height: 560px
+#| out-height: 526px
 fig_gllvm_concorrente(md$gc)
 ```
 :::
@@ -475,7 +477,8 @@ fig_gllvm_concorrente(md$gc)
 
 ```r
 gllvm(Y, X, num.lv.c = 2,
-      lv.formula = ~ soil.dry + moss + ...)
+      lv.formula = ~ soil.dry +
+        moss + ...)
 ```
 :::
 ::::
@@ -484,7 +487,7 @@ gllvm(Y, X, num.lv.c = 2,
 [van der Veen et al. (2023)](https://doi.org/10.1111/2041-210X.14035) *Methods Ecol. Evol.* 14: 683–695.
 :::
 
-## Comparando ordenações
+## Comparando ordenações {.t43}
 
 - db-RDA e `mvabund` foram melhores que a CCA e a CQO.
 - t-SNE foi melhor que o nMDS, e os dois foram melhores que REO e `boral` para
@@ -501,7 +504,7 @@ gllvm(Y, X, num.lv.c = 2,
 #| fig-alt: "Dois painéis. À esquerda, 400 pontos de uma normal bivariada com correlação 0,6. À direita, as mesmas observações transformadas em contagens: a espécie 1 com distribuição binomial negativa e a espécie 2 com binomial negativa inflada de zeros; o tamanho dos pontos indica quantos pares têm aquelas contagens."
 #| fig-width: 11
 #| fig-height: 5
-#| out-height: 450px
+#| out-height: 486px
 fig_copula()
 ```
 
@@ -514,11 +517,11 @@ da cópula.
 [Anderson et al. (2019)](https://doi.org/10.1002/ece3.4948) *Ecol. Evol.* 9: 3276–3294. Dados simulados.
 :::
 
-## Cópulas na prática
+## Cópulas na prática {.t39}
 
 :::: {.columns}
 ::: {.column width="55%"}
-![](../assets/terceiros/anderson2019-copula.jpg){height="540px" fig-alt="Modelo de cópula gaussiana bivariada para duas espécies de peixes: no centro, a densidade da normal bivariada; nas margens, as distribuições discretas das contagens de cada espécie, uma binomial negativa e outra binomial negativa inflada de zeros, e as setas que levam um ponto da cópula a um par de contagens."}
+![](../assets/terceiros/anderson2019-copula.jpg){height="583px" fig-alt="Modelo de cópula gaussiana bivariada para duas espécies de peixes: no centro, a densidade da normal bivariada; nas margens, as distribuições discretas das contagens de cada espécie, uma binomial negativa e outra binomial negativa inflada de zeros, e as setas que levam um ponto da cópula a um par de contagens."}
 :::
 ::: {.column width="45%"}
 - Duas espécies de peixes, cada uma com a sua distribuição: binomial negativa
@@ -532,11 +535,11 @@ da cópula.
 Figura de [Anderson et al. (2019)](https://doi.org/10.1002/ece3.4948) *Ecol. Evol.* 9: 3276–3294, CC BY 4.0.
 :::
 
-## Um caminho para analisar comunidades com cópulas
+## Um caminho para analisar comunidades com cópulas {.t36}
 
 :::: {.columns}
 ::: {.column width="50%"}
-![](../assets/terceiros/anderson2019-caminho.jpg){height="520px" fig-alt="Fluxograma em seis etapas para analisar comunidades com cópulas: caracterizar a distribuição marginal de cada espécie, identificar as associações a modelar, ajustar a cópula, simular dados sob o modelo, visualizar as dissimilaridades por ordenação e calcular o poder dos testes."}
+![](../assets/terceiros/anderson2019-caminho.jpg){height="582px" fig-alt="Fluxograma em seis etapas para analisar comunidades com cópulas: caracterizar a distribuição marginal de cada espécie, identificar as associações a modelar, ajustar a cópula, simular dados sob o modelo, visualizar as dissimilaridades por ordenação e calcular o poder dos testes."}
 :::
 ::: {.column width="50%"}
 1. Caracterizar a distribuição marginal de cada espécie.
@@ -553,11 +556,11 @@ Figura de [Anderson et al. (2019)](https://doi.org/10.1002/ece3.4948) *Ecol. Evo
 Figura de [Anderson et al. (2019)](https://doi.org/10.1002/ece3.4948), CC BY 4.0.
 :::
 
-## Correlações estimadas pela cópula {.medio}
+## Correlações estimadas pela cópula {.t39}
 
 :::: {.columns}
 ::: {.column width="55%"}
-![](../assets/terceiros/anderson2019-correlacoes.jpg){height="550px" fig-alt="Mapas de calor das correlações estimadas pela cópula entre espécies de peixes das ilhas Poor Knights, em três datas de amostragem, com correlações positivas em azul e negativas em vermelho."}
+![](../assets/terceiros/anderson2019-correlacoes.jpg){height="583px" fig-alt="Mapas de calor das correlações estimadas pela cópula entre espécies de peixes das ilhas Poor Knights, em três datas de amostragem, com correlações positivas em azul e negativas em vermelho."}
 :::
 ::: {.column width="45%"}
 - Também estima a **estrutura de correlação** entre as espécies.
@@ -571,7 +574,7 @@ Figura de [Anderson et al. (2019)](https://doi.org/10.1002/ece3.4948), CC BY 4.0
 Figura de [Anderson et al. (2019)](https://doi.org/10.1002/ece3.4948), CC BY 4.0.
 :::
 
-## Ordenação rápida com cópulas {.medio}
+## Ordenação rápida com cópulas {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -579,7 +582,7 @@ Figura de [Anderson et al. (2019)](https://doi.org/10.1002/ece3.4948), CC BY 4.0
 #| fig-alt: "Ordenação das aranhas com cópulas: os 28 locais e as 12 espécies nos dois primeiros fatores."
 #| fig-width: 6.6
 #| fig-height: 6
-#| out-height: 560px
+#| out-height: 582px
 fig_cord(md)
 ```
 :::
@@ -601,7 +604,7 @@ cord(m0)
 [Popovic, Hui & Warton (2022)](https://doi.org/10.1111/2041-210X.13733) *Methods Ecol. Evol.* 13: 194–202.
 :::
 
-## Duas estratégias para a correlação entre espécies
+## Duas estratégias para a correlação entre espécies {.t43}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -627,7 +630,7 @@ cord(m0)
 
 [Modelos]{.familia .modelos}
 
-## `mvabund`: GLMs multivariados {.medio}
+## `mvabund`: GLMs multivariados {.t43}
 
 - Um GLM para cada espécie (`manyglm`), com a distribuição adequada.
 - A correlação entre as espécies é tratada por **reamostragem** dos resíduos
@@ -647,9 +650,9 @@ anova(m, nBoot = 999, p.uni = "adjusted")
 [Warton, Thibaut & Wang (2017)](https://doi.org/10.1371/journal.pone.0181790) *PLoS ONE* 12: e0181790.
 :::
 
-## Resíduos PIT {.medio}
+## Resíduos PIT
 
-![](../assets/terceiros/warton2017-pittrap.png){fig-align="center" height="330px" fig-alt="Dois gráficos de resíduos contra os valores ajustados, em escala log, para dados de contagem. À esquerda, os resíduos de Pearson formam faixas e se acumulam em valores baixos. À direita, os resíduos PIT se espalham de forma homogênea em torno de zero."}
+![](../assets/terceiros/warton2017-pittrap.png){fig-align="center" height="356px" fig-alt="Dois gráficos de resíduos contra os valores ajustados, em escala log, para dados de contagem. À esquerda, os resíduos de Pearson formam faixas e se acumulam em valores baixos. À direita, os resíduos PIT se espalham de forma homogênea em torno de zero."}
 
 - Com dados discretos, os resíduos de Pearson formam **faixas** (a) e não
   servem para reamostrar.
@@ -660,7 +663,7 @@ anova(m, nBoot = 999, p.uni = "adjusted")
 Figura de [Warton, Thibaut & Wang (2017)](https://doi.org/10.1371/journal.pone.0181790) *PLoS ONE* 12: e0181790, CC BY 4.0.
 :::
 
-## O teste multivariado {.medio}
+## O teste multivariado {.t43}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -685,20 +688,20 @@ knitr::kable(data.frame(Preditora = unname(nomes_amb[rownames(tb)]),
 Aranhas de `mvabund::spider`, binomial negativa, variáveis padronizadas.
 :::
 
-## Quais espécies respondem?
+## Quais espécies respondem? {.t39}
 
 ```{r}
 #| fig-alt: "Seis painéis, um por variável ambiental, com barras da razão de verossimilhança de cada uma das 12 espécies de aranhas; em vinho, as espécies com p ajustado menor que 0,05. O solo seco e o folhiço afetam muitas espécies; as herbáceas afetam duas; areia nua, musgo e reflexão não afetam nenhuma isoladamente."
-#| fig-width: 13
-#| fig-height: 5.4
-#| out-height: 500px
+#| fig-width: 12
+#| fig-height: 5
+#| out-height: 490px
 fig_lr_especies(md)
 ```
 
 Os testes univariados (`p.uni = "adjusted"`) mostram **quais espécies** são
 responsáveis pelo efeito, como as espécies indicadoras (Aula 3).
 
-## Vantagens do `mvabund`
+## Vantagens do `mvabund` {.t43}
 
 - Permite incluir o efeito do local explicitamente (`offset`, efeito de
   linha), controlando a abundância total na composição de espécies.
@@ -715,7 +718,7 @@ responsáveis pelo efeito, como as espécies indicadoras (Aula 3).
 
 [Modelos]{.familia .modelos}
 
-## Por que *joint*? {.medio}
+## Por que *joint*? {.t43}
 
 - Um modelo para cada espécie, mas **ajustados juntos**: testam o efeito das
   covariáveis na abundância ou na incidência de cada uma.
@@ -731,7 +734,7 @@ Cambridge University Press.
 
 ## Os dados de um JSDM
 
-![](../assets/terceiros/ovaskainen2017-dados.jpg){fig-align="center" height="480px" fig-alt="Esquema dos dados de comunidades: a matriz Y de ocorrências das espécies nas unidades amostrais, a matriz X das covariáveis ambientais, a matriz T dos atributos das espécies, a matriz C das correlações filogenéticas e o contexto espaço-temporal das amostras."}
+![](../assets/terceiros/ovaskainen2017-dados.jpg){fig-align="center" height="528px" fig-alt="Esquema dos dados de comunidades: a matriz Y de ocorrências das espécies nas unidades amostrais, a matriz X das covariáveis ambientais, a matriz T dos atributos das espécies, a matriz C das correlações filogenéticas e o contexto espaço-temporal das amostras."}
 
 **Y**: ocorrências; **X**: ambiente; **T**: atributos; **C**: filogenia; e o
 contexto espaço-temporal.
@@ -740,11 +743,11 @@ contexto espaço-temporal.
 Figura de [Ovaskainen et al. (2017)](https://doi.org/10.1111/ele.12757) *Ecol. Lett.* 20: 561–576, CC BY 4.0.
 :::
 
-## O modelo HMSC {.medio}
+## O modelo HMSC {.t39}
 
 :::: {.columns}
 ::: {.column width="58%"}
-![](../assets/terceiros/ovaskainen2017-dag.jpg){height="540px" fig-alt="Grafo acíclico dirigido do HMSC: em laranja, os dados (ambiente X, atributos T, filogenia C, contexto espaço-temporal e ocorrência Y); em azul, os parâmetros (nichos das espécies beta, influência dos atributos gama e da filogenia rô, variação aleatória ômega, preditores lineares L e o modelo dos dados sigma)."}
+![](../assets/terceiros/ovaskainen2017-dag.jpg){height="572px" fig-alt="Grafo acíclico dirigido do HMSC: em laranja, os dados (ambiente X, atributos T, filogenia C, contexto espaço-temporal e ocorrência Y); em azul, os parâmetros (nichos das espécies beta, influência dos atributos gama e da filogenia rô, variação aleatória ômega, preditores lineares L e o modelo dos dados sigma)."}
 :::
 ::: {.column width="42%"}
 - Dados em laranja; parâmetros estimados (bayesianos) em azul.
@@ -760,9 +763,9 @@ Figura de [Ovaskainen et al. (2017)](https://doi.org/10.1111/ele.12757), CC BY 4
 [Tikhonov et al. (2020)](https://doi.org/10.1111/2041-210X.13345) *Methods Ecol. Evol.* 11: 442–447 (pacote `Hmsc`).
 :::
 
-## Um exemplo de HMSC {.medio}
+## Um exemplo de HMSC {.t36}
 
-![](../assets/terceiros/lammel2018-hmsc.png){fig-align="center" height="380px" fig-alt="Quatro painéis de um HMSC para comunidades de procariotos ao longo de um gradiente de pH: as respostas das espécies às covariáveis ambientais, a partição de variância entre os preditores, e as associações residuais entre espécies, ordenadas por agrupamento, com blocos de associações positivas e negativas."}
+![](../assets/terceiros/lammel2018-hmsc.png){fig-align="center" height="426px" fig-alt="Quatro painéis de um HMSC para comunidades de procariotos ao longo de um gradiente de pH: as respostas das espécies às covariáveis ambientais, a partição de variância entre os preditores, e as associações residuais entre espécies, ordenadas por agrupamento, com blocos de associações positivas e negativas."}
 
 Comunidades de procariotos ao longo de um gradiente de pH: respostas das
 espécies ao ambiente (a), partição de variância (b) e associações residuais
@@ -772,7 +775,7 @@ entre as espécies (c, d).
 Figura de [Lammel et al. (2018)](https://doi.org/10.1186/s40168-018-0482-8) *Microbiome* 6: 106, CC BY 4.0.
 :::
 
-## JSDMs na prática {.medio}
+## JSDMs na prática
 
 :::: {.columns}
 ::: {.column width="62%"}
@@ -786,7 +789,7 @@ Figura de [Lammel et al. (2018)](https://doi.org/10.1186/s40168-018-0482-8) *Mic
   [Zurell, Zimmermann & Gross (2020)](https://doi.org/10.1111/jbi.13608).
 :::
 ::: {.column width="38%"}
-![](../assets/terceiros/pichler2021-ternario.png){height="380px" fig-alt="Diagrama ternário com os vértices ambiental, espacial e biótico; os pontos das espécies se alinham perto do lado entre o ambiental e o biótico."}
+![](../assets/terceiros/pichler2021-ternario.png){height="372px" fig-alt="Diagrama ternário com os vértices ambiental, espacial e biótico; os pontos das espécies se alinham perto do lado entre o ambiental e o biótico."}
 :::
 ::::
 
@@ -796,11 +799,11 @@ Figura de [Pichler & Hartig (2021)](https://doi.org/10.1111/2041-210X.13687) *Me
 [Zurell et al. (2020)](https://doi.org/10.1111/jbi.13608).
 :::
 
-## O que os dados observacionais revelam? {.medio}
+## O que os dados observacionais revelam? {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
-![](../assets/terceiros/ovaskainen2019-tabela.png){height="540px" fig-alt="Tabela do poder preditivo de cinco abordagens estatísticas para distinguir dez cenários de metacomunidades simulados: análise de hábitat, diversidade beta, partição de variância, db-RDA e JSDM. A coluna dos JSDMs tem os valores mais altos na maioria dos cenários."}
+![](../assets/terceiros/ovaskainen2019-tabela.png){height="562px" fig-alt="Tabela do poder preditivo de cinco abordagens estatísticas para distinguir dez cenários de metacomunidades simulados: análise de hábitat, diversidade beta, partição de variância, db-RDA e JSDM. A coluna dos JSDMs tem os valores mais altos na maioria dos cenários."}
 :::
 ::: {.column width="45%"}
 - Simulação de **10 cenários** de metacomunidades (gradientes, dispersão,
@@ -815,7 +818,7 @@ Figura de [Pichler & Hartig (2021)](https://doi.org/10.1111/2041-210X.13687) *Me
 Tabela de [Ovaskainen, Rybicki & Abrego (2019)](https://doi.org/10.1111/ecog.04444) *Ecography* 42: 1877–1886, CC BY 3.0.
 :::
 
-## JSDM e metacomunidades
+## JSDM e metacomunidades {.t43}
 
 - Com o HMSC, dá para investigar a contribuição de cada **espécie** e de cada
   **local** para os padrões em escala de metacomunidade: a "estrutura interna"
@@ -827,7 +830,7 @@ Tabela de [Ovaskainen, Rybicki & Abrego (2019)](https://doi.org/10.1111/ecog.044
 [Leibold et al. (2022)](https://doi.org/10.1111/oik.08618) *Oikos* 2022: e08618.
 :::
 
-## Co-ocorrência não é interação {.medio}
+## Co-ocorrência não é interação {.t43}
 
 - A covariância dos resíduos dá a **co-distribuição**, não a interação.
 - Abordagens correlativas não substituem estudos mecanísticos: combine JSDMs
@@ -843,7 +846,7 @@ Tabela de [Ovaskainen, Rybicki & Abrego (2019)](https://doi.org/10.1111/ecog.044
 [Poggiato et al. (2021)](https://doi.org/10.1016/j.tree.2021.01.002) *Trends Ecol. Evol.* 36: 391–401.
 :::
 
-## Os JSDMs detectam interações? {.medio}
+## Os JSDMs detectam interações? {.t36}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -855,7 +858,7 @@ Tabela de [Ovaskainen, Rybicki & Abrego (2019)](https://doi.org/10.1111/ecog.044
   tamanho do grão (colunas) e com o período (linhas).
 :::
 ::: {.column width="55%"}
-![](../assets/terceiros/konig2021-escala.jpg){height="380px" fig-alt="Oito matrizes de associação entre espécies estimadas por JSDMs, em quatro tamanhos de grão, de 125 a 1000 metros, e dois períodos de amostragem; o padrão de associações positivas e negativas muda com a escala."}
+![](../assets/terceiros/konig2021-escala.jpg){height="441px" fig-alt="Oito matrizes de associação entre espécies estimadas por JSDMs, em quatro tamanhos de grão, de 125 a 1000 metros, e dois períodos de amostragem; o padrão de associações positivas e negativas muda com a escala."}
 :::
 ::::
 
@@ -864,13 +867,13 @@ Tabela de [Ovaskainen, Rybicki & Abrego (2019)](https://doi.org/10.1111/ecog.044
 figura de [König et al. (2021)](https://doi.org/10.1111/jbi.14106) *J. Biogeogr.* 48: 1541–1551, CC BY-NC 4.0.
 :::
 
-## Associação direta ou indireta?
+## Associação direta ou indireta? {.t36}
 
 ```{r}
 #| fig-alt: "Duas redes com três espécies, A, M e B. Na correlação, as três estão ligadas, inclusive A e B, com 0,68. Na correlação parcial, A e B não estão mais ligadas (0,01): a associação entre elas passava pela espécie mediadora M."
-#| fig-width: 11
-#| fig-height: 4.4
-#| out-height: 400px
+#| fig-width: 9.6
+#| fig-height: 4
+#| out-height: 424px
 fig_mediadora()
 ```
 
@@ -882,15 +885,15 @@ indiretas (modelos gráficos).
 [Popovic et al. (2019)](https://doi.org/10.1111/2041-210X.13247) *Methods Ecol. Evol.* 10: 1571–1583. Dados simulados.
 :::
 
-## Associações diretas entre as aranhas {.medio}
+## Associações diretas entre as aranhas
 
 :::: {.columns}
 ::: {.column width="55%"}
 ```{r}
 #| fig-alt: "Rede das 12 espécies de aranhas em círculo, com as associações diretas estimadas por um modelo gráfico com cópulas, depois de controlar o ambiente. As linhas azuis são associações positivas, mais grossas quanto mais fortes; algumas espécies ficam isoladas."
-#| fig-width: 6.6
-#| fig-height: 6.2
-#| out-height: 560px
+#| fig-width: 6
+#| fig-height: 5.8
+#| out-height: 582px
 fig_rede_aranhas(md)
 ```
 :::
@@ -912,7 +915,7 @@ cgr(manyglm(Y ~ ., data = X,
 Aranhas de `mvabund::spider`. [Popovic et al. (2019)](https://doi.org/10.1111/2041-210X.13247).
 :::
 
-## Para continuar estudando
+## Para continuar estudando {.t43}
 
 - [Warton et al. (2015) *TREE*](https://doi.org/10.1016/j.tree.2015.09.007): a visão geral.
 - [Warton (2022) *Eco-Stats: Data Analysis in Ecology*](https://doi.org/10.1007/978-3-030-88443-7): o livro, dos GLMs aos métodos multivariados baseados em modelos.

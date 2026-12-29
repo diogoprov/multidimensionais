@@ -128,7 +128,7 @@ O formato que funcionou:
 
 - YAML igual ao da Bioestatística; `## Hoje`, `## Onde estamos` com o mapa
   destacado, seções `# N. Título {.secao}` com o selo da família.
-- Classes: `.medio` (~27 px), `.tabela-grande`, `.definicao`, `.ref`,
+- Classes: `.t27` a `.t43` no título (tamanho do corpo em px; padrão 32), `.tabela-grande`, `.definicao`, `.ref`,
   `.nota`, `.meme` (`.meme-topo`, `.meme-base`), `.codigo-compacto`.
 - **Todo meme precisa de um título `##` próprio.** Sem título, o bloco cai
   dentro do slide anterior.
@@ -254,6 +254,15 @@ O formato que funcionou:
 - Rótulos sobrepostos em quase toda figura nova: teste em PNG antes.
 - O teste de transbordamento precisa dos fragmentos visíveis e da escala do
   reveal; a figura de dois painéis com títulos longos se sobrepôs no meio.
+
+- **Figuras espremidas**: o knitr escreve `width="960"` no `<img>`, e o
+  `out-height` só muda a altura. Sem `width: auto` no tema, a figura sai
+  deformada. Compare a proporção exibida com a do PNG em todos os slides.
+- **Raízes e chaves quebradas**: o MathJax 2 prefere a STIX instalada no Mac,
+  que não tem todas as peças. `slides/_mathjax.html` obriga as fontes TeX.
+- **plotly cortado em tela grande**: fixe `width` e `height` em px.
+- **Meça em 1250×750, mas olhe também em 1920×1080**: alguns defeitos só
+  aparecem com o palco ampliado.
 
 ### Erros dos originais (exemplos do que procurar)
 

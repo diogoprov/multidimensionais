@@ -333,7 +333,9 @@ fig_pvclust <- function(fit = doubs_pvclust(), alfa = .95) {
     ym[i] <- mean(yy)
   }
   nos <- tibble(x = hc$height, y = ym, au = round(100 * fit$edges$au),
-                bp = round(100 * fit$edges$bp))
+                bp = round(100 * fit$edges$bp)) |>
+    # rótulo só nas fusões principais: nas de baixo, os números se amontoam
+    filter(x > .6)
   # grupos com AU > alfa (os maiores, sem sobreposição), como pvrect()
   pp <- pvclust::pvpick(fit, alpha = alfa)$clusters
   co <- as.matrix(stats::cophenetic(hc))
@@ -355,7 +357,7 @@ fig_pvclust <- function(fit = doubs_pvclust(), alfa = .95) {
     scale_x_continuous(limits = c(-.12 * xmax, xmax), labels = function(x) format(x, decimal.mark = ",")) +
     scale_y_reverse() +
     labs(x = "Distância (Ward, chord)", y = NULL,
-         subtitle = "AU (vermelho) e BP (verde), em %") +
+         subtitle = "AU (vermelho) e BP (verde), em %, das fusões principais") +
     tema_aula(base = 16) +
     theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank(),
           panel.grid.minor = element_blank())

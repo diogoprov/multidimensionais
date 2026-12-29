@@ -26,7 +26,7 @@ prática e os walkthroughs continuam nas pastas das aulas.
 | 2 | `aula-02-coeficientes-associacao` | **`slides/a02.qmd` ✔** (62 slides; revisada pelo Diogo em 18/out) | `Aula 2.pptx` (84) | 2 |
 | 3 | `aula-03-agrupamento` | **`slides/a03.qmd` ✔** (44 slides; aguarda revisão do Diogo) | `Aula 3.pptx` (60) | 3 |
 | 4 | `aula-04-ordenacoes-irrestritas` | **`slides/a04.qmd` ✔** (73 slides) | `Aula 4.pptx` (97) | **1 (modelo)** |
-| 5 | `aula-05-ordenacoes-restritas` | **`slides/a05.qmd` ✔** (57 slides; aguarda revisão do Diogo) | `Aula 5.pptx` (138) | 4 |
+| 5 | `aula-05-ordenacoes-restritas` | **`slides/a05.qmd` ✔** (78 slides; aguarda revisão do Diogo) | `Aula 5.pptx` (138) | 4 |
 | 6 | `aula-06-matrizes-mantel-manova` | **`slides/a06.qmd` ✔** (29 slides; aguarda revisão do Diogo) | `Aula 6.pptx` (63) | 5 |
 | 7 | `aula-07-metodos-baseados-modelos` | **`slides/a07.qmd` ✔** (52 slides, com as figuras CC BY dos artigos; com a atualização da literatura até 2024; aguarda revisão do Diogo) | `Aula 7.pptx` (62) | 7 |
 
@@ -198,12 +198,23 @@ Quase 60 slides citam Legendre. Tratamento:
   semente e número de permutações fixos. *Scaling* sempre explícito no slide.
 - Um arquivo `R/aulaNN_bloco.R` por bloco, só com funções `fig_*()` (na
   Aula 4: `aula04_intro.R`, `_pca.R`, `_ca.R`, `_pcoa.R`, `_nmds.R`).
-- **Tamanho do texto** (pedido do Diogo): corpo em 32 px; nada abaixo de
-  ~26 px fora das `.ref`. Evite o `{.smaller}` do reveal (22 px). Para slide
-  denso, use `{.medio}` (~27 px, em `slides/theme.scss`); se ainda não
-  couber, divida o slide. Tabelas pequenas vão em `.tabela-grande`; tabela
-  alta e estreita pode ser transposta (como os loadings da Aula 4). Figuras
-  devem ocupar o espaço livre (`out-height`).
+- **Tamanho do texto** (pedido do Diogo, 29/dez/2026: texto maior, usando todo
+  o espaço): corpo em 32 px; nada abaixo de 27 px fora das `.ref` (21 px). O
+  tamanho vai no título do slide: `{.t27}`, `{.t30}`, `{.t36}`, `{.t39}`,
+  `{.t43}` (sem classe = 32). Use o maior que couber; se nem `.t27` couber,
+  divida o slide. Evite o `{.smaller}` do reveal (22 px). O conteúdo pode ir
+  até 735 px do palco: o `margin: 0.05` do YAML deixa o rodapé livre.
+- **Figuras**: o `out-height` define só a altura; o `theme.scss` mantém a
+  proporção (antes, quase todas saíam espremidas pelo `width` que o knitr
+  escreve). Escolha `fig-width`/`fig-height` com a proporção do espaço livre. O
+  gancho `crop` de `R/tema.R` apara as margens vazias do PNG; em sequências que
+  crescem de slide em slide, use `#| crop: false`, senão a figura pula.
+  `escala_texto` (`R/tema.R`) aumenta o texto de todas as figuras.
+- **Gráfico plotly**: largura e altura fixas em px, senão é cortado em telas
+  grandes (o reveal amplia o palco e o plotly mede a coluna já ampliada).
+- **Fórmulas**: `slides/_mathjax.html` obriga o MathJax a usar as próprias
+  fontes; com a STIX do macOS, raízes e chaves saem quebradas. Confira se a
+  fórmula cabe na coluna.
 - **Passo a passo de contas**: quando o original mostra de onde vem cada
   número (centralizar, montar **S**, resolver a equação característica),
   preserve esse detalhe, com um passo por fragmento.

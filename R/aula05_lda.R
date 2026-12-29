@@ -82,7 +82,7 @@ fig_mahal_grupos <- function(d = lda_sim()) {
     scale_fill_manual(values = pal, name = NULL) +
     scale_colour_manual(values = pal, guide = "none") +
     coord_equal() +
-    labs(x = "x1", y = "x2", subtitle = "Elipses: a covariância conjunta V, igual nos dois grupos") +
+    labs(x = "x1", y = "x2", subtitle = "Elipses: covariância conjunta V") +
     tema_aula(base = 15) + theme(legend.position = "top")
 }
 
@@ -121,7 +121,7 @@ fig_lda_ideia <- function() {
     coord_equal(clip = "off") +
     labs(x = "x1", y = "x2", title = "Os grupos se sobrepõem em x1 e em x2") +
     tema_aula(base = 14) +
-    theme(legend.position = "inside", legend.position.inside = c(.08, .93))
+    theme(legend.position = "right")
 
   h3 <- empilha(d$ld1, d$g, larg = .5)
   p2 <- ggplot(h3, aes(cl, k + .5, fill = g)) +
@@ -130,7 +130,7 @@ fig_lda_ideia <- function() {
     labs(x = "LD1", y = NULL, title = "...mas se separam no eixo discriminante") +
     tema_aula(base = 14) +
     theme(axis.text.y = element_blank(), panel.grid.major.y = element_blank())
-  p1 / p2 + plot_layout(heights = c(2.4, 1))
+  p1 / p2 + plot_layout(heights = c(4.2, 1))
 }
 
 #' Dados do exemplo de Borcard et al. (2018): três variáveis ambientais do
@@ -226,7 +226,7 @@ fig_coinercia_derivados <- function() {
     seta2(5.2, 1.7, 6.1, 1.7) + seta2(.5, -1.1, 1.2, -1.1) + seta2(5.2, -1.1, 6.1, -1.1) +
     annotate("segment", x = -.45, xend = 2.15, y = c(-1.3, -.9), yend = c(-1.3, -.9),
              colour = ne, linetype = "22", linewidth = .4) +
-    annotate("text", x = c(4.9, 6.6, 5.4), y = c(3.5, 3.5, 5.75), size = 3.8, colour = cores[["neutro"]],
+    annotate("text", x = c(4.9, 6.6, 5.4), y = c(3.3, 3.3, 5.75), size = 3.8, colour = cores[["neutro"]],
              label = c("locais ×\nespécies", "locais ×\nambiente", "atributos ×\nespécies"), hjust = c(.5, .5, 0),
              lineheight = .85) +
     annotate("text", x = .9, y = 1.7, size = 4, colour = cores[["neutro"]], label = "várias\ntabelas",

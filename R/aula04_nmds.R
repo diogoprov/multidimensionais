@@ -22,26 +22,26 @@ fig_nmds_fluxo <- function() {
   ne <- cores[["accent_dark"]]
   cx <- tribble(
     ~x,   ~y,    ~w,  ~h,  ~rotulo,                                             ~cor,
-    0,    0,     2.3, 1.2, "X\nobjetos × descritores",                         ne,
-    3.4,  0,     2.3, 1.2, "D\nqualquer coeficiente\n(métrico ou semimétrico)", ne,
-    6.8,  0,     2.3, 1.2, "Configuração inicial\nem k dimensões\n(p. ex., k = 2)", ne,
-    6.8, -2.2,   2.3, 1.2, "Calcula o stress",                                 az,
-    3.4, -2.2,   2.3, 1.2, "Modifica o arranjo\ndos objetos",                  az,
-    0,   -2.2,   2.3, 1.2, "Solução final:\nstress mínimo",                    ne
+    0,    0,     2.5, 1.5, "X\nobjetos ×\ndescritores",                         ne,
+    3.4,  0,     2.5, 1.5, "D\nqualquer coeficiente\n(métrico ou\nsemimétrico)", ne,
+    6.8,  0,     2.5, 1.5, "Configuração inicial\nem k dimensões\n(p. ex., k = 2)", ne,
+    6.8, -2.2,   2.5, 1.2, "Calcula o stress",                                 az,
+    3.4, -2.2,   2.5, 1.2, "Modifica o arranjo\ndos objetos",                  az,
+    0,   -2.2,   2.5, 1.2, "Solução final:\nstress mínimo",                    ne
   )
   setas <- tribble(
     ~x,    ~y,    ~xend, ~yend, ~curv,
     1.15,  0,     2.2,   0,      0,
     4.55,  0,     5.6,   0,      0,
-    6.8,  -.6,    6.8,  -1.55,   0,
+    6.8,  -.75,   6.8,  -1.55,   0,
     5.65, -2.4,   4.6,  -2.4,    0,
     4.55, -1.95,  5.6,  -1.95,  -.0,
     2.25, -2.2,   1.2,  -2.2,    0
   )
-  diagrama(cx, setas, base = 4.4) +
-    annotate("text", x = 5.1, y = -1.7, label = "repete até\nconvergir", size = 3.8,
+  diagrama(cx, setas, base = 5.2) +
+    annotate("text", x = 5.1, y = -1.55, label = "repete até\nconvergir", size = 4.4,
              colour = cores[["neutro"]], lineheight = .9) +
-    annotate("text", x = 1.7, y = -1.9, label = "não melhora\nmais", size = 3.8,
+    annotate("text", x = 1.7, y = -1.65, label = "não\nmelhora\nmais", size = 4.4,
              colour = cores[["neutro"]], lineheight = .9)
 }
 

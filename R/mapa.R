@@ -26,7 +26,7 @@ ret_arred <- function(x, y, w, h, r = .16, n = 12) {
 #'   destaca todas
 #' @param perguntas mostrar a pergunta que cada família responde
 #' @param base tamanho base do texto
-mapa_plot <- function(destaque = NULL, perguntas = TRUE, base = 6.2) {
+mapa_plot <- function(destaque = NULL, perguntas = TRUE, base = 8.6) {
 
   neutro      <- "#e6e0d3"
   neutro_bord <- "#b9b1a0"
@@ -48,7 +48,7 @@ mapa_plot <- function(destaque = NULL, perguntas = TRUE, base = 6.2) {
       cor_bord = ifelse(on, cores_familia[id], neutro_bord),
       cor_txt  = ifelse(on, "white", neutro_txt)
     )
-  dados <- tibble::tibble(x = 0, y = .75, w = 2.5, h = 1.22)
+  dados <- tibble::tibble(x = -.2, y = .75, w = 2.9, h = 1.22)
 
   caixas <- purrr::pmap_dfr(nos, function(id, x, y, w, h, cor_fill, cor_bord, ...)
     ret_arred(x, y, w, h) |> mutate(id = id, cor_fill = cor_fill, cor_bord = cor_bord))
@@ -60,7 +60,7 @@ mapa_plot <- function(destaque = NULL, perguntas = TRUE, base = 6.2) {
   seta  <- arrow(length = unit(0.2, "cm"), type = "closed")
   cor_seta <- cores[["accent_dark"]]
 
-  dy_id <- if (perguntas) 0.3 else 0.12
+  dy_id <- if (perguntas) 0.34 else 0.12
 
   ggplot() +
     # matriz → associação → as quatro famílias baseadas em distância
@@ -81,16 +81,16 @@ mapa_plot <- function(destaque = NULL, perguntas = TRUE, base = 6.2) {
     geom_polygon(data = caixa_dados, aes(px, py), fill = cores[["papel"]],
                  colour = cor_seta, linewidth = .7) +
     annotate("text", x = dados$x, y = dados$y + .17, label = "Matriz de dados",
-             fontface = "bold", colour = cor_seta, size = base * .72) +
+             fontface = "bold", colour = cor_seta, size = base * .64) +
     annotate("text", x = dados$x, y = dados$y - .22, label = "objetos × descritores",
-             colour = cor_seta, size = base * .58) +
+             colour = cor_seta, size = base * .5) +
     geom_polygon(data = caixas, aes(px, py, group = id),
                  fill = caixas$cor_fill, colour = caixas$cor_bord, linewidth = .6) +
     geom_text(data = nos, aes(x, y + dy_id, label = id),
-              colour = nos$cor_txt, fontface = "bold", size = base * .72) +
+              colour = nos$cor_txt, fontface = "bold", size = base * .64) +
     {if (perguntas)
       geom_text(data = nos, aes(x, y - .2, label = pergunta),
-                colour = nos$cor_txt, size = base * .52, lineheight = .95)
+                colour = nos$cor_txt, size = base * .49, lineheight = .95)
      else NULL} +
     # número da aula: à direita das caixas da coluna da direita e abaixo das
     # da esquerda, onde à direita estão as setas

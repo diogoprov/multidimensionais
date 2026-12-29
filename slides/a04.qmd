@@ -16,6 +16,7 @@ format:
     fig-align: center
     width: 1250
     height: 750
+    margin: 0.05
 knitr:
   opts_chunk:
     dev.args:
@@ -70,7 +71,7 @@ r2_pco <- 100 * sum(ev_pco[1:2]) / sum(ev_pco[ev_pco > 0])
 Henrique Bernardelli, *Messalina* (1878–1886), Museu Nacional de Belas Artes, domínio público, via Wikimedia Commons.
 :::
 
-## Hoje
+## Hoje {.t43}
 
 1. Qual ordenação usar?
 2. Análise de Componentes Principais (PCA)
@@ -87,12 +88,12 @@ Todas as figuras foram geradas em R, com os dados do rio Doubs (pacote
 arquivos `aula04_*.R`.
 :::
 
-## Onde estamos
+## Onde estamos {.t43}
 
 ```{r}
 #| fig-alt: "Mapa dos métodos multidimensionais. Da matriz de dados saem a associação, que leva à classificação, à ordenação irrestrita, à ordenação restrita e aos testes, e os métodos baseados em modelos. A ordenação irrestrita, tema da Aula 4, está destacada."
 #| fig-height: 5.6
-#| out-height: 590px
+#| out-height: 625px
 mapa_plot("Ordenação irrestrita")
 ```
 
@@ -100,18 +101,18 @@ mapa_plot("Ordenação irrestrita")
 
 [Ordenação irrestrita]{.familia .irrestrita}
 
-## Árvore de decisão das análises de ordenação
+## Árvore de decisão das análises de ordenação {.t43}
 
 ```{r}
 #| fig-alt: "Árvore de decisão. Das técnicas informais saem a análise indireta de gradientes e a análise direta de gradientes. A indireta se divide em métodos baseados em distâncias (ordenação polar, PCoA e nMDS) e em autoanálise, com modelo linear (PCA) ou unimodal (CA e DCA). A direta tem modelo linear (RDA) e unimodal (CCA e DCCA). PCA, CA, DCA, PCoA e nMDS, os métodos de hoje, estão destacados em azul; RDA, CCA e DCCA, da Aula 5, em verde."
 #| fig-height: 5.4
-#| out-height: 590px
+#| out-height: 625px
 fig_arvore()
 ```
 
 <!-- TODO: referência. O slide original não dá a fonte desta árvore. -->
 
-## Onde cada método se aplica {.medio}
+## Onde cada método se aplica {.t27}
 
 ::: {.tabela-grande}
 | Método | Distância preservada | Variáveis |
@@ -130,7 +131,7 @@ Adaptado de [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-5386
 
 [Ordenação irrestrita]{.familia .irrestrita}
 
-## Matrizes de dados ecológicos
+## Matrizes de dados ecológicos {.t36}
 
 Rio Doubs: 29 locais ao longo do rio, da nascente à foz, com a abundância de
 27 espécies de peixes e 11 variáveis ambientais.
@@ -159,7 +160,7 @@ Dados de Verneaux (1973), via `ade4::doubs`. `dfs`: distância da nascente;
 dissolvido. Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## Da regressão à combinação linear
+## Da regressão à combinação linear {.t39}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -167,7 +168,7 @@ dissolvido. Baseado em slides de Thiago Gonçalves-Souza.
 #| fig-alt: "Uma reta num plano de eixos X e Y, com a equação Y = a + bX."
 #| fig-width: 5.5
 #| fig-height: 4.2
-#| out-height: 500px
+#| out-height: 410px
 fig_regressao()
 ```
 :::
@@ -181,7 +182,7 @@ $$Y = a + b_1 X_1 + b_2 X_2 + \dots + b_n X_n$$
 :::
 ::::
 
-## Principal Component Analysis (PCA)
+## Principal Component Analysis (PCA) {.t36}
 
 1. Reduz a dimensionalidade de dados multivariados.
 
@@ -206,7 +207,7 @@ $$Y = a + b_1 X_1 + b_2 X_2 + \dots + b_n X_n$$
 Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## O que a PCA faz: centrar e rotacionar
+## O que a PCA faz: centrar e rotacionar {.t39}
 
 ```{r}
 #| fig-alt: "Três painéis com a mesma nuvem de 70 localidades em um plano de temperatura por umidade. No primeiro, os dados brutos; no segundo, os dados centrados na média, com linhas tracejadas passando pela origem; no terceiro, dois eixos perpendiculares, PC1 ao longo da maior dispersão da nuvem e PC2 perpendicular a ele."
@@ -223,10 +224,10 @@ centro da nuvem; a rotação encontra as dimensões com maior variação.
 Dados simulados. Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## Rotacionar para achar as dimensões de maior variação {.medio}
+## Rotacionar para achar a maior variação {.t27}
 
 :::: {.columns}
-::: {.column width="36%"}
+::: {.column width="39%"}
 Três variáveis do Doubs, padronizadas: cada ponto é um local. **Arraste para
 girar.**
 
@@ -242,7 +243,7 @@ esse plano que aparece no biplot. Como o PC3 tem pouca variação, quase nada
 se perde.
 :::
 :::
-::: {.column width="64%"}
+::: {.column width="61%"}
 ```{r}
 #| fig-alt: "Gráfico tridimensional interativo com os 29 locais do Doubs nos eixos de altitude, nitrato e oxigênio padronizados. Três segmentos coloridos saem do centro da nuvem: o PC1, longo, ao longo da maior dispersão; o PC2, perpendicular e mais curto; e o PC3, curto. Um plano translúcido contém o PC1 e o PC2, e linhas finas ligam cada local à sua projeção no plano."
 fig_pca_3d()
@@ -255,7 +256,7 @@ Peixes e ambiente do Doubs (`ade4`): altitude, nitrato e oxigênio
 padronizados, PCA com `prcomp()`. Gráfico interativo com `plotly`.
 :::
 
-## A PCA é a autoanálise da matriz de dispersão
+## A PCA é a autoanálise da matriz de dispersão {.t30}
 
 $$\mathbf{S} = \frac{1}{n-1}\, \mathbf{Y}_c' \mathbf{Y}_c$$
 
@@ -276,7 +277,7 @@ Vejamos o passo a passo.
 [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), seção 9.1.
 :::
 
-## Passo 1: a média de cada variável
+## Passo 1: a média de cada variável {.t43}
 
 Um exemplo pequeno: 5 objetos (linhas) e 2 descritores (colunas).
 
@@ -299,7 +300,7 @@ $$\bar{y}_2 = \frac{1 + 4 + 0 + 6 + 2}{5} = \frac{13}{5} = 2{,}6$$
 Exemplo numérico de [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), seção 9.1, recalculado em R.
 :::
 
-## Passo 1: centrar, subtraindo a média
+## Passo 1: centrar, subtraindo a média {.t43}
 
 $$\mathbf{Y}_c = [\,y - \bar{y}\,]$$
 
@@ -325,19 +326,19 @@ Cada coluna de $\mathbf{Y}_c$ soma zero: a nuvem de pontos agora tem o
 centro na origem.
 :::
 
-## O que significa isso na prática?
+## O que significa isso na prática? {.t39}
 
 ```{r}
 #| fig-alt: "Dois gráficos dos cinco objetos do exemplo. À esquerda, os dados brutos, com linhas tracejadas nas médias 5,2 e 2,6. À direita, os mesmos pontos centrados, com a origem no centro da nuvem."
 #| fig-height: 4.6
-#| out-height: 495px
+#| out-height: 505px
 fig_exemplo_ll()
 ```
 
 A centralização posiciona os eixos nas coordenadas (0, 0) e cria um novo
 sistema de coordenadas. As posições relativas dos objetos não mudam.
 
-## Passo 2: a matriz de dispersão
+## Passo 2: a matriz de dispersão {.t27}
 
 $$\mathbf{S} = \frac{1}{n-1}\,\mathbf{Y}_c'\mathbf{Y}_c \qquad (n = 5)$$
 
@@ -358,7 +359,7 @@ $$\mathbf{S} = \begin{bmatrix} 8{,}2 & 1{,}6\\ 1{,}6 & 5{,}8 \end{bmatrix}
 \qquad \text{variâncias na diagonal, covariância fora dela}$$
 :::
 
-## Passo 3: os autovalores
+## Passo 3: os autovalores {.t39}
 
 Input na equação característica: $|\mathbf{S} - \lambda \mathbf{I}| = 0$
 
@@ -380,7 +381,7 @@ $$\lambda = \frac{14 \pm \sqrt{14^2 - 4 \times 45}}{2} = \frac{14 \pm 4}{2}
 (8,2 × 5,8 − 1,6²). A soma dos autovalores é a variação total.
 :::
 
-## Passo 4: os autovetores
+## Passo 4: os autovetores {.t43}
 
 Para cada $\lambda_k$, resolver $(\mathbf{S} - \lambda_k \mathbf{I})\,\mathbf{u}_k = \mathbf{0}$:
 
@@ -402,7 +403,7 @@ $$\mathbf{u}_1 = \frac{(1;\ 0{,}5)}{\sqrt{1{,}25}} \qquad \mathbf{u}_2 = \frac{(
 \qquad \mathbf{U} = \begin{bmatrix} `r numm(ll$u[1,1], 4)` & `r numm(ll$u[1,2], 4)`\\ `r numm(ll$u[2,1], 4)` & `r numm(ll$u[2,2], 4)` \end{bmatrix}$$
 :::
 
-## Quanto da variação cada eixo retém?
+## Quanto da variação cada eixo retém? {.t43}
 
 $$\frac{\lambda_1}{\lambda_1 + \lambda_2} = \frac{9}{14} = `r numm(100 * ll$lambda[1] / sum(ll$lambda))`\%
 \qquad\qquad
@@ -418,16 +419,17 @@ das variâncias: 8,2/14 = 58,6% seria a fração de $y_1$, não a do PC1.
 [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), seção 9.1.
 :::
 
-## A posição dos objetos: escores
+## A posição dos objetos: escores {.t27}
 
-A posição de um objeto ao longo dos eixos da PCA é dada pela combinação
-linear
+A posição de um objeto nos eixos da PCA é dada pela combinação linear:
 
 $$f_{i1} = (y_{i1} - \bar{y}_1)\, u_{11} + \dots + (y_{ip} - \bar{y}_p)\, u_{p1} = [\,y - \bar{y}\,]_i\, \mathbf{u}_1$$
 
 ```{r}
 #| fig-alt: "À esquerda, os cinco objetos centrados com os eixos PC1 e PC2 desenhados sobre eles. À direita, os mesmos objetos no novo sistema de coordenadas: PC1 na horizontal e PC2 na vertical."
-#| fig-height: 3.2
+#| fig-height: 4
+#| fig-width: 10
+#| out-height: 371px
 fig_exemplo_eixos()
 ```
 
@@ -438,7 +440,7 @@ $\mathbf{u}_1'\mathbf{u}_2 = (0{,}8944 \times -0{,}4472) + (0{,}4472 \times 0{,}
 [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 432.
 :::
 
-## Algumas terminologias importantes
+## Algumas terminologias importantes {.t36}
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -446,7 +448,7 @@ $\mathbf{u}_1'\mathbf{u}_2 = (0{,}8944 \times -0{,}4472) + (0{,}4472 \times 0{,}
 #| fig-alt: "Os cinco objetos centrados e o eixo PC1. Linhas tracejadas perpendiculares ligam cada objeto à sua projeção no eixo: são os resíduos que a PCA minimiza."
 #| fig-width: 6.5
 #| fig-height: 5.2
-#| out-height: 540px
+#| out-height: 475px
 fig_projecao()
 ```
 :::
@@ -463,11 +465,12 @@ fig_projecao()
 Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## O PC1 não é a reta de regressão
+## O PC1 não é a reta de regressão {.t27}
 
 ```{r}
 #| fig-alt: "Dois gráficos com os mesmos 14 pontos. À esquerda, a reta de mínimos quadrados, com os resíduos verticais. À direita, o eixo maior, que corresponde ao PC1, com os resíduos perpendiculares à reta."
 #| fig-height: 4.3
+#| out-height: 493px
 fig_mqo_eixo_maior()
 ```
 
@@ -479,13 +482,13 @@ variação amostral ou erro de medida.
 Dados simulados.
 :::
 
-## Distâncias preservadas
+## Distâncias preservadas {.t43}
 
 O procedimento anterior implica que a posição relativa dos objetos no
 espaço multidimensional rotacionado (os componentes principais) é
 preservada, ou seja, equivale à **distância euclidiana** entre eles.
 
-## Como essas informações aparecem no R?
+## Como essas informações aparecem no R? {.t39}
 
 ::: {.codigo-compacto}
 ```{r}
@@ -505,7 +508,7 @@ summary(eigenvals(env.pca))[, 1:4]
 - **Cumulative Proportion**: a soma dos primeiros eixos
   (PC1 + PC2: `r num(pct[1] + pct[2])`%).
 
-## Como interpretar os eixos? {.medio}
+## Como interpretar os eixos? {.t27}
 
 **Loadings**: correlação de Pearson entre os PCs e as variáveis originais.
 
@@ -542,7 +545,7 @@ Veja [Peres-Neto et al. (2005)](https://doi.org/10.1016/j.csda.2004.06.015) para
 #| fig-alt: "Gráfico de barras com os 11 autovalores da PCA das variáveis ambientais do Doubs, do PC1 ao PC11, com uma linha de broken stick e uma linha tracejada na média dos autovalores. Os dois primeiros autovalores passam do broken stick e da média."
 #| fig-width: 6.8
 #| fig-height: 4.9
-#| out-height: 530px
+#| out-height: 519px
 fig_autovalores()
 ```
 :::
@@ -554,7 +557,7 @@ fig_autovalores()
 de [Borcard et al. (2018)](https://doi.org/10.1007/978-3-319-71404-2_5).
 :::
 
-## O que é um biplot?
+## O que é um biplot? {.t36}
 
 Diagrama de ordenação que representa dois tipos de informação:
 
@@ -574,55 +577,60 @@ Dois tipos:
 (2010)](https://doi.org/10.1002/9780470973196) *Understanding Biplots*, Wiley.
 :::
 
-## No scaling 1: os objetos {.medio}
+## No scaling 1: os objetos {.t27}
 
 :::: {.columns}
 ::: {.column width="58%"}
 ::: {.r-stack}
 ```{r}
+#| crop: false
 #| fig-alt: "Plano de ordenação vazio da PCA das variáveis ambientais do Doubs, em scaling 1, com o eixo horizontal (1º componente principal, PC1) e o vertical (2º componente principal, PC2) em destaque."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_biplot(1, camadas = character(0), destaque = "eixos", quadro = "locais")
 ```
 
 ::: {.fragment fragment-index=1}
 ```{r}
+#| crop: false
 #| fig-alt: "O mesmo plano, com os quatro quadrantes marcados nos cantos pelos sinais do PC1 e do PC2."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_biplot(1, camadas = "quadrantes")
 ```
 :::
 
 ::: {.fragment fragment-index=2}
 ```{r}
+#| crop: false
 #| fig-alt: "Os 29 locais do Doubs entram no plano, como números: os da nascente à esquerda, os da foz à direita."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_biplot(1, camadas = c("quadrantes", "locais"))
 ```
 :::
 
 ::: {.fragment fragment-index=3}
 ```{r}
+#| crop: false
 #| fig-alt: "O local 15 está circulado, com linhas tracejadas até os eixos: escore negativo no PC1 e positivo no PC2."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_biplot(1, camadas = c("quadrantes", "locais"), destaque = "escore")
 ```
 :::
 
 ::: {.fragment fragment-index=4}
 ```{r}
+#| crop: false
 #| fig-alt: "Uma linha liga os locais 1 e 30, marcando a distância entre eles no plano."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_biplot(1, camadas = c("quadrantes", "locais"), destaque = "distancia")
 ```
 :::
@@ -653,35 +661,38 @@ fig_biplot(1, camadas = c("quadrantes", "locais"), destaque = "distancia")
 Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## No scaling 1: os descritores {.medio}
+## No scaling 1: os descritores {.t27}
 
 :::: {.columns}
 ::: {.column width="58%"}
 ::: {.r-stack}
 ```{r}
+#| crop: false
 #| fig-alt: "Os locais do Doubs no plano da PCA em scaling 1, já no enquadramento que vai receber as setas."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_biplot(1, camadas = "locais")
 ```
 
 ::: {.fragment fragment-index=1}
 ```{r}
+#| crop: false
 #| fig-alt: "As variáveis ambientais entram como setas que partem da origem, sobre os locais."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_biplot(1)
 ```
 :::
 
 ::: {.fragment fragment-index=2}
 ```{r}
+#| crop: false
 #| fig-alt: "Todas as setas ficam em cinza, menos a do amônio, a mais longa, e a do pH, a mais curta."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 583px
 fig_biplot(1, destaque = "comprimento")
 ```
 :::
@@ -706,25 +717,27 @@ fig_biplot(1, destaque = "comprimento")
 Baseado em slides de Thiago Gonçalves-Souza. [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 443–5.
 :::
 
-## No scaling 2: o ângulo com o eixo {.medio}
+## No scaling 2: o ângulo com o eixo
 
 :::: {.columns}
 ::: {.column width="58%"}
 ::: {.r-stack}
 ```{r}
+#| crop: false
 #| fig-alt: "Biplot da PCA das variáveis ambientais do Doubs em scaling 2, com os locais e as setas."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 572px
 fig_biplot(2)
 ```
 
 ::: {.fragment fragment-index=1}
 ```{r}
+#| crop: false
 #| fig-alt: "O mesmo biplot, com um arco marcando o ângulo pequeno entre a seta do nitrato e o PC1 e outro marcando o ângulo de quase 90 graus entre a seta do pH e o PC1."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 572px
 fig_biplot(2, destaque = "angulo_eixo")
 ```
 :::
@@ -747,15 +760,16 @@ fig_biplot(2, destaque = "angulo_eixo")
 Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## No scaling 2: o ângulo entre as setas {.medio}
+## No scaling 2: o ângulo entre as setas
 
 :::: {.columns}
 ::: {.column width="55%"}
 ```{r}
+#| crop: false
 #| fig-alt: "Biplot da PCA das variáveis ambientais do Doubs em scaling 2, com três arcos: um ângulo agudo entre fósforo e nitrato, um ângulo perto de 90 graus entre nitrato e pH e um ângulo obtuso entre oxigênio e DBO."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 530px
+#| out-height: 572px
 fig_biplot(2, destaque = "angulo_vars")
 ```
 :::
@@ -781,25 +795,27 @@ reto, nula; obtuso, negativa.
 Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## No scaling 2: os objetos sobre as setas {.medio}
+## No scaling 2: os objetos sobre as setas
 
 :::: {.columns}
 ::: {.column width="58%"}
 ::: {.r-stack}
 ```{r}
+#| crop: false
 #| fig-alt: "Biplot da PCA das variáveis ambientais do Doubs em scaling 2. O local 23 está circulado, com uma linha tracejada perpendicular até a seta do fósforo, que ele encontra perto da ponta."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 572px
 fig_biplot(2, destaque = "projecao", local = "23", variavel = "pho")
 ```
 
 ::: {.fragment fragment-index=1}
 ```{r}
+#| crop: false
 #| fig-alt: "O mesmo biplot, com um círculo em volta da origem que contém os locais 16, 17, 18, 20 e 21."
 #| fig-width: 6.6
 #| fig-height: 5.6
-#| out-height: 540px
+#| out-height: 572px
 fig_biplot(2, destaque = "centro")
 ```
 :::
@@ -818,7 +834,7 @@ fig_biplot(2, destaque = "centro")
 Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## No scaling 2: só os descritores {.medio}
+## No scaling 2: só os descritores
 
 :::: {.columns}
 ::: {.column width="55%"}
@@ -826,7 +842,7 @@ Baseado em slides de Thiago Gonçalves-Souza.
 #| fig-alt: "Só as setas das variáveis ambientais do Doubs, com os eixos em unidades de correlação com o PC1 e o PC2. A ponta da seta do fósforo está circulada, com linhas tracejadas até os eixos, marcando 0,81 no PC1 e −0,51 no PC2."
 #| fig-width: 6.6
 #| fig-height: 5.2
-#| out-height: 520px
+#| out-height: 499px
 fig_biplot_setas("pho")
 ```
 :::
@@ -851,15 +867,16 @@ fig_biplot_setas("pho")
 Baseado em slides de Thiago Gonçalves-Souza. [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 443–5.
 :::
 
-## Leia o biplot {.medio}
+## Leia o biplot {.t27}
 
 :::: {.columns}
 ::: {.column width="48%"}
 ```{r}
+#| crop: false
 #| fig-alt: "Biplot da PCA das variáveis ambientais do Doubs em scaling 2, sem destaques, para a atividade de leitura."
 #| fig-width: 6.4
 #| fig-height: 5.4
-#| out-height: 505px
+#| out-height: 495px
 fig_biplot(2)
 ```
 :::
@@ -884,7 +901,7 @@ Em duplas, três minutos:
 :::
 ::::
 
-## Círculo de equilíbrio
+## Círculo de equilíbrio {.t36}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -900,7 +917,7 @@ Em duplas, três minutos:
 #| fig-alt: "PCA das abundâncias de peixes do Doubs transformadas por Hellinger, em scaling 1. As 27 espécies são setas; um círculo marca a contribuição de equilíbrio. Setas que passam do círculo, como as de Satr, Phph, Neba, Alal e Ruru, estão em destaque."
 #| fig-width: 6.2
 #| fig-height: 5.4
-#| out-height: 550px
+#| out-height: 583px
 fig_circulo_equilibrio()
 ```
 :::
@@ -930,13 +947,13 @@ et al. (2018)](https://doi.org/10.1007/978-3-319-71404-2_5).
 [Hill & Smith (1976)](https://doi.org/10.2307/1219449) *Taxon* 25: 249–255.
 :::
 
-## Multinormalidade
+## Multinormalidade {.t43}
 
 ```{r}
 #| fig-alt: "Nuvem de 3000 pontos de uma normal bivariada, com uma elipse de 95% e as duas distribuições marginais, ambas normais, desenhadas acima e à direita."
 #| fig-width: 7.5
 #| fig-height: 5.2
-#| out-height: 560px
+#| out-height: 582px
 fig_normal_bivariada()
 ```
 
@@ -944,13 +961,13 @@ fig_normal_bivariada()
 Dados simulados. Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## Problema: variáveis não padronizadas
+## Problema: variáveis não padronizadas {.t43}
 
 ```{r}
 #| fig-alt: "Duas PCAs das variáveis ambientais do Doubs. À esquerda, sobre a matriz de covariância: as setas da distância da nascente e da vazão dominam a figura e as demais quase não aparecem. À direita, sobre a matriz de correlação: todas as setas têm comprimentos comparáveis."
 #| fig-width: 11
 #| fig-height: 5
-#| out-height: 510px
+#| out-height: 459px
 fig_cov_cor()
 ```
 
@@ -961,7 +978,7 @@ As variáveis com maiores unidades de medida dominam a ordenação.
 Gonçalves-Souza.
 :::
 
-## PCA de matriz de correlação ou de covariância?
+## PCA de matriz de correlação ou de covariância? {.t43}
 
 - PCA sobre as variáveis brutas (centradas), ou seja, **matriz de
   covariância**: só é apropriada quando as variáveis são
@@ -987,12 +1004,12 @@ Henry Fuseli, *O Pesadelo* (1781), domínio público, via Wikimedia Commons.
 [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 450–1 e 462–4.
 :::
 
-## Três abordagens para dados de espécies
+## Três abordagens para dados de espécies {.t43}
 
 ```{r}
 #| fig-alt: "Três caminhos de uma matriz de locais por espécies até a ordenação. (a) Abordagem clássica: dados brutos diretamente na PCA (gradientes curtos) ou na CA (gradientes longos). (b) Abordagem baseada em transformação, destacada: os dados passam por uma transformação, como a de Hellinger, e depois pela PCA; as distâncias resultantes têm propriedades euclidianas. (c) Abordagem baseada em distâncias: dos dados brutos a uma matriz de distâncias, e daí à PCoA ou ao nMDS."
 #| fig-height: 4.8
-#| out-height: 540px
+#| out-height: 583px
 fig_abordagens()
 ```
 
@@ -1004,7 +1021,7 @@ Adaptado de [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-5386
 
 [Ordenação irrestrita]{.familia .irrestrita}
 
-## O que é? Como funciona?
+## O que é? Como funciona? {.t43}
 
 - Equivale a uma PCA feita sobre a matriz das contribuições ao
   qui-quadrado; preserva a **distância de qui-quadrado**.
@@ -1019,7 +1036,7 @@ Adaptado de [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-5386
 [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 464–82.
 :::
 
-## Como interpretar o biplot de uma CA?
+## Como interpretar o biplot de uma CA? {.t43}
 
 - A distância entre os objetos no biplot reflete a distância de
   qui-quadrado entre eles.
@@ -1028,29 +1045,31 @@ Adaptado de [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-5386
 - Espécies (pontos) próximas de um local indicam que aquele local tem alta
   abundância, ou presença, da espécie.
 
-## Ordenação de locais e de espécies {.medio}
+## Ordenação de locais e de espécies {.t27}
 
 :::: {.columns}
-::: {.column width="28%"}
+::: {.column width="36%"}
 ::: {.tabela-grande}
 ```{r}
 knitr::kable(ca_ex1())
 ```
 :::
 :::
-::: {.column width="36%"}
+::: {.column width="32%"}
 ```{r}
 #| fig-alt: "Biplot da CA do exemplo de 6 objetos e 3 espécies em scaling 1. Os objetos ficam espalhados; as espécies 1, 2 e 3 ficam nas extremidades, longe do centro."
 #| fig-width: 5
 #| fig-height: 4.6
+#| out-height: 362px
 fig_ca(ca_ex1(), scaling = 1, ref = c("Spec.3", "Spec.1"))
 ```
 :::
-::: {.column width="36%"}
+::: {.column width="32%"}
 ```{r}
 #| fig-alt: "Biplot da CA do mesmo exemplo em scaling 2. Agora as espécies ficam perto do centro e os objetos 6, 3 e 1 nas extremidades."
 #| fig-width: 5
 #| fig-height: 4.6
+#| out-height: 391px
 fig_ca(ca_ex1(), scaling = 2, ref = c("Spec.3", "Spec.1"))
 ```
 :::
@@ -1066,7 +1085,7 @@ Exemplo numérico de P. Legendre (material do curso de Ecologia Numérica),
 recalculado em R: λ₁ = `r num(vegan::cca(ca_ex1())$CA$eig[1], 4)` e λ₂ = `r num(vegan::cca(ca_ex1())$CA$eig[2], 4)`.
 :::
 
-## Detalhes da CA
+## Detalhes da CA {.t43}
 
 - **Problema com espécies raras ou pouco frequentes**
   - Muitos zeros.
@@ -1078,10 +1097,10 @@ recalculado em R: λ₁ = `r num(vegan::cca(ca_ex1())$CA$eig[1], 4)` e λ₂ = `
   - Nos extremos do gradiente, a série de *turnover* é distorcida.
   - A distância de qui-quadrado tem um limite superior.
 
-## Espécies raras em scaling 1 {.medio}
+## Espécies raras em scaling 1 {.t27}
 
 :::: {.columns}
-::: {.column width="45%"}
+::: {.column width="58%"}
 ::: {.tabela-grande}
 ```{r}
 x <- ca_ex2()
@@ -1092,12 +1111,12 @@ knitr::kable(rbind(x, Soma = colSums(x), Ocorr. = colSums(x > 0)))
 As espécies 6 e 7 têm o menor número de ocorrências; a espécie 5 tem
 abundância total baixa, mas ocorre em todos os locais.
 :::
-::: {.column width="55%"}
+::: {.column width="42%"}
 ```{r}
 #| fig-alt: "Biplot da CA do exemplo de 6 locais e 7 espécies em scaling 1. Os locais e as espécies comuns ficam amontoados perto do centro; as espécies raras 6 e 7, em destaque, ficam muito longe, em cantos opostos."
-#| fig-width: 6
-#| fig-height: 5
-#| out-height: 430px
+#| fig-width: 5
+#| fig-height: 5.6
+#| out-height: 482px
 fig_ca(ca_ex2(), scaling = 1, ref = "Sp.7", destaque = c("Sp.6", "Sp.7"))
 ```
 
@@ -1111,12 +1130,13 @@ Exemplo numérico de P. Legendre (material do curso de Ecologia Numérica),
 recalculado em R.
 :::
 
-## Simulação de distribuições de espécies
+## Simulação de distribuições de espécies {.t36}
 
 ```{r}
 #| fig-alt: "Dezenove curvas de abundância em forma de sino, uma por espécie, distribuídas ao longo de um gradiente ecológico de 0 a 100, cada uma com o máximo de 20 indivíduos e ótimos igualmente espaçados."
 #| fig-height: 4.6
-#| out-height: 470px
+#| out-height: 461px
+#| fig-width: 12
 fig_coenoclina()
 ```
 
@@ -1129,11 +1149,12 @@ Dados simulados, no desenho da simulação de P. Legendre (material do curso de
 Ecologia Numérica).
 :::
 
-## O efeito arco
+## O efeito arco {.t27}
 
 ```{r}
 #| fig-alt: "Dois painéis. À esquerda, a distância de qui-quadrado entre o local 1 e os demais cresce até perto da posição 20 do gradiente e depois fica num patamar. À direita, a CA dos 99 locais desenha um arco em forma de U, com o local 1 marcado numa ponta."
 #| fig-height: 4.4
+#| out-height: 497px
 fig_quiquadrado()
 ```
 
@@ -1146,12 +1167,12 @@ Dados simulados, no desenho da simulação de P. Legendre (material do curso de
 Ecologia Numérica).
 :::
 
-## Efeitos arco e ferradura
+## Efeitos arco e ferradura {.t43}
 
 ```{r}
 #| fig-alt: "Três ordenações da mesma coenoclina simulada. A CA forma um arco; a PCA forma uma ferradura, com as pontas do gradiente dobradas para dentro; a DCA, desenhada com a mesma escala nos dois eixos, mostra o primeiro eixo esticado e o arco achatado, com ondulações residuais."
 #| fig-height: 5.4
-#| out-height: 550px
+#| out-height: 583px
 fig_arco()
 ```
 
@@ -1159,7 +1180,7 @@ fig_arco()
 Dados simulados. Inspirado em [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 484.
 :::
 
-## O que fazer nesses casos?
+## O que fazer nesses casos? {.t39}
 
 - No arco, o 2º eixo é uma transformação quadrática do 1º: é um eixo inútil.
 - Espécies raras são "exceções". O que fazer com elas depende do objetivo
@@ -1174,6 +1195,8 @@ Dados simulados. Inspirado em [Legendre & Legendre (2012)](https://doi.org/10.10
 ```{r}
 #| fig-alt: "Dois gráficos para as árvores do BCI. À esquerda, a inércia total da CA cai de 1,33 para cerca de 1,02 à medida que se removem as espécies com até 10 ocorrências; uma linha vertical vermelha depois de 4 marca a quebra da curva. À direita, os quatro primeiros autovalores quase não mudam; o primeiro fica constante em torno de 0,20."
 #| fig-height: 4.4
+#| fig-width: 11.6
+#| out-height: 430px
 fig_raras_inercia()
 ```
 
@@ -1187,7 +1210,7 @@ estrutura principal da ordenação.
 2002](https://doi.org/10.1126/science.1066854), *Science* 295: 666–669), via `vegan::BCI`.
 :::
 
-## Detrended Correspondence Analysis (DCA)
+## Detrended Correspondence Analysis (DCA) {.t39}
 
 - Arcos em diagramas de ordenação indicam **não linearidade**.
 - A DCA destendencia o arco, dividindo o primeiro eixo em segmentos (de 10
@@ -1213,7 +1236,7 @@ Ou escalonamento multidimensional métrico (Gower 1966).
 [Gower (1966)](https://doi.org/10.1093/biomet/53.3-4.325) *Biometrika* 53: 325–338. [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 492–512.
 :::
 
-## Principal Coordinate Analysis (PCoA)
+## Principal Coordinate Analysis (PCoA) {.t43}
 
 1. Reduz a dimensionalidade de dados multivariados.
 2. A PCoA se aplica à tabela de dados em que as linhas são os indivíduos e
@@ -1229,7 +1252,7 @@ Baseado em slides de Thiago Gonçalves-Souza.
 ```{r}
 #| fig-alt: "Fluxograma da PCoA em seis caixas. Da matriz X, de objetos por descritores, a uma matriz de distâncias D, com qualquer coeficiente; de D à matriz A, com os elementos elevados ao quadrado e multiplicados por menos um meio; de A à matriz Delta, com centralização dupla; da autoanálise de Delta às coordenadas principais, os autovetores multiplicados pela raiz dos autovalores."
 #| fig-height: 4.6
-#| out-height: 470px
+#| out-height: 479px
 fig_pcoa_passos()
 ```
 
@@ -1240,7 +1263,7 @@ $$a_{hi} = -\tfrac{1}{2} D_{hi}^2 \qquad \delta_{hi} = a_{hi} - \bar{a}_h - \bar
 Gonçalves-Souza.
 :::
 
-## Escalonamento dos autovetores
+## Escalonamento dos autovetores {.t36}
 
 Os autovetores de $\boldsymbol{\Delta}$ são escalonados para que o seu
 comprimento seja a raiz do autovalor correspondente:
@@ -1265,7 +1288,7 @@ head(pcoa$points, 3)
 Gonçalves-Souza.
 :::
 
-## Propriedades da PCoA
+## Propriedades da PCoA {.t43}
 
 - Também produz eixos que podem ser relacionados às variáveis originais.
   - As coordenadas principais são os autovetores escalonados pela raiz
@@ -1276,7 +1299,7 @@ Gonçalves-Souza.
   - A centralização e a representação no espaço euclidiano causam perda de
     informação.
 
-## Propriedades da PCoA
+## Propriedades da PCoA {.t43}
 
 - A PCoA de uma matriz de distâncias euclidianas dá os mesmos resultados que
   uma PCA.
@@ -1286,11 +1309,12 @@ Gonçalves-Souza.
 - A qualidade da representação no espaço reduzido pode ser avaliada com um
   diagrama de Shepard.
 
-## Diagrama de Shepard
+## Diagrama de Shepard {.t27}
 
 ```{r}
 #| fig-alt: "Dois diagramas de Shepard para os peixes do Doubs com distância de Bray-Curtis. À esquerda, na PCoA com dois eixos, as distâncias no espaço reduzido ficam abaixo da linha 1:1, mais perto dela nas distâncias grandes. À direita, no nMDS, os pontos seguem uma linha em degraus crescente."
 #| fig-height: 4.4
+#| out-height: 500px
 fig_shepard()
 ```
 
@@ -1302,7 +1326,7 @@ reduzido. Na PCoA, os dois primeiros eixos representam
 Peixes do Doubs, distância de Bray-Curtis. [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 427–8.
 :::
 
-## Propriedades da PCoA
+## Propriedades da PCoA {.t43}
 
 - A PCoA só representa as relações entre os objetos (modo Q) **ou** entre
   os descritores (modo R), mas não os dois ao mesmo tempo.
@@ -1311,14 +1335,14 @@ Peixes do Doubs, distância de Bray-Curtis. [Legendre & Legendre (2012)](https:/
   usando correlações ou médias ponderadas.
   - Implementado em `ape::biplot.pcoa`.
 
-## Autovetores com autovalores negativos
+## Autovetores com autovalores negativos {.t43}
 
 São produzidos quando se usa um coeficiente não métrico ou semimétrico.
 
 ```{r}
 #| fig-alt: "Três desenhos de quatro pontos. Em (a), um triângulo de lado 0,8 com segmentos de 0,377 partindo dos vértices em direção ao centro, sem se encontrar: o quarto ponto não tem lugar no plano. Em (b), somando 0,2 a todas as distâncias, os segmentos de 0,577 se encontram no centro de um triângulo de lado 1,0. Em (c), somando mais 0,2, o quarto ponto sai do plano e forma uma pirâmide: precisa de três dimensões."
 #| fig-height: 4.3
-#| out-height: 450px
+#| out-height: 405px
 fig_nao_euclidiano()
 ```
 
@@ -1326,7 +1350,7 @@ fig_nao_euclidiano()
 Redesenhado de [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), Fig. 9.17.
 :::
 
-## Correções para autovalores negativos
+## Correções para autovalores negativos {.t36}
 
 :::: {.columns}
 ::: {.column width="40%"}
@@ -1343,6 +1367,7 @@ Nos peixes do Doubs (Bray-Curtis), a PCoA sem correção tem
 #| fig-alt: "Autovalores da PCoA dos peixes do Doubs em três painéis. Sem correção, os últimos autovalores são negativos, em vermelho. Com as correções de Lingoes e de Cailliez, todos são positivos."
 #| fig-width: 7
 #| fig-height: 4.6
+#| out-height: 445px
 fig_autovalores_negativos()
 ```
 :::
@@ -1362,7 +1387,7 @@ fig_autovalores_negativos()
 [Kruskal (1964)](https://doi.org/10.1007/BF02289565) *Psychometrika* 29: 1–27. [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), p. 512–9.
 :::
 
-## O que é um nMDS?
+## O que é um nMDS? {.t39}
 
 - Procedimento iterativo de ordenação que representa os objetos num espaço
   reduzido cujo número de eixos é escolhido *a priori* pelo usuário
@@ -1376,7 +1401,7 @@ fig_autovalores_negativos()
   distâncias na ordenação é não métrica, mas a configuração resultante da
   ordenação é métrica.
 
-## O que é um nMDS?
+## O que é um nMDS? {.t43}
 
 - O nMDS comprime as distâncias entre os objetos em 2 ou 3 dimensões de
   forma mais eficiente do que a PCoA.
@@ -1386,12 +1411,12 @@ fig_autovalores_negativos()
 - Requer mais tempo de computação do que a PCoA; por isso não é recomendado
   para conjuntos de dados muito grandes.
 
-## Como o nMDS funciona
+## Como o nMDS funciona {.t43}
 
 ```{r}
 #| fig-alt: "Fluxograma do nMDS. Da matriz X a uma matriz de distâncias D, com qualquer coeficiente; daí a uma configuração inicial em k dimensões. Então um ciclo: calcula o stress, modifica o arranjo dos objetos e repete até convergir; quando o stress não melhora mais, chega-se à solução final."
 #| fig-height: 4.8
-#| out-height: 540px
+#| out-height: 486px
 fig_nmds_fluxo()
 ```
 
@@ -1399,7 +1424,7 @@ fig_nmds_fluxo()
 Baseado em slides de Thiago Gonçalves-Souza.
 :::
 
-## Como o nMDS funciona
+## Como o nMDS funciona {.t43}
 
 - Não é um método baseado na autoanálise de uma matriz.
   - Os eixos são arbitrários.
@@ -1411,7 +1436,7 @@ Baseado em slides de Thiago Gonçalves-Souza.
   - Mede a qualidade da representação no diagrama: a distorção das
     distâncias originais.
 
-## Stress: quão baixo é baixo o suficiente? {.medio}
+## Stress: quão baixo é baixo o suficiente? {.t30}
 
 Quanto mais baixo, melhor. Mas quão baixo é baixo o suficiente? Algumas
 regras de dedo:
@@ -1444,7 +1469,7 @@ Adaptado de McCune & Grace (2002), Tabela 16.4 (stress da fórmula 1 de
 Kruskal × 100).
 :::
 
-## O nMDS dos peixes do Doubs
+## O nMDS dos peixes do Doubs {.t43}
 
 :::: {.columns}
 ::: {.column width="62%"}
@@ -1452,7 +1477,7 @@ Kruskal × 100).
 #| fig-alt: "nMDS dos 29 locais do Doubs com distância de Bray-Curtis. Uma linha liga os locais na ordem do rio; os da nascente e os da foz ficam em regiões diferentes do diagrama."
 #| fig-width: 6.6
 #| fig-height: 5.8
-#| out-height: 600px
+#| out-height: 624px
 fig_nmds_doubs()
 ```
 :::
@@ -1465,7 +1490,7 @@ fig_nmds_doubs()
 :::
 ::::
 
-## Vantagens e desvantagens do nMDS
+## Vantagens e desvantagens do nMDS {.t39}
 
 :::: {.columns}
 ::: {.column width="50%"}
@@ -1488,7 +1513,7 @@ fig_nmds_doubs()
 :::
 ::::
 
-## Diferenças entre PCoA e nMDS (1/2) {.medio}
+## Diferenças entre PCoA e nMDS (1/2) {.t36}
 
 ::: {.tabela-grande}
 | | nMDS | PCoA |
@@ -1502,7 +1527,7 @@ fig_nmds_doubs()
 Adaptado de [Borcard et al. (2018)](https://doi.org/10.1007/978-3-319-71404-2_5), p. 194–5.
 :::
 
-## Diferenças entre PCoA e nMDS (2/2) {.medio}
+## Diferenças entre PCoA e nMDS (2/2) {.t27}
 
 ::: {.tabela-grande}
 | | nMDS | PCoA |
@@ -1523,7 +1548,7 @@ Adaptado de [Borcard et al. (2018)](https://doi.org/10.1007/978-3-319-71404-2_5)
 
 # Para saber mais {.secao}
 
-## Roteiro da PCA (para consulta): antes da análise {.medio}
+## Roteiro da PCA (para consulta): antes da análise {.t27}
 
 ::: {.tabela-grande}
 | Pergunta | Resposta | Páginas |
@@ -1538,7 +1563,7 @@ Adaptado de [Borcard et al. (2018)](https://doi.org/10.1007/978-3-319-71404-2_5)
 Adaptado de [Legendre & Legendre (2012)](https://doi.org/10.1016/B978-0-444-53868-0.50009-5), Tabela 9.4.
 :::
 
-## Roteiro da PCA (para consulta): os resultados {.medio}
+## Roteiro da PCA (para consulta): os resultados {.t27}
 
 ::: {.tabela-grande}
 | Pergunta | Resposta | Páginas |
