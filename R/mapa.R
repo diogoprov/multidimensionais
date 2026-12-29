@@ -104,3 +104,53 @@ mapa_plot <- function(destaque = NULL, perguntas = TRUE, base = 8.6) {
           panel.background = element_rect(fill = cores[["papel"]], colour = NA),
           plot.margin = margin(4, 30, 4, 4))
 }
+
+# ---- Links do mapa na página inicial ------------------------------------------------
+
+# Página e título da aula que cada caixa abre. A matriz de dados é a Aula 1.
+mapa_aulas <- tibble::tribble(
+  ~id,                    ~pagina,                             ~dica,
+  "Matriz de dados",      "aula-01-intro-multivariada",        "Aula 1 · Introdução à estatística multivariada",
+  "Associação",           "aula-02-coeficientes-associacao",   "Aula 2 · Coeficientes de associação",
+  "Classificação",        "aula-03-agrupamento",               "Aula 3 · Agrupamento",
+  "Ordenação irrestrita", "aula-04-ordenacoes-irrestritas",    "Aula 4 · Ordenações irrestritas",
+  "Ordenação restrita",   "aula-05-ordenacoes-restritas",      "Aula 5 · Ordenações restritas",
+  "Testes",               "aula-06-matrizes-mantel-manova",    "Aula 6 · Mantel, Procrustes e PERMANOVA",
+  "Modelos",              "aula-07-metodos-baseados-modelos",  "Aula 7 · Métodos baseados em modelos"
+)
+
+#' HTML dos links transparentes sobre as caixas do mapa
+#'
+#' Para um chunk com `output: asis` logo depois de `mapa_plot()`, com
+#' `crop: false` na figura. As posições (em % da figura) saem do próprio
+#' gráfico: os polígonos das caixas, os limites do painel e as margens. Com
+#' `coord_equal()`, o painel ocupa o maior espaço que cabe e fica centrado.
+#'
+#' @param larg,alt fig-width e fig-height do chunk do mapa, em polegadas
+#'   (a proporção se repete em `.mapa-links`, no styles.css)
+mapa_links_html <- function(larg = 10, alt = 5.6) {
+  p  <- mapa_plot()
+  pp <- ggplot_build(p)$layout$panel_params[[1]]
+  m  <- c(t = 4, r = 30, b = 4, l = 4) / 72   # plot.margin de mapa_plot()
+  xl <- pp$x.range
+  yl <- pp$y.range
+  esc <- min((larg - m[["l"]] - m[["r"]]) / diff(xl), (alt - m[["t"]] - m[["b"]]) / diff(yl))
+  x0 <- m[["l"]] + (larg - m[["l"]] - m[["r"]] - esc * diff(xl)) / 2
+  y0 <- m[["t"]] + (alt - m[["t"]] - m[["b"]] - esc * diff(yl)) / 2
+
+  poligonos <- purrr::keep(p$layers, \(l) inherits(l$geom, "GeomPolygon")) |>
+    purrr::map_dfr(\(l) l$data)
+  l <- poligonos |>
+    mutate(id = coalesce(id, "Matriz de dados")) |>
+    summarise(esq  = 100 * (x0 + (min(px) - xl[1]) * esc) / larg,
+              topo = 100 * (y0 + (yl[2] - max(py)) * esc) / alt,
+              w    = 100 * (max(px) - min(px)) * esc / larg,
+              h    = 100 * (max(py) - min(py)) * esc / alt, .by = id) |>
+    inner_join(mapa_aulas, by = "id") |>
+    arrange(dica)
+  stopifnot(nrow(l) == nrow(mapa_aulas))
+
+  a <- sprintf('<a href="%s/index.html" title="%s" aria-label="%s" style="left:%.2f%%;top:%.2f%%;width:%.2f%%;height:%.2f%%"></a>',
+               l$pagina, l$dica, l$dica, l$esq, l$topo, l$w, l$h)
+  cat('<div class="mapa-links">', a, '</div>', sep = "\n")
+}

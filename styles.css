@@ -212,3 +212,19 @@ a.cartao-link:hover { text-decoration: none; }
 /* --- Caixa "Em 3 minutos" nas páginas das aulas --- */
 .em-3-minutos { border-left-color: var(--bsl-accent) !important; }
 .em-3-minutos ol { margin-bottom: .5rem; }
+
+/* --- Mapa dos métodos clicável (página inicial): links transparentes sobre as
+   caixas, posicionados por R/mapa.R::mapa_links_html() numa caixa com a mesma
+   proporção da figura (10 × 5,6) --- */
+.mapa-clicavel { position: relative; }
+.mapa-links {
+  position: absolute; top: 0; left: 0; width: 100%;
+  aspect-ratio: 10 / 5.6; pointer-events: none;
+}
+.mapa-links a {
+  position: absolute; display: block; pointer-events: auto;
+  border-radius: 9px; transition: box-shadow .15s;
+}
+.mapa-links a:hover, .mapa-links a:focus-visible {
+  box-shadow: 0 0 0 3px #2d3748; outline: none;
+}

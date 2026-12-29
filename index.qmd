@@ -35,8 +35,10 @@ ecológica.
 
 ## Como pensamos aqui: o mapa dos métodos
 
+:::: {.mapa-clicavel}
 ```{r}
 #| echo: false
+#| crop: false
 #| fig-width: 10
 #| fig-height: 5.6
 #| out-width: "100%"
@@ -46,7 +48,15 @@ source(here::here("R/mapa.R"))
 mapa_plot()
 ```
 
-Da matriz de dados saem dois caminhos: medir a semelhança entre os objetos
+```{r}
+#| echo: false
+#| output: asis
+mapa_links_html()
+```
+::::
+
+Clique numa caixa para abrir a página da aula (a matriz de dados leva à
+Aula 1). Da matriz de dados saem dois caminhos: medir a semelhança entre os objetos
 e, a partir dela, classificar, ordenar ou testar; ou modelar a abundância
 das espécies diretamente. Cada aula indica, com um selo colorido, a família
 de métodos de que trata:
